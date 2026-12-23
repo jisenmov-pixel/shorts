@@ -193,6 +193,9 @@ html:not(.motion) #how .pic:has(img[src*="desk"]){background:radial-gradient(52%
 .motion .told{margin-top:clamp(10px,2.4vh,26px)}
 .motion .told .toggle{margin-top:10px}
 .motion .show :is(figcaption,.snd,.told){visibility:hidden}
+.howto{display:inline-flex;align-items:center;min-height:44px;margin-top:28px;padding:9px 22px;border-radius:99px;background:#000;color:#fff;font-size:1.0625rem;font-weight:600;line-height:1.4;text-decoration:none}
+.flood{position:fixed;inset:0;z-index:99;background:#000}
+.motion .say:not(.lit) .howto{visibility:hidden}
 </style>
 
 </head>
@@ -297,7 +300,7 @@ html:not(.motion) #how .pic:has(img[src*="desk"]){background:radial-gradient(52%
     ko: ['무료 샘플 문의', '영상 링크: \r\n쓰고 싶은 구간(맡기시려면 비워 두세요): \r\n\r\n'],
     en: ['Free sample request', 'Video link: \r\nPart to use (leave blank if you want us to choose): \r\n\r\n']
   };
-  let lang = 'ko', relayout = () => {};
+  let lang = 'ko', relayout = () => {}, recast = () => {};
   let wantPlay = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const texts = $('[data-en]'), vids = $('.reel video'), labelled = $('[data-en-label]'), toggle = $('.toggle')[0];
   texts.forEach(e => e.dataset.ko = e.querySelector('em') ? e.innerHTML : e.textContent);
@@ -330,6 +333,16 @@ html:not(.motion) #how .pic:has(img[src*="desk"]){background:radial-gradient(52%
       else if (e.key === ' ' || e.key === 'Enter') { pick(li); e.preventDefault(); }
     };
   });
+  // 폰 속 영상·포스터·첫 프레임: 영어 화면에서는 -en 파일을 쓴다 (after2-0.jpg → after2-en-0.jpg)
+  const media = $('.scr video, .scr img').flatMap(e => ['src', 'poster'].filter(k => e.hasAttribute(k)).map(k => [e, k, e.getAttribute(k)]));
+  function cast() {
+    let changed = false;
+    media.forEach(([e, k, ko]) => {
+      const v = lang === 'en' ? ko.replace(/(after\d?)(-0)?\.(mp4|jpg)$/, '$1-en$2.$3') : ko;
+      if (e.getAttribute(k) !== v) { e.setAttribute(k, v); changed = true; }
+    });
+    if (changed) recast();
+  }
   function setLang(l) {
     lang = l === 'en' ? 'en' : 'ko';
     document.documentElement.lang = lang;
@@ -345,7 +358,7 @@ html:not(.motion) #how .pic:has(img[src*="desk"]){background:radial-gradient(52%
     });
     $('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
     mails();
-    label(); sounds(); relayout();
+    label(); sounds(); cast(); relayout();
   }
   $('.lang button').forEach(b => b.onclick = () => {
     setLang(b.dataset.lang);
@@ -375,6 +388,7 @@ html:not(.motion) #how .pic:has(img[src*="desk"]){background:radial-gradient(52%
     vids.forEach((v, i) => { i < n ? seen.add(v) : seen.delete(v); apply(v); });
   };
   vids.forEach(v => watch.observe(v));
+  recast = () => vids.forEach(apply);   // 파일이 바뀌면 멈추므로, 재생 중이던 영상은 새 파일로 이어 재생
   // 폰 영상은 제목이 나오는 앞부분만 움짤처럼 계속 돌린다
   const LOOP_END = 1.65;
   const clip = () => { vids.forEach(v => { if (!v.paused && v.currentTime >= LOOP_END) v.currentTime = 0; }); requestAnimationFrame(clip); };
@@ -416,11 +430,17 @@ html:not(.motion) #how .pic:has(img[src*="desk"]){background:radial-gradient(52%
   // 이미지 시퀀스: 듬성듬성 먼저 받고 사이를 채운다. 아직 없는 장면은 가장 가까운 장면으로 그린다.
   const LAST = 27, TURN = 34, TILT = 7, EYE = 2600, frames = [], desk = {}; let shot = null;
   const load = (src, done) => new Promise(ok => { const m = new Image(); m.onload = () => { done(m); ok(); }; m.onerror = ok; m.src = src; });
+  // 픽셀이 모여 만드는 그림 = 첫 폰의 첫 프레임. 언어가 바뀌면 다시 받는다 (픽셀은 pixels() 가 shot 을 보고 새로 만든다)
+  let shotSrc = '';
+  function loadShot() {
+    const src = vids[0].getAttribute('poster');
+    if (src === shotSrc) return; shotSrc = src;
+    load(src, m => { if (src !== shotSrc) return; shot = m; if (on && !queued) { queued = true; requestAnimationFrame(draw); } });
+  }
   let loading = false;
   async function fetchAll() {
     if (loading) return; loading = true;
     const order = [LAST, 0, ...[...Array(LAST).keys()].sort((a, b) => (a % 4 > 0) - (b % 4 > 0) || a - b).filter(Boolean)];
-    load(vids[0].getAttribute('poster'), m => shot = m);
     const two = i => String(i).padStart(2, '0'), again = () => { if (on && !queued) { queued = true; requestAnimationFrame(draw); } };
     for (let i = 0; i < order.length; i += 7) { await Promise.all(order.slice(i, i + 7).map(n => load(`assets/phone-${two(n)}.webp`, m => frames[n] = m))); again(); }
     await Promise.all(['00', '01', '02', 'x', 'p', 'b', 'parts'].map(k => load(`assets/desk-${({'00': 30, '01': 31, '02': 32, x: '3x', p: '3p', b: '3b'})[k] || k}.webp`, m => desk[k] = m)));
@@ -634,7 +654,7 @@ html:not(.motion) #how .pic:has(img[src*="desk"]){background:radial-gradient(52%
   // 화면을 nx×ny 조각으로 나누고 조각마다 실제 화면의 색을 한 점씩 담는다. 같은 수의 조각이 쇼츠 화면(9:16)의 점이 된다.
   function pixels() {
     if (!shot || !parts) return null;
-    if (bits && bits.of === L) return bits;
+    if (bits && bits.of === L && bits.shot === shot) return bits;
     const [nx, ny, mx, my] = L.W < 760 ? [72, 18, 27, 48] : [96, 24, 36, 64], n = nx * ny, src = canvas(nx, ny), dst = canvas(mx, my), a = src.getContext('2d'), b = dst.getContext('2d');
     const big = canvas(2000, 600); big.dpr = 1; drawDesk(big, .48, 1000, 430, 1); a.imageSmoothingQuality = b.imageSmoothingQuality = 'high';
     const P = [], order = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd(i + 5) * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
@@ -649,7 +669,7 @@ html:not(.motion) #how .pic:has(img[src*="desk"]){background:radial-gradient(52%
     a.globalCompositeOperation = 'screen'; a.fillStyle = 'rgba(38,84,176,.2)'; a.fillRect(0, 0, nx, ny);
     b.beginPath(); b.roundRect(0, 0, mx, my, [mx * .128, mx * .128, 0, 0]); b.clip(); b.drawImage(shot, 0, 0, mx, my);
     backlight();
-    return bits = Object.assign(P, {of: L, src, dst});
+    return bits = Object.assign(P, {of: L, shot, src, dst});
   }
   // 픽셀 뒤 검은 배경을 밝히는 넓고 옅은 빛 한 장. 어두운 그러데이션이 띠로 갈라지지 않게 고운 잡음을 섞어 한 번만 만든다
   function backlight() {
@@ -733,7 +753,7 @@ html:not(.motion) #how .pic:has(img[src*="desk"]){background:radial-gradient(52%
     on = !calm.matches && innerHeight >= 560;
     root.classList.toggle('motion', on);
     if (!on) { roll(-1); return; }
-    fetchAll();
+    loadShot(); fetchAll();
     const H = one('.pin').clientHeight, W = root.clientWidth;
     const y1 = after.offsetTop + after.offsetHeight + 34;
     const h = Math.min(H - y1 - 40, 640, (W - 100) * 16 / 9), w = h * 16 / 9, slice = h * 9 / 16;
@@ -815,6 +835,7 @@ html:not(.motion) #how .pic:has(img[src*="desk"]){background:radial-gradient(52%
       title.style.opacity = clamp(ins[0] - seg(t, .48, .68) + ins[1]) * (1 - outs[1]);
       bars[0].parentNode.parentNode.style.opacity = ins[0];
     }
+    says[4].classList.toggle('lit', (y - L.aiY) / L.aiLen * 5.1 > 4.08);   // 마지막 글이 뜨는 중(4~4.2)부터 버튼을 켠다
     if (y > L.aiY - H && y < L.aiY + L.aiLen + H) {
       /* 앞 글이 사라지자마자 다음 글이 나온다. 빈 스크롤은 두지 않는다 */
       const q = clamp((y - L.aiY) / L.aiLen) * 5.1, at = [0, 1, 2, 3, 4];
