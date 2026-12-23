@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 코스 안내. index.html 의 AI 마지막 화면 "어떻게?" 를 누르면 온다. 한국어는 태그 안, 영어는 같은 태그의 data-en 에 있다. -->
+<!-- 코스 안내. 한국어는 태그 안, 영어는 같은 태그의 data-en 에 있다. -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -10,17 +10,25 @@
 <meta name="color-scheme" content="only light">
 <meta name="darkreader-lock">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b63e5'/%3E%3Crect x='11' y='7' width='10' height='18' rx='2' fill='%23fff'/%3E%3C/svg%3E">
+<script>
+/* 늘 맨 위에서 시작: 새로고침·뒤로 가기 때 브라우저가 예전 스크롤 위치를 되살리는 것을 막고, 주소에 남은 #… 을 지운다.
+   열린 뒤에는 되돌려, 각주를 보고 뒤로 가면 읽던 자리로 간다. 세 페이지(index·how·price) 함께 고칠 것 */
+(h => {
+  h.scrollRestoration = 'manual';
+  if (location.hash) try { h.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  addEventListener('load', () => setTimeout(() => h.scrollRestoration = 'auto', 100));
+  addEventListener('pagehide', () => h.scrollRestoration = 'manual');
+  addEventListener('pageshow', e => { if (e.persisted) { scrollTo(0, 0); h.scrollRestoration = 'auto'; } });
+})(history);
+</script>
 <style>
 :root{--blue:#0b63e5;--pop:#5ea3ff;--soft:#a3a3aa;--card:#1c1c1f;color-scheme:only light}
 *{box-sizing:border-box;margin:0}
-html{background:#000;-webkit-text-size-adjust:100%}
+html{background:#000;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 body{background:#000;color:#f6f6f8;font:400 1.1875rem/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Malgun Gothic",Roboto,"Noto Sans KR",sans-serif;letter-spacing:-.012em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
 :focus-visible{outline:3px solid var(--pop);outline-offset:4px;border-radius:6px}
 .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 24px}
-header{display:flex;justify-content:space-between;align-items:center;height:56px}
-.back{color:var(--soft);font-size:1rem;text-decoration:none;padding:10px 0}
-.back:hover{color:#f6f6f8}
-.lang{display:flex;margin-right:-10px}
+.lang{display:flex}
 .lang button{font:inherit;font-size:.9375rem;color:var(--soft);background:none;border:0;padding:10px;min-height:44px;cursor:pointer}
 .lang button[aria-pressed=true]{color:#f6f6f8;font-weight:600}
 section{padding:72px 0;text-align:center}
@@ -38,28 +46,103 @@ h2{font-size:clamp(2.25rem,9vw,4.25rem)}
 .course h3{font-size:clamp(1.375rem,3vw,1.75rem);line-height:1.25;font-weight:700;letter-spacing:-.025em}
 .course p{margin-top:4px;color:var(--soft)}
 .course .min{flex:none;margin-left:auto;font-size:1rem;color:var(--soft);white-space:nowrap}
-.with{margin-top:36px;font-size:1.1875rem;text-wrap:balance}
-.with span{color:var(--soft);margin-right:.5em}
-.cost{font-size:clamp(3rem,13vw,6rem);font-weight:700;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
-.once{margin-top:8px;color:var(--soft)}
-.note{list-style:none;padding:0;margin:32px auto 0;font-size:1rem;color:var(--soft)}
-.note li+li{margin-top:4px}
-#top{padding:88px 0 72px}
-#price{padding-bottom:120px}
-@media(min-width:800px){#top{padding:128px 0 96px}section{padding:96px 0}}
+#top{padding:144px 0 72px}
+@media(min-width:800px){#top{padding:184px 0 96px}section{padding:96px 0}}
 @media(prefers-reduced-motion:no-preference){header,main{animation:in .7s .05s ease-out both}}
 @keyframes in{from{opacity:0}}
-/* 가격: 100만원에 줄이 그어져 지워지고 49만원이 내려온다. .motion 은 스크립트가 붙이고, 없으면(움직임 줄이기) 둘 다 정지 상태로 보인다 */
-.val{display:block;margin-bottom:4px;color:var(--pop);font-size:clamp(1.1875rem,2.2vw,1.5rem);font-weight:600}
-.old .cost{display:inline-block;position:relative;color:var(--soft);text-decoration:none}
-.old .cost::after{content:"";position:absolute;left:-.06em;right:-.06em;top:.54em;height:.07em;border-radius:1em;background:var(--pop);transform:scaleX(var(--cut,1));transform-origin:0 50%}
-.worth{margin-top:16px;font-size:clamp(1.375rem,5.4vw,2.25rem);font-weight:600;letter-spacing:-.03em;line-height:1.25;text-wrap:balance}
-.motion #price{height:260vh;height:260svh;padding:0}
-.motion #price .wrap{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center}
-.motion .deal{display:grid;align-items:end}
-.motion .deal>*{grid-area:1/1;will-change:transform,opacity}
-.motion .old .cost{color:#f6f6f8}
-/* 파란 리퀴드 글라스 버튼(플랫): 비치는 파랑 한 겹, 뒤는 흐리게, 가장자리 바로 안쪽만 빛이 꺾인 듯 밝다. index.html·how.html 함께 고칠 것 */
+/* 가격: 두 선택은 같은 크기·같은 색. 아래는 당신 몫 한 줄(작게) 대 AI 몫(큰 세 줄 → 작아지는 흐린 막대) */
+#price h2{white-space:pre-line}
+:lang(en) #price h2{font-size:clamp(1.75rem,8vw,4.25rem)}
+.two{display:grid;max-width:920px;margin:56px auto 0}
+.two>div{padding:44px 0}
+.two>div+div{border-top:1px solid #2a2a2e}
+.two h3{font-size:clamp(1.75rem,3.4vw,2.25rem);font-weight:700;letter-spacing:-.03em;line-height:1.2}
+.two p{margin-top:10px;color:var(--soft);text-wrap:balance}
+.two .cost{margin-top:20px;color:#f6f6f8;font-size:clamp(1.5rem,2.6vw,1.75rem);font-weight:600;letter-spacing:-.025em;line-height:1.25;font-variant-numeric:tabular-nums}
+.two .btn{margin-top:26px}
+.sum{list-style:none;padding:0;width:100%;max-width:340px;margin:24px auto 0;font-size:1.0625rem;color:var(--soft);font-variant-numeric:tabular-nums}
+.sum li{display:flex;justify-content:space-between;gap:16px;padding:5px 0}
+/* 스튜디오 칸: 옆 칸의 항목+합계와 같은 높이가 되도록 다섯 줄을 조금 넓게 */
+.ease li{padding:8.9px 0}.ease b{font-weight:600;color:#f6f6f8}
+/* 합계 → 판매가: 큰 합계에 취소선, 바로 그 아래에 붙여 더 큰 판매가. 두 금액이 한 덩어리로 읽혀야 한다 */
+.worth{width:100%}
+.two .was{max-width:340px;margin:16px auto 0;padding-top:20px;border-top:1px solid #2a2a2e;font-size:1.0625rem;line-height:1.4;font-variant-numeric:tabular-nums}
+.was span,.was s{display:block;width:fit-content;margin:0 auto}
+.was s{position:relative;margin-top:2px;font-size:2.5rem;font-weight:600;letter-spacing:-.03em;line-height:1.2;text-decoration:none;white-space:nowrap;transform-origin:50% 0}
+.was s::after{content:"";position:absolute;left:-.12em;right:-.12em;top:50%;border-top:3px solid #f6f6f8;transform-origin:0 50%}
+.two .cost{white-space:nowrap}
+.cost b{font-size:clamp(2.5rem,12vw,3rem);font-weight:700;letter-spacing:-.04em;line-height:1.1}
+.fall .cost{margin-top:0}
+.fall .cost b{font-size:4.25rem}
+.fall .cost span{display:inline-block;width:0} /* 폭을 0으로 두어 49만 원이 130만 원과 같은 가운데에 선다 */
+@media(max-width:480px){.fall .cost span{font-size:1.0625rem}} /* ', 평생'과 ', lifetime' 이 휴대폰 화면 밖으로 나가지 않게 */
+@media(max-width:359px){.fall .cost b{font-size:3.25rem}}
+.two .est{max-width:340px;margin:14px auto 0;font-size:.9375rem;line-height:1.5}
+.you{margin-top:88px;font-size:1rem;color:var(--soft);text-wrap:balance}
+.rest{margin-top:20px;font-size:clamp(2.75rem,11.6vw,6rem);font-weight:700;letter-spacing:-.035em;line-height:1.1}
+.ai{list-style:none;padding:0;margin:40px auto 0;font-size:clamp(2rem,8vw,3.5rem);font-weight:700;letter-spacing:-.03em;line-height:1.2}
+.ai li+li{margin-top:.4em}
+/* 큰 세 줄 뒤로는 항목 이름이 옆으로 흐르며 점점 작고 흐려지다가 세로 점 세 개로 끝난다 */
+.ai.flow{max-width:860px;font-weight:600;letter-spacing:-.025em;line-height:1.3;text-wrap:balance}
+.ai.flow li{display:inline-block;margin:.25em .45em}
+.ai.f1{margin-top:44px;font-size:clamp(1.5rem,3.4vw,2.125rem);color:#cfcfd5}
+.ai.f2{margin-top:32px;font-size:clamp(1.25rem,2.5vw,1.5625rem);color:#a3a3aa}
+.ai.f3{margin-top:26px;font-size:clamp(1.0625rem,1.9vw,1.1875rem);color:#7f7f87}
+.more{display:grid;justify-content:center;gap:11px;margin:36px auto 0}
+.more i{width:7px;height:7px;border-radius:50%;background:#a3a3aa}
+.more span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:800px){.two{grid-template-columns:1fr 1fr;margin-top:80px}.two>div{padding:12px 32px}.two>div{display:grid;grid-row:span 5;grid-template-rows:subgrid;justify-items:center;align-items:start}.two .cost{grid-row:4;align-self:end}.two .btn{grid-row:5}.two>div+div{border-top:0;border-left:1px solid #2a2a2e}.you{margin-top:136px}.ai{margin-top:56px}}
+#apply{padding:32px 0 96px}
+/* 상품 사진: Blender 로 렌더한 정지 이미지(만드는 법은 shorts-site-src/books3d). 세 장의 배율과 바닥선이 같고 가장자리는 완전한 검정이라 배경과 이어진다 */
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:48px 12px;margin:40px auto 0}
+.big{grid-column:1/-1}
+.pack{display:block;width:100%;max-width:308px;height:auto;margin:0 auto 12px}
+.big .pack{max-width:420px}
+:root:lang(en) .pack.ko,:root:lang(ko) .pack.en{display:none}
+.boxes h3{font-size:clamp(1.125rem,2.2vw,1.5rem);font-weight:700;letter-spacing:-.025em;line-height:1.3}
+.boxes article>p{margin:8px auto 0;max-width:17em;color:var(--soft);text-wrap:balance}
+.boxes article>.val{margin-top:4px;color:#f6f6f8;font-weight:600}
+.note{margin:72px auto 0;font-size:.875rem;color:var(--soft)}
+.total{margin-top:14px;font-size:clamp(2.5rem,10.5vw,5rem);font-weight:700;letter-spacing:-.035em;line-height:1.1}
+.total span{color:var(--soft)}
+.total sup{top:-1.6em;font-size:.35em}
+.own{max-width:26em;margin:16px auto 0;font-size:.9375rem;color:var(--soft);text-wrap:balance}
+/* 차례: 번호 두 자리 + 이름 */
+.toc{list-style:none;padding:0;counter-reset:n}
+.toc li{counter-increment:n;display:flex;align-items:center;height:1.72em;border-top:var(--line,1px) solid var(--rule);white-space:nowrap}
+.toc li::before{content:counter(n,decimal-leading-zero);flex:none;width:2em;font-size:.875em;font-weight:500;font-variant-numeric:tabular-nums;color:var(--sub)}
+/* 점점 세지는 흐림: 실제 글자에 blur 만 건다. --k 는 0(보이는 항목 바로 아래, 거의 선명)에서 1(맨 아래, 읽을 수 없음)까지 줄마다 조금씩 커진다 */
+.veil{filter:blur(calc(.38em*var(--k)));opacity:calc(1 - .5*var(--k))}
+.skills{display:grid;gap:64px;max-width:1072px;margin:96px auto 0;text-align:left;--sub:#8e8e96;--rule:#2a2a2e}
+.skills h3{margin-bottom:20px;font-size:1.5rem;font-weight:700;letter-spacing:-.025em}
+.skills .toc{font-size:1.0625rem;color:#e2e2e7}
+.skills>div{min-width:0}
+.skills .toc li{height:auto;min-height:2.35em;white-space:normal;line-height:1.25}
+.skills .more{margin-top:20px}
+@media(min-width:600px){.boxes{column-gap:24px}.skills{grid-template-columns:1fr 1fr;align-items:start}}
+@media(min-width:1100px){.boxes{grid-template-columns:1200fr 880fr 880fr}.big{grid-column:auto}}
+/* 각주: 본문 위첨자와 번호로 이어진다. 가장 작은 글자지만 13px, 검정 위 대비 6:1 이상 */
+sup{position:relative;top:-.6em;margin-left:.1em;font-size:.6em;font-weight:400;letter-spacing:0;line-height:0;vertical-align:baseline;white-space:nowrap}
+:is(h1,h2,.rest,.ai) sup{top:-1.45em;font-size:.32em;font-weight:500}
+sup a{color:inherit;text-decoration:none}
+sup a:hover{text-decoration:underline}
+.fn{max-width:920px;margin:0 auto;padding:24px 0 88px 1.6em;border-top:1px solid #2a2a2e;font-size:.8125rem;line-height:1.55;letter-spacing:0;color:#929299;text-align:left}
+.fn li{padding-left:.3em}
+.fn li+li{margin-top:7px}
+.fn li:target{color:#f6f6f8}
+/* .wait 는 스크립트가 화면 아래에 있는 줄에만 붙인다. 움직임 줄이기에서는 규칙이 없어 그대로 보인다 */
+@media(prefers-reduced-motion:no-preference){.ai li{transition:opacity .8s ease-out,transform .8s cubic-bezier(.2,.7,.2,1)}.ai li.wait{opacity:0;transform:translateY(14px)}}
+/* 합계가 크게 나옴 → 취소선 → 작아지며 회색 → 판매가가 내려옴. 한 번만 재생하고, 끝 모습은 위의 기본 규칙 그대로다 */
+@media(prefers-reduced-motion:no-preference){
+.fall.wait :is(.was span,.was s),.fall.wait .cost{opacity:0}
+.fall.play .was span{animation:in .6s ease-out both}
+.fall.play .was s{animation:total 2.2s both}
+.fall.play .was s::after{animation:strike .5s 1.05s cubic-bezier(.6,0,.2,1) both}
+.fall.play .cost{animation:land 1s 2.1s cubic-bezier(.2,.7,.2,1) both}}
+@keyframes total{0%{opacity:0;color:#f6f6f8;transform:scale(1.6);animation-timing-function:ease-out}28%,72%{opacity:1;color:#f6f6f8;transform:scale(1.6);animation-timing-function:cubic-bezier(.45,0,.15,1)}}
+@keyframes strike{from{transform:scaleX(0)}}
+@keyframes land{from{opacity:0;transform:translateY(-20px)}}
+/* 파란 리퀴드 글라스 버튼(플랫): 비치는 파랑 한 겹, 뒤는 흐리게, 가장자리 바로 안쪽만 빛이 꺾인 듯 밝다. 세 페이지(index·how·price) 함께 고칠 것 */
 .btn{--tint:rgba(0,84,222,.88);--tint-on:rgba(0,76,208,.88);--rim:.72;position:relative;line-height:26px;background:var(--tint);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
  -webkit-tap-highlight-color:transparent;transition:transform .5s cubic-bezier(.25,1.35,.45,1),background-color .25s}
 body .btn{--tint:rgba(18,106,250,.88);--tint-on:rgba(30,114,255,.88)}
@@ -69,76 +152,279 @@ body .btn{--tint:rgba(18,106,250,.88);--tint-on:rgba(30,114,255,.88)}
 .btn:active{transform:scale(.965);transition-duration:.12s}
 @media(prefers-reduced-transparency:reduce){.btn{background:var(--blue);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){.btn{transition:none}.btn:active{transform:none}}
+/* 맨 위 메뉴 바. .night 는 어두운 구간 위에 있을 때. 흐림은 ::before 에 둔다(header 에 직접 걸면 전체 화면 메뉴가 바 안에 갇힌다). 세 페이지(index·how·price) 함께 고칠 것 */
+.bar{--ink:#111113;--dim:#5c5c62;--glass:rgba(255,255,255,.78);--solid:#fff;--tile:#f4f4f6;--tile-on:#eaeaee;--line:rgba(0,0,0,.09);position:fixed;left:0;right:0;top:0;z-index:50;height:56px;color:var(--ink);transition:color .25s}
+.bar.night{--ink:#f6f6f8;--dim:#b4b4bb;--glass:rgba(12,12,14,.7);--solid:#000;--tile:#1c1c1f;--tile-on:#29292d;--line:rgba(255,255,255,.13)}
+.bar::before{content:"";position:absolute;inset:0;background:var(--glass);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);transition:background-color .25s,border-color .25s}
+.bar .wrap{position:relative;display:flex;align-items:center;height:56px}
+.bar .brand{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:-8px;padding:0}
+.bar .brand img{display:block;width:28px;height:28px}
+.menu{display:flex;align-items:center;flex:1;margin-left:20px}
+.menu ul{display:flex;gap:28px;list-style:none;padding:0}
+.menu li a{display:block;padding:10px 0;font-size:.9375rem;line-height:24px;color:var(--dim);text-decoration:none;white-space:nowrap}
+.menu li a:hover,.menu li a[aria-current]{color:var(--ink)}
+.menu li a[aria-current]{font-weight:600}
+.menu .lang{margin:0 12px 0 auto}
+.menu .lang button{color:var(--dim);white-space:nowrap}
+.menu .lang button[aria-pressed=true]{color:var(--ink)}
+.bar .btn{flex:none;margin:0;padding:7px 16px;font-size:.9375rem;line-height:20px;white-space:nowrap}
+.bar .btn::after{content:"";position:absolute;inset:-5px 0}
+.bar.night .btn{--tint:rgba(18,106,250,.88);--tint-on:rgba(30,114,255,.88)}
+.bar.night :focus-visible{outline-color:#5ea3ff}
+.burger{display:none;position:relative;width:44px;height:44px;margin:0 -10px 0 8px;padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.burger i{position:absolute;left:12px;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s}
+.burger i:nth-child(1){top:17px}.burger i:nth-child(2){top:25px}
+.open .burger i:nth-child(1){transform:translateY(4px) rotate(45deg)}
+.open .burger i:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
+@media(max-width:799px){
+ .burger{display:block}
+ .bar .btn{margin-left:auto}
+ .menu{position:fixed;left:0;right:0;top:56px;bottom:0;margin:0;padding:20px 24px 32px;flex-direction:column;align-items:stretch;background:var(--solid);overflow-y:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+ /* 보임은 곧바로: 늦으면 첫 항목에 포커스가 가지 않는다 */
+ .open .menu{visibility:visible;opacity:1;transition:opacity .2s}
+ .open.bar::before{background:var(--solid)}
+ .menu ul{display:block}
+ .menu li+li{border-top:1px solid var(--line)}
+ .menu li a{padding:16px 0;font-size:1.625rem;line-height:1.3;font-weight:600;letter-spacing:-.025em;color:var(--ink)}
+ .menu li a[aria-current]{color:var(--dim)}
+ .menu .lang{margin:20px 0 0 -10px}
+ .menu .lang button{font-size:1.0625rem}
+ html:has(.bar.open){overflow:hidden}
+}
+@media(prefers-reduced-transparency:reduce){.bar::before{background:var(--solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){.bar,.bar::before,.menu,.burger i{transition:none}}
+/* '상품' 펼침: 넓은 화면은 바(.bar::before)가 그대로 아래로 늘어나고, '상품' 글자 아래에 두 항목이 세로로 나온다. 휴대폰은 전체 화면 메뉴 안에 바로 늘어놓는다 */
+.drop{font:inherit;font-size:.9375rem;line-height:24px;display:block;padding:10px 0;border:0;background:none;color:var(--dim);white-space:nowrap;cursor:pointer}
+.drop:hover,.drop.on,.drop[aria-expanded=true]{color:var(--ink)}
+.drop.on{font-weight:600}
+.group{display:none}
+@media(min-width:800px){
+ .prod{position:relative}
+ .bar::before{transition:bottom .28s cubic-bezier(.3,0,.2,1),background-color .25s,border-color .25s}
+ .bar:has(.drop[aria-expanded=true])::before{bottom:-112px;background:var(--solid)}
+ .pair{position:absolute;left:0;top:50px;z-index:1;visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .16s,transform .28s,visibility .16s}
+ .drop[aria-expanded=true]~.pair{visibility:visible;opacity:1;transform:none;transition:opacity .24s .06s,transform .28s cubic-bezier(.3,0,.2,1)}
+ /* 늘어난 바 전체에서 마우스가 머물 수 있게 하는 투명한 자리 */
+ .prod:has(.drop[aria-expanded=true])::after{content:"";position:fixed;left:0;right:0;top:50px;height:118px}
+}
+@media(max-width:799px){
+ .drop{display:none}
+ .group{display:block;padding:16px 0 8px;font-size:.9375rem;color:var(--dim)}
+ .menu .pair a{padding:10px 0}
+ .pair{padding-bottom:6px}
+}
+@media(prefers-reduced-motion:reduce){.bar::before,.pair,.drop[aria-expanded=true]~.pair{transition:none}}
+sup{font-size:1em;font-weight:500;line-height:0;vertical-align:baseline;position:relative;top:-.55em;letter-spacing:0;margin-left:1px}
+sup a{font-size:.6875rem}
+sup i{font-style:normal;font-size:.6875rem}
+.two .cost>sup{top:-1.05em}
+:is(h1,h2,.rest,.ai) sup{font-size:1em;top:-.66em}
+:is(h1,h2,.rest,.ai) sup a{font-size:.75rem}
 </style>
 </head>
 <body>
-<header class="wrap">
-  <a class="back" href="index.html" data-en="Back to home">처음으로</a>
-  <div class="lang" role="group" aria-label="Language">
-    <button type="button" data-lang="ko" lang="ko" aria-pressed="true">한국어</button>
-    <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
-  </div>
-</header>
+<header class="bar night"><div class="wrap">
+  <a class="brand" data-page="index.html" href="index.html" aria-label="처음으로" data-en-label="Back to home"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b63e5'/%3E%3Crect x='11' y='7' width='10' height='18' rx='2' fill='%23fff'/%3E%3C/svg%3E" alt="" width="28" height="28"></a>
+  <nav class="menu" id="menu" aria-label="메뉴" data-en-label="Menu">
+    <ul>
+      <li class="prod">
+        <button class="drop on" type="button" aria-expanded="false" aria-controls="products" data-en="Product">상품</button>
+        <span class="group" data-en="Product">상품</span>
+        <div class="pair" id="products">
+          <a data-page="index.html" href="index.html" data-en="Studio">스튜디오</a>
+          <a href="#top" aria-current="page" data-en="Masterclass">마스터 클래스</a>
+        </div>
+      </li>
+      <li><a data-page="price.html" href="price.html" data-en="Pricing">가격</a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="ko" lang="ko" aria-pressed="true">한국어</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+    </div>
+  </nav>
+  <a class="btn" href="mailto:jisenmov@gmail.com?subject=%EC%BD%94%EC%8A%A4%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" data-en="Sign up early">사전 신청</a>
+  <button class="burger" type="button" aria-label="메뉴" data-en-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</div></header>
 <main>
 <section id="top"><div class="wrap">
   <p class="kick" data-en="On your own, on repeat.">혼자서도, 계속.</p>
-  <h1 data-en="100+ hours of trial and error, in&nbsp;one&nbsp;hour.">100시간 넘는 시행착오를, 1시간&nbsp;안에.</h1>
-  <p class="lead" data-en="A five-lesson video course on automating your Shorts.">쇼츠 자동화 영상 코스, 5강.</p>
+  <h1><span data-en="150+ hours of trial and error,">150시간 넘는 시행착오를,</span><sup><a href="#fn1">&#8288;1</a></sup> <span data-en="in&nbsp;about an&nbsp;hour.">약&nbsp;1시간에.</span><sup><a href="#fn2">&#8288;2</a></sup></h1>
+  <p class="lead"><span data-en="A five-lesson video course on automating your Shorts.">쇼츠 자동화 영상 코스, 5강.</span><sup><a href="#fn3">&#8288;3</a></sup></p>
   <a class="btn" href="mailto:jisenmov@gmail.com?subject=%EC%BD%94%EC%8A%A4%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" data-en="Sign up early">사전 신청하기</a>
 </div></section>
 <section id="course"><div class="wrap">
-  <h2 data-en="From setup to scheduling.">설치부터 예약까지.</h2>
+  <h2><span data-en="From setup to scheduling.">설치부터 예약까지.</span><sup><a href="#fn2">&#8288;2</a></sup></h2>
   <ol class="course">
     <li><b aria-hidden="true">1</b><div><h3 data-en="Set up the tools">준비물 설치</h3></div><span class="min" data-en="10–15 min">약 10~15분</span></li>
-    <li><b aria-hidden="true">2</b><div><h3 data-en="Pick the part">구간 고르기</h3></div><span class="min" data-en="10–15 min">약 10~15분</span></li>
+    <li><b aria-hidden="true">2</b><div><h3 data-en="Pick the part&nbsp;with&nbsp;AI">AI로 구간 고르기</h3></div><span class="min" data-en="10–15 min">약 10~15분</span></li>
     <li><b aria-hidden="true">3</b><div><h3 data-en="Automate vertical edits and captions">세로 편집·자막 자동화</h3></div><span class="min" data-en="10–15 min">약 10~15분</span></li>
-    <li><b aria-hidden="true">4</b><div><h3 data-en="Review">검수</h3><p data-en="Captions, personal information, music">자막·개인정보·음악</p></div><span class="min" data-en="10–15 min">약 10~15분</span></li>
+    <li><b aria-hidden="true">4</b><div><h3 data-en="AI check and your final look">AI 점검과 마지막&nbsp;확인</h3><p data-en="Captions, music">자막·음악</p></div><span class="min" data-en="10–15 min">약 10~15분</span></li>
     <li><b aria-hidden="true">5</b><div><h3 data-en="Schedule uploads">업로드 예약</h3></div><span class="min" data-en="10–15 min">약 10~15분</span></li>
   </ol>
-  <p class="with"><span data-en="Files included">함께 주는 파일</span><b data-en="Skill files for editing and review">편집·검수 스킬 파일</b></p>
+</div></section>
+<section id="files"><div class="wrap">
+  <h2 data-en="What’s in the Masterclass.">마스터 클래스 구성.</h2>
+  <div class="boxes">
+    <article class="big">
+      <img class="pack ko" src="assets/pack-course-ko.webp" width="1200" height="1760" loading="lazy" decoding="async" alt="‘영상 코스’라고 적힌 검정 제품 상자. 앞면에 파란 영화 슬레이트가 크게 그려져 있다.">
+      <img class="pack en" src="assets/pack-course-en.webp" width="1200" height="1760" loading="lazy" decoding="async" alt="Black product box titled Video Course, with a large blue film clapperboard on the front.">
+      <h3><span data-en="Video course, 5 lessons">영상 코스 5강</span></h3>
+      <p class="val" data-en="$379">50만 원</p>
+      <p data-en="From setup to scheduling&nbsp;uploads.">설치부터 업로드&nbsp;예약까지.</p>
+    </article>
+    <article>
+      <img class="pack ko" src="assets/pack-edit-ko.webp" width="880" height="1760" loading="lazy" decoding="async" alt="‘편집 스킬’이라고 적힌 파란 양장본. 앞면에 가운데가 잘린 필름이 있다.">
+      <img class="pack en" src="assets/pack-edit-en.webp" width="880" height="1760" loading="lazy" decoding="async" alt="Blue hardcover book titled Editing Skill, with a strip of film cut in two on the front.">
+      <h3><span data-en="Editing skill file">편집 스킬 파일</span></h3>
+      <p class="val" data-en="$379">50만 원</p>
+      <p data-en="For editing Shorts, 34&nbsp;items.">쇼츠를 편집하는 34개&nbsp;항목.</p>
+    </article>
+    <article>
+      <img class="pack ko" src="assets/pack-review-ko.webp" width="880" height="1760" loading="lazy" decoding="async" alt="‘검수 스킬’이라고 적힌 남색 양장본. 앞면에 틀린 글자를 지우는 큰 파란 교정 부호가 있다.">
+      <img class="pack en" src="assets/pack-review-en.webp" width="880" height="1760" loading="lazy" decoding="async" alt="Navy hardcover book titled Review Skill, with a large blue proofreading mark deleting a typo on the front.">
+      <h3><span data-en="Review skill file">검수 스킬 파일</span></h3>
+      <p class="val" data-en="$229">30만 원</p>
+      <p data-en="For reviewing Shorts, 21&nbsp;items.">쇼츠를 검수하는 21개&nbsp;항목.</p>
+    </article>
+  </div>
+  <p class="note"><span data-en="Sample contents">구성 예시</span><sup><a href="#fn3">&#8288;3</a></sup><span data-en=". Provided as video and files, not physical&nbsp;boxes.">. 실물 상자가 아닌 영상과 파일로&nbsp;제공합니다.</span></p>
+  <p class="total"><span data-en="Total">합계</span> <b data-en="$987">130만 원</b><sup><a href="#fn4">&#8288;4</a></sup></p>
+  <p class="own" data-en="Item values are our own estimates. These items have not been sold separately at these prices.">항목별 금액은 저희가 책정한 가치이며, 따로 판매한 적이 있는 가격이 아닙니다.</p>
+  <div class="skills">
+    <div>
+      <h3 data-en="Editing Skill, 34 items">편집 스킬 34개 항목</h3>
+      <ol class="toc"><li><span data-en="Picking the part">구간 고르기</span></li><li><span data-en="Opening hook">첫 2초 훅</span></li><li><span data-en="Start and end points">시작·끝 잡기</span></li><li><span class="veil" style="--k:0.144" data-en="Skipping intros">인사말 빼기</span></li><li><span class="veil" style="--k:0.379" data-en="Trimming silence">무음 정리</span></li><li><span class="veil" style="--k:0.668" data-en="Cutting repeats">반복 덜어내기</span></li><li><span class="veil" style="--k:1" data-en="Transitions">장면 전환</span></li></ol>
+      <p class="more"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span data-en="And more">그 밖에도 더</span></p>
+    </div>
+    <div>
+      <h3 data-en="Review Skill, 21 items">검수 스킬 21개 항목</h3>
+      <ol class="toc"><li><span data-en="Typos">오탈자</span></li><li><span data-en="Missing words">빠진 말</span></li><li><span class="veil" style="--k:0.105" data-en="Names and numbers">이름·숫자 대조</span></li><li><span class="veil" style="--k:0.277" data-en="Doubled captions">겹친 자막</span></li><li><span class="veil" style="--k:0.489" data-en="Captions behind buttons">버튼에 가린 자막</span></li><li><span class="veil" style="--k:0.732" data-en="Cropped faces">얼굴 잘림</span></li><li><span class="veil" style="--k:1" data-en="Black frames">검은 화면</span></li></ol>
+      <p class="more"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span data-en="And more">그 밖에도 더</span></p>
+    </div>
+  </div>
 </div></section>
 <section id="price"><div class="wrap">
-  <div class="deal">
-    <p class="old"><span class="val" lang="en">Value</span> <s class="cost" data-en="$1,000">100만원</s></p>
-    <p class="cost now" data-en="$490">49만원</p>
+  <h2><span data-en="Easy when we do&nbsp;it.&#10;Less when you learn&nbsp;it.">맡기면 편하게. 배우면&nbsp;싸게.</span><sup><a href="#fn5">&#8288;5</a></sup></h2>
+  <div class="two">
+    <div>
+      <h3 data-en="Studio">스튜디오</h3>
+      <p data-en="5 Shorts a week, made by us.">주 5편, 저희가 만듭니다.</p>
+      <div class="worth"><ul class="sum ease">
+        <li><span data-en="Time to learn">배우는 시간</span><b data-en="None">없음</b></li>
+        <li><span data-en="Things to install">설치할 것</span><b data-en="None">없음</b></li>
+        <li><span data-en="AI subscriptions">AI 구독료</span><b data-en="No extra fee">따로 없음</b></li>
+        <li><span data-en="Editing and review">편집·검수</span><b data-en="No worries">걱정 없음</b></li>
+        <li><span data-en="Revisions">수정</span><b data-en="One per Short">편당 1회</b></li>
+      </ul></div>
+      <p class="cost"><span data-en="">월 </span><b data-en="$249">24만 9천 원</b><span data-en=" a month"></span><sup><a href="#fn6">&#8288;6</a></sup></p>
+      <a class="btn" data-mail="service" href="mailto:jisenmov@gmail.com?subject=%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%20%EB%AC%B8%EC%9D%98" data-en="Ask about Studio">스튜디오 문의</a>
+    </div>
+    <div class="fall">
+      <h3 data-en="Masterclass">마스터 클래스</h3>
+      <p data-en="Take the course. Make your own.">코스로 배워 직접 만듭니다.</p>
+      <div class="worth">
+      <p class="was"><span><bdi data-en="Total">합계</bdi><sup><a href="#fn4">&#8288;4</a></sup></span><s data-en="$987">130만 원</s></p></div>
+      <p class="cost"><b data-en="$370">49만 원</b><span>, <bdi style="color:var(--pop)" data-en="lifetime">평생</bdi><sup><a href="#fn7">&#8288;7</a><i>, </i><a href="#fn8">&#8288;8</a></sup></span></p>
+      <p class="est" data-en="Item values are our own estimates. These items have not been sold separately at these prices.">항목별 금액은 저희가 책정한 가치이며, 따로 판매한 적이 있는 가격이 아닙니다.</p>
+    </div>
   </div>
-  <div class="rest">
-  <p class="worth" data-en="A&nbsp;$1,000&nbsp;value, for&nbsp;$490.">100만원 가치를, 49만원에.</p>
-  <p class="once" data-en="₩490,000 · one-time">$490 · 1회</p>
-  <p class="lead" data-en="Still in production. We are only taking early sign-ups, with no payment&nbsp;now.">아직 제작 중입니다. 사전 신청만 받고 지금은 결제하지&nbsp;않습니다.</p>
-  <a class="btn" href="mailto:jisenmov@gmail.com?subject=%EC%BD%94%EC%8A%A4%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" data-en="Sign up early">사전 신청하기</a>
-  <ul class="note"><li data-en="Tool subscriptions are not included.">도구 구독료 별도</li><li data-en="Views and income are not guaranteed.">조회수·수익은 보장하지 않습니다</li></ul>
-  </div>
+  <p class="you" data-en="You: add your video · final&nbsp;check · schedule&nbsp;uploads">당신은 영상 넣기 · 마지막 확인 · 업로드&nbsp;예약</p>
+  <h3 class="rest"><span data-en="AI does the&nbsp;rest.">나머지는 AI가.</span><sup><a href="#fn9">&#8288;9</a><i>, </i><a href="#fn10">&#8288;10</a></sup></h3>
+  <ul class="ai">
+    <li data-en="Picking the part">구간 고르기</li>
+    <li data-en="Opening hook">첫 2초 훅</li>
+    <li data-en="Typos">오탈자</li>
+  </ul>
+  <ul class="ai flow f1"><li data-en="Start and end points">시작·끝 잡기</li><li data-en="Skipping intros">인사말 빼기</li><li data-en="Vertical framing">세로 화면</li><li class="veil" style="--k:0.025" data-en="Trimming silence">무음 정리</li><li class="veil" style="--k:0.037" data-en="Captions">자막</li><li class="veil" style="--k:0.049" data-en="Cutting repeats">반복 덜어내기</li><li class="veil" style="--k:0.062" data-en="Zooms">확대</li><li class="veil" style="--k:0.076" data-en="Transitions">장면 전환</li><li class="veil" style="--k:0.09" data-en="B-roll">보조 화면</li><li class="veil" style="--k:0.105" data-en="Arrows">화살표 표시</li><li class="veil" style="--k:0.12" data-en="Sound effects">효과음</li><li class="veil" style="--k:0.136" data-en="Color correction">색 보정</li><li class="veil" style="--k:0.152" data-en="Matching brightness">밝기 맞추기</li></ul>
+  <ul class="ai flow f2"><li class="veil" style="--k:0.169" data-en="Sharpness">선명도</li><li class="veil" style="--k:0.186" data-en="Transcribing">받아쓰기</li><li class="veil" style="--k:0.204" data-en="Caption sync">자막 싱크</li><li class="veil" style="--k:0.222" data-en="Line breaks">자막 줄바꿈</li><li class="veil" style="--k:0.24" data-en="Caption position">자막 위치</li><li class="veil" style="--k:0.258" data-en="Caption size">자막 크기</li><li class="veil" style="--k:0.277" data-en="Fonts">글꼴</li><li class="veil" style="--k:0.296" data-en="Text outlines">글자 외곽선</li><li class="veil" style="--k:0.316" data-en="Keyword highlights">핵심어 강조</li><li class="veil" style="--k:0.335" data-en="Missing words">빠진 말</li><li class="veil" style="--k:0.355" data-en="Names and numbers">이름·숫자 대조</li><li class="veil" style="--k:0.375" data-en="Doubled captions">겹친 자막</li><li class="veil" style="--k:0.396" data-en="Noise reduction">노이즈 줄이기</li><li class="veil" style="--k:0.417" data-en="Volume leveling">음량 맞추기</li><li class="veil" style="--k:0.437" data-en="Voice over music">목소리·음악 균형</li><li class="veil" style="--k:0.459" data-en="Effect timing">효과음 타이밍</li><li class="veil" style="--k:0.48" data-en="Audio fades">소리 페이드</li></ul>
+  <ul class="ai flow f3"><li class="veil" style="--k:0.502" data-en="Split screen">화면 분할</li><li class="veil" style="--k:0.524" data-en="Empty bars">빈 띠 없애기</li><li class="veil" style="--k:0.546" data-en="Cropped faces">얼굴 잘림</li><li class="veil" style="--k:0.568" data-en="Captions behind buttons">버튼에 가린 자막</li><li class="veil" style="--k:0.59" data-en="Phone-size check">휴대폰 크기로 보기</li><li class="veil" style="--k:0.613" data-en="Sound-off check">소리 끄고 보기</li><li class="veil" style="--k:0.636" data-en="Context check">앞뒤 맥락</li><li class="veil" style="--k:0.659" data-en="Cut-off sentences">잘린 문장</li><li class="veil" style="--k:0.682" data-en="Hook matches story">훅·본문 일치</li><li class="veil" style="--k:0.706" data-en="Ending check">결말 확인</li><li class="veil" style="--k:0.729" data-en="Black frames">검은 화면</li><li class="veil" style="--k:0.753" data-en="Glitches">깨진 화면</li><li class="veil" style="--k:0.777" data-en="Audio pops">소리 튐</li><li class="veil" style="--k:0.801" data-en="Aspect ratio">화면비</li><li class="veil" style="--k:0.825" data-en="Length">길이</li><li class="veil" style="--k:0.85" data-en="Resolution">해상도</li><li class="veil" style="--k:0.874" data-en="Thumbnail frame">썸네일 장면</li><li class="veil" style="--k:0.899" data-en="Thumbnail text">썸네일 문구</li><li class="veil" style="--k:0.924" data-en="Title and description drafts">제목·설명 초안</li><li class="veil" style="--k:0.949" data-en="Fix notes">수정점 기록</li><li class="veil" style="--k:0.975" data-en="Recheck after fixes">고친 뒤 재검수</li><li class="veil" style="--k:1" data-en="Music check">음악 점검</li></ul>
+  <p class="more"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span data-en="And more">그 밖에도 더</span></p>
 </div></section>
+<section id="apply"><div class="wrap">
+  <p class="lead"><span data-en="The course is still in production. We are only taking early sign&#8209;ups, with no payment&nbsp;now.">코스는 아직 제작 중입니다. 사전&nbsp;신청만 받고 지금은 결제하지&nbsp;않습니다.</span><sup><a href="#fn3">&#8288;3</a></sup></p>
+  <a class="btn" href="mailto:jisenmov@gmail.com?subject=%EC%BD%94%EC%8A%A4%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" data-en="Sign up early for the course">코스 사전 신청하기</a>
+</div></section>
+<footer class="wrap"><ol class="fn">
+  <li id="fn1" data-en="The 150 hours are based on the operator's own working time. They do not indicate how much time a student will spend or save.">150시간은 운영자 본인의 작업 시간을 기준으로 한 것이며, 수강생이 들이거나 줄이게 되는 시간을 뜻하지 않습니다.</li>
+  <li id="fn2" data-en="About an hour, and 10–15 minutes per lesson, refer to video length only. Setup and practice time is not included and varies with your environment.">약 1시간과 강의별 10~15분은 영상 길이 기준입니다. 설치와 실습에 걸리는 시간은 포함되지 않으며, 사용 환경에 따라 다릅니다.</li>
+  <li id="fn3" data-en="The course is in production. Its structure, content, price, and release date may change, and the release may be canceled. Early sign-up is not a payment or a contract.">코스는 제작 중이며 구성, 내용, 가격, 출시 시기가 바뀌거나 출시가 취소될 수 있습니다. 사전 신청은 결제나 계약이 아닙니다.</li>
+  <li id="fn4" data-en="Item values and the total are our own estimates. The items have not been sold separately at these prices, and the total is not a previous selling price.">항목별 금액과 합계는 저희가 자체적으로 책정한 가치입니다. 해당 금액으로 따로 판매한 적이 없으며, 이전 판매가를 뜻하지 않습니다.</li>
+  <li id="fn5" data-en="Neither Studio nor Masterclass guarantees views, income, or channel growth.">스튜디오와 마스터 클래스 모두 조회수, 수익, 채널 성장을 보장하지 않습니다.</li>
+  <li id="fn6" data-en="The Studio price is based on 5 Shorts a week. Please confirm the scope and price when you contact us.">스튜디오 요금은 주 5편 기준입니다. 작업 범위와 요금은 상담할 때 확인해 주세요.</li>
+  <li id="fn7" data-en="Lifetime means you pay once and use it with no time limit. If the service shuts down, it may become hard to use.">‘평생’은 한 번 결제하고 기간 제한 없이 이용한다는 뜻입니다. 서비스가 종료되면 이용이 어려울 수 있습니다.</li>
+  <li id="fn8" data-en="AI tool subscriptions for the course are not included. Third-party AI services may change their prices, features, and policies, and methods shown in the course may stop working as shown.">코스에 필요한 AI 도구 구독료는 별도입니다. 외부 AI 서비스의 요금, 기능, 정책은 바뀔 수 있으며, 그에 따라 코스에서 다루는 방법이 그대로 작동하지 않을 수 있습니다.</li>
+  <li id="fn9" data-en="AI output can be wrong, so you need to check it yourself before publishing. The tasks listed are not always fully automatic, and some may need manual work.">AI 결과물은 틀릴 수 있으므로 게시 전에 본인이 직접 확인해야 합니다. 나열한 작업이 항상 완전 자동으로 처리되는 것은 아니며, 직접 해야 하는 부분이 있을 수 있습니다.</li>
+  <li id="fn10" data-en="Whoever publishes a video is responsible for music and video copyright, the rights of people shown, and platform policies. The checks do not guarantee that a video is free of infringement or policy violations.">음악과 영상의 저작권, 초상권, 플랫폼 정책을 지킬 책임은 게시하는 사람에게 있습니다. 점검 기능은 권리 침해나 정책 위반이 없음을 보증하지 않습니다.</li>
+</ol></footer>
 </main>
 <script>
 (() => {
   const $ = s => [...document.querySelectorAll(s)], texts = $('[data-en]');
-  const TITLE = {ko: document.title, en: 'On your own, on repeat.'}, SUBJECT = {ko: '코스 사전 신청', en: 'Course early sign-up'};
+  const TITLE = {ko: document.title, en: 'On your own, on repeat.'};
+  // [제목, 본문]. 스튜디오 본문은 price.html 에서 주 5편을 고른 문의 메일과 같다
+  const MAIL = {
+    course: {ko: ['코스 사전 신청'], en: ['Course early sign-up']},
+    service: {
+      ko: ['스튜디오 문의', '영상 링크: \r\n쓰고 싶은 구간(맡기시려면 비워 두세요): \r\n\r\n원하는 요금제: 주 5편'],
+      en: ['Studio inquiry', 'Video link: \r\nPart to use (leave blank if you want us to choose): \r\n\r\nPlan: 5 Shorts a week']
+    }
+  };
+  const labelled = $('[data-en-label]');
   texts.forEach(e => e.dataset.ko = e.textContent);
+  labelled.forEach(e => e.dataset.koLabel = e.getAttribute('aria-label'));
   const setLang = l => {
     const lang = l === 'en' ? 'en' : 'ko';
     document.documentElement.lang = lang; document.title = TITLE[lang];
     texts.forEach(e => e.textContent = e.dataset[lang]);
-    $('.btn').forEach(a => a.href = a.href.split('?')[0] + '?subject=' + encodeURIComponent(SUBJECT[lang]));
-    $('.back')[0].href = 'index.html?lang=' + lang;
+    $('.btn').forEach(a => {
+      const [subject, body] = MAIL[a.dataset.mail || 'course'][lang];
+      a.href = a.href.split('?')[0] + '?subject=' + encodeURIComponent(subject) + (body ? '&body=' + encodeURIComponent(body) : '');
+    });
+    labelled.forEach(e => e.setAttribute('aria-label', e.dataset[lang + 'Label']));
+    $('[data-page]').forEach(a => a.href = a.dataset.page + '?lang=' + lang);
     $('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   };
   $('.lang button').forEach(b => b.onclick = () => { setLang(b.dataset.lang); try { localStorage.setItem('lang', b.dataset.lang); } catch (e) {} });
-  // ---- 가격 연출: 스크롤 위치만 읽어 바꾼다 ----
-  const root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const [price, old, now, rest] = ['#price', '.old', '.now', '.rest'].map(q => $(q)[0]);
-  const seg = (p, a, b) => { const t = Math.min(1, Math.max(0, (p - a) / (b - a))); return t * t * (3 - 2 * t); };
-  const put = (e, o, y) => { e.style.opacity = o; e.style.transform = y ? `translateY(${y}px)` : ''; e.style.visibility = o === 0 ? 'hidden' : ''; };
-  const draw = () => {
-    const on = !calm.matches && innerHeight >= 620;
-    root.classList.toggle('motion', on);
-    if (!on) { [old, now, rest].forEach(e => put(e, '', 0)); old.style.removeProperty('--cut'); return; }
-    const p = -price.getBoundingClientRect().top / (price.offsetHeight - innerHeight), out = seg(p, .42, .58), drop = seg(p, .5, .72), r = seg(p, .7, .85);
-    old.style.setProperty('--cut', seg(p, .12, .4));
-    put(old, 1 - out, 40 * out); put(now, drop, -110 * (1 - drop)); put(rest, r, 30 * (1 - r));
+  // 휴대폰 메뉴: ≡ 로 열고, Esc·항목 선택·화면 넓힘으로 닫는다. 열려 있는 동안 본문은 눌리지 않는다. 세 페이지(index·how·price) 함께 고칠 것
+  const bar = $('.bar')[0], burger = $('.burger')[0], page = $('main')[0];
+  const openMenu = (open, back) => {
+    if (open === bar.classList.contains('open')) return;
+    bar.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); page.inert = open;
+    if (open) $('.menu a')[0].focus(); else if (back) burger.focus();
   };
-  addEventListener('scroll', draw, {passive: true}); addEventListener('resize', draw); calm.addEventListener('change', draw); draw();
+  burger.onclick = () => openMenu(!bar.classList.contains('open'), true);
+  addEventListener('keydown', e => { if (e.key === 'Escape') openMenu(false, true); });
+  $('.bar a').forEach(a => a.addEventListener('click', () => openMenu(false)));
+  matchMedia('(min-width:800px)').addEventListener('change', e => { if (e.matches) openMenu(false); });
+  // '상품' 펼침: 마우스는 올리면, 터치·키보드는 누르면 열린다. Esc·바깥 누름·포커스가 나가면 닫힌다. 눌러서 연 것은 마우스가 나가도 남는다
+  const prod = $('.prod')[0], drop = $('.drop')[0];
+  let pinned = false, leave = 0;
+  const unfold = (open, pin) => { clearTimeout(leave); pinned = open && !!pin; drop.setAttribute('aria-expanded', open); };
+  const unfolded = () => drop.getAttribute('aria-expanded') === 'true';
+  prod.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { clearTimeout(leave); if (!unfolded()) unfold(true); } });
+  prod.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !pinned) leave = setTimeout(() => unfold(false), 180); });
+  drop.onclick = () => unfold(!(unfolded() && pinned), true);
+  drop.onkeydown = e => { if (e.key === 'ArrowDown') { e.preventDefault(); unfold(true, true); $('.pair a')[0].focus(); } };
+  prod.addEventListener('focusout', e => { if (e.relatedTarget && !prod.contains(e.relatedTarget)) unfold(false); });
+  addEventListener('pointerdown', e => { if (!prod.contains(e.target)) unfold(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && unfolded()) { const back = prod.contains(document.activeElement); unfold(false); if (back) drop.focus(); } });
+  $('.bar a').forEach(a => a.addEventListener('click', () => unfold(false)));
+  addEventListener('pagehide', () => unfold(false));
+  // AI 목록: 화면에 들어올 때 한 번 은은하게 나타난다
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.remove('wait'); io.unobserve(e.target); }
+    }), {rootMargin: '0px 0px -8% 0px'});
+    $('.ai li').forEach(e => { if (e.getBoundingClientRect().top > innerHeight) { e.classList.add('wait'); io.observe(e); } });
+    // 마스터 클래스 가격: 판매가 자리까지 화면에 들어오면 합계 → 취소선 → 판매가를 한 번 재생한다
+    const fall = $('.fall')[0], cost = fall.querySelector('.cost');
+    const drop = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting && e.boundingClientRect.top >= 0) return;
+      drop.disconnect(); fall.classList.remove('wait');
+      if (e.isIntersecting) fall.classList.add('play');
+    }, {rootMargin: '0px 0px -8% 0px'});
+    if (cost.getBoundingClientRect().top > innerHeight) { fall.classList.add('wait'); drop.observe(cost); }
+  }
   let saved = null;
   try { saved = localStorage.getItem('lang'); } catch (e) {}
   setLang(new URLSearchParams(location.search).get('lang') || saved || 'ko');
