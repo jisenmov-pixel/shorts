@@ -42,7 +42,6 @@ h3{font-size:1.625rem;line-height:1.25;font-weight:700;letter-spacing:-.025em}
 #top{min-height:0;padding:56px 0 96px}
 .acts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 28px;margin-top:32px}
 .btn{display:inline-block;background:var(--blue);color:#fff;font-weight:600;font-size:1.0625rem;text-decoration:none;padding:13px 26px;border-radius:99px}
-.btn:hover{background:#0852c2}
 .link{color:var(--blue);font-size:1.0625rem;padding:12px 0;text-decoration:none}
 .link:hover{text-decoration:underline;text-underline-offset:4px}
 .cut{display:block;width:100%;height:auto;max-width:620px;margin:64px auto 0}
@@ -193,9 +192,20 @@ html:not(.motion) #how .pic:has(img[src*="desk"]){background:radial-gradient(52%
 .motion .told{margin-top:clamp(10px,2.4vh,26px)}
 .motion .told .toggle{margin-top:10px}
 .motion .show :is(figcaption,.snd,.told){visibility:hidden}
+/* AI 마지막 화면의 "어떻게?" → how.html. 움직이는 화면에서는 마지막 글이 나왔을 때(.lit)만 보이고 눌린다 */
 .howto{display:inline-flex;align-items:center;min-height:44px;margin-top:28px;padding:9px 22px;border-radius:99px;background:#000;color:#fff;font-size:1.0625rem;font-weight:600;line-height:1.4;text-decoration:none}
 .flood{position:fixed;inset:0;z-index:99;background:#000}
 .motion .say:not(.lit) .howto{visibility:hidden}
+/* 파란 리퀴드 글라스 버튼(플랫): 비치는 파랑 한 겹, 뒤는 흐리게, 가장자리 바로 안쪽만 빛이 꺾인 듯 밝다. index.html·how.html 함께 고칠 것 */
+.btn{--tint:rgba(0,84,222,.88);--tint-on:rgba(0,76,208,.88);--rim:.72;position:relative;line-height:26px;background:var(--tint);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
+ -webkit-tap-highlight-color:transparent;transition:transform .5s cubic-bezier(.25,1.35,.45,1),background-color .25s}
+.dark .btn{--tint:rgba(18,106,250,.88);--tint-on:rgba(30,114,255,.88)}
+.btn::before{content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;opacity:var(--rim);transition:opacity .25s;
+ box-shadow:inset 0 0 0 1px #dcedff;-webkit-mask:var(--light);mask:var(--light);--light:linear-gradient(112deg,#000 8%,rgba(0,0,0,.22) 42%,rgba(0,0,0,.22) 58%,rgba(0,0,0,.85) 92%)}
+@media(hover:hover){.btn:hover{background:var(--tint-on);--rim:1}}
+.btn:active{transform:scale(.965);transition-duration:.12s}
+@media(prefers-reduced-transparency:reduce){.btn{background:var(--blue);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}.btn:active{transform:none}}
 </style>
 
 </head>
@@ -264,7 +274,7 @@ html:not(.motion) #how .pic:has(img[src*="desk"]){background:radial-gradient(52%
   <h2 class="say hl" data-en="Yes.">맞습니다.</h2>
   <h2 class="say mid" data-en="It looks&nbsp;easy.">쉽게 보입니다.</h2>
   <h2 class="say mid" data-en="It&nbsp;isn’t.">쉽지 않습니다.</h2>
-  <div class="say pt"><h2 data-en="Even when AI slips, &lt;em&gt;no&nbsp;worries.&lt;/em&gt;">AI가 실수해도, <em>걱정&nbsp;없이.</em></h2><p data-en="The final check. The reason why we’re here.">마지막 최종 검수. 저희가 존재하는 이유.</p></div>
+  <div class="say pt"><h2 data-en="Even when AI slips, &lt;em&gt;no&nbsp;worries.&lt;/em&gt;">AI가 실수해도, <em>걱정&nbsp;없이.</em></h2><p data-en="The final check. The reason why we’re here.">마지막 최종 검수. 저희가 존재하는 이유.</p><a class="howto" href="how.html" data-en="How?">어떻게?</a></div>
 </div></div></section>
 
 
@@ -357,6 +367,7 @@ html:not(.motion) #how .pic:has(img[src*="desk"]){background:radial-gradient(52%
       p.querySelector('s').textContent = lang === 'ko' ? `정가 ${man(+p.dataset.wasKrw)}` : `$${p.dataset.wasUsd} regular`;
     });
     $('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    $('.howto')[0].href = 'how.html?lang=' + lang;
     mails();
     label(); sounds(); cast(); relayout();
   }
@@ -367,6 +378,25 @@ html:not(.motion) #how .pic:has(img[src*="desk"]){background:radial-gradient(52%
   let saved = null;
   try { saved = localStorage.getItem('lang'); } catch (e) {}
   setLang(new URLSearchParams(location.search).get('lang') || saved || 'ko');
+
+  // "어떻게?": 검정 칸이 버튼 자리에서 화면 전체로 커진 뒤 how.html(검정 배경)로 넘어간다. 움직임 줄이기면 바로 이동.
+  {
+    const FLOOD = 600, a = $('.howto')[0];
+    let sheet = null, timer = 0;
+    a.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      e.preventDefault();
+      if (sheet) return;
+      const r = a.getBoundingClientRect();
+      sheet = document.createElement('div'); sheet.className = 'flood'; document.body.append(sheet);
+      const W = sheet.clientWidth, H = sheet.clientHeight;
+      sheet.animate({clipPath: [`inset(${r.top}px ${W - r.right}px ${H - r.bottom}px ${r.left}px round ${r.height / 2}px)`, 'inset(0px 0px 0px 0px round 0px)']}, {duration: FLOOD, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'both'});
+      sheet.animate({opacity: [0, 1]}, {duration: 120, fill: 'both'});   // 버튼 글자가 뚝 끊기지 않게
+      timer = setTimeout(() => { location.href = a.href; }, FLOOD);
+    });
+    // 뒤로 가기로 돌아오면 검정 막을 걷는다
+    addEventListener('pageshow', () => { clearTimeout(timer); if (sheet) sheet.remove(); sheet = null; });
+  }
 
   // 화면에 들어온 영상만 받아서 재생한다.
   const seen = new Set();
