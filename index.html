@@ -381,7 +381,7 @@ html:not(.motion) #how .pic:has(img[src*="desk"]){background:radial-gradient(52%
   requestAnimationFrame(clip);
   // 첫 폰은 빛이 다 지나갈 때까지 첫 프레임에 멈춰 있다가 그 프레임부터 재생한다.
   // 세 대로 펼쳐지는 동안에는 컷이 바뀌지 않도록, 컷 직전에 닿으면 자리를 잡을 때까지 기다린다.
-  const first = vids[0], hold = $('.hold')[0], CUTS = [1.367, 1.5, 3.2, 4.533, 6.033, 7.433, 8.967, 10.267, 11.667, 12.967, 14.9, 16.433, 18.233, 19.433, 20.6, 22.033, 25.433];
+  const first = vids[0], hold = $('.hold')[0], CUTS = [1.7, 3.2, 4.533, 6.033, 7.433, 8.967, 10.267, 11.667, 12.967, 14.9, 16.433, 18.233, 19.433, 20.6, 22.033, 25.433];
   let spreading = false, waiting = false;
   const freeze = on => {
     if (on) { hold.classList.add('on'); first.pause(); }
