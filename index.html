@@ -8,12 +8,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>긴 영상을 쇼츠로.</title>
+<title>긴 영상을 쇼츠로. | 림라이트</title>
 <meta name="description" content="쓸 구간만 골라, 세로로 편집해 드립니다. 첫 1개는 무료 샘플.">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="only light">
 <meta name="darkreader-lock">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b63e5'/%3E%3Crect x='11' y='7' width='10' height='18' rx='2' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <script>
 /* 늘 맨 위에서 시작: 새로고침·뒤로 가기 때 브라우저가 예전 스크롤 위치를 되살리는 것을 막고, 주소에 남은 #… 을 지운다.
    열린 뒤에는 되돌려, 각주를 보고 뒤로 가면 읽던 자리로 간다. 세 페이지(index·how·price) 함께 고칠 것 */
@@ -27,7 +27,9 @@
 </script>
 <style>
 [hidden]{display:none!important}
-:root{--blue:#0b63e5;--pop:#0b63e5;--soft:#626268;--card:#f4f4f6;color-scheme:only light}
+/* 강조 파랑은 #0A8FFF(--pop). 흰색과의 대비가 3.3:1 이라, 작은 흰 글씨를 얹는 면과 흰 바탕의 작은 글씨에는 같은 색조의 진한 파랑(--blue, 4.7:1)을 쓴다 */
+:root{--lime:#d1fe17;--blue:#0074d6;--pop:#0a8fff;--soft:#626268;--card:#f4f4f6;color-scheme:only light}
+@media(color-gamut:p3){:root{--lime:color(display-p3 .83 1 .05)}}
 *{box-sizing:border-box;margin:0}
 /* 바에 가리지 않게 위를 72px 비우되, 검은·흰 구간은 화면 맨 위에 딱 맞춘다 */
 html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
@@ -40,7 +42,7 @@ a{color:inherit}
 .lang button[aria-pressed=true]{color:#111113;font-weight:600}
 section{display:flex;flex-direction:column;justify-content:center;min-height:min(100svh,900px);padding:104px 0;text-align:center}
 .dark{--soft:#a3a3aa;--card:#1c1c1f;background:#000;color:#f6f6f8}
-.dark :focus-visible{outline-color:#5ea3ff}
+.dark :focus-visible{outline-color:#0a8fff}
 h1,h2{font-weight:700;letter-spacing:-.035em;line-height:1.12;text-wrap:balance}
 h1{font-size:clamp(2.75rem,11.6vw,6rem)}
 h2{font-size:clamp(2.25rem,9vw,4.25rem)}
@@ -88,11 +90,11 @@ h3{font-size:1.625rem;line-height:1.25;font-weight:700;letter-spacing:-.025em}
 .haze{--a:64px;--c:58%;--b:100%;position:absolute;inset:0;pointer-events:none;background:radial-gradient(62% calc((var(--b) - var(--a))*.46) at 50% var(--c),rgba(150,154,170,0.3000) 0.00%,rgba(150,154,170,0.2987) 4.17%,rgba(150,154,170,0.2949) 8.33%,rgba(150,154,170,0.2886) 12.50%,rgba(150,154,170,0.2799) 16.67%,rgba(150,154,170,0.2690) 20.83%,rgba(150,154,170,0.2561) 25.00%,rgba(150,154,170,0.2413) 29.17%,rgba(150,154,170,0.2250) 33.33%,rgba(150,154,170,0.2074) 37.50%,rgba(150,154,170,0.1888) 41.67%,rgba(150,154,170,0.1696) 45.83%,rgba(150,154,170,0.1500) 50.00%,rgba(150,154,170,0.1304) 54.17%,rgba(150,154,170,0.1112) 58.33%,rgba(150,154,170,0.0926) 62.50%,rgba(150,154,170,0.0750) 66.67%,rgba(150,154,170,0.0587) 70.83%,rgba(150,154,170,0.0439) 75.00%,rgba(150,154,170,0.0310) 79.17%,rgba(150,154,170,0.0201) 83.33%,rgba(150,154,170,0.0114) 87.50%,rgba(150,154,170,0.0051) 91.67%,rgba(150,154,170,0.0013) 95.83%,rgba(150,154,170,0.0000) 100.00%),linear-gradient(rgb(255.0,255.0,255.0) calc(var(--a) + (var(--c) - var(--a))*0.0000),rgb(254.7,254.7,254.8) calc(var(--a) + (var(--c) - var(--a))*0.0417),rgb(254.0,254.0,254.1) calc(var(--a) + (var(--c) - var(--a))*0.0833),rgb(252.8,252.8,253.1) calc(var(--a) + (var(--c) - var(--a))*0.1250),rgb(251.0,251.0,251.6) calc(var(--a) + (var(--c) - var(--a))*0.1667),rgb(248.9,248.9,249.7) calc(var(--a) + (var(--c) - var(--a))*0.2083),rgb(246.4,246.4,247.5) calc(var(--a) + (var(--c) - var(--a))*0.2500),rgb(243.5,243.5,245.0) calc(var(--a) + (var(--c) - var(--a))*0.2917),rgb(240.2,240.2,242.2) calc(var(--a) + (var(--c) - var(--a))*0.3333),rgb(236.8,236.8,239.3) calc(var(--a) + (var(--c) - var(--a))*0.3750),rgb(233.1,233.1,236.1) calc(var(--a) + (var(--c) - var(--a))*0.4167),rgb(229.4,229.4,232.8) calc(var(--a) + (var(--c) - var(--a))*0.4583),rgb(225.5,225.5,229.5) calc(var(--a) + (var(--c) - var(--a))*0.5000),rgb(221.6,221.6,226.2) calc(var(--a) + (var(--c) - var(--a))*0.5417),rgb(217.9,217.9,222.9) calc(var(--a) + (var(--c) - var(--a))*0.5833),rgb(214.2,214.2,219.7) calc(var(--a) + (var(--c) - var(--a))*0.6250),rgb(210.8,210.8,216.8) calc(var(--a) + (var(--c) - var(--a))*0.6667),rgb(207.5,207.5,214.0) calc(var(--a) + (var(--c) - var(--a))*0.7083),rgb(204.6,204.6,211.5) calc(var(--a) + (var(--c) - var(--a))*0.7500),rgb(202.1,202.1,209.3) calc(var(--a) + (var(--c) - var(--a))*0.7917),rgb(200.0,200.0,207.4) calc(var(--a) + (var(--c) - var(--a))*0.8333),rgb(198.2,198.2,205.9) calc(var(--a) + (var(--c) - var(--a))*0.8750),rgb(197.0,197.0,204.9) calc(var(--a) + (var(--c) - var(--a))*0.9167),rgb(196.3,196.3,204.2) calc(var(--a) + (var(--c) - var(--a))*0.9583),rgb(196.0,196.0,204.0) calc(var(--a) + (var(--c) - var(--a))*1.0000),rgb(196.3,196.3,204.2) calc(var(--c) + (var(--b) - var(--c))*0.0417),rgb(197.0,197.0,204.9) calc(var(--c) + (var(--b) - var(--c))*0.0833),rgb(198.2,198.2,205.9) calc(var(--c) + (var(--b) - var(--c))*0.1250),rgb(200.0,200.0,207.4) calc(var(--c) + (var(--b) - var(--c))*0.1667),rgb(202.1,202.1,209.3) calc(var(--c) + (var(--b) - var(--c))*0.2083),rgb(204.6,204.6,211.5) calc(var(--c) + (var(--b) - var(--c))*0.2500),rgb(207.5,207.5,214.0) calc(var(--c) + (var(--b) - var(--c))*0.2917),rgb(210.8,210.8,216.8) calc(var(--c) + (var(--b) - var(--c))*0.3333),rgb(214.2,214.2,219.7) calc(var(--c) + (var(--b) - var(--c))*0.3750),rgb(217.9,217.9,222.9) calc(var(--c) + (var(--b) - var(--c))*0.4167),rgb(221.6,221.6,226.2) calc(var(--c) + (var(--b) - var(--c))*0.4583),rgb(225.5,225.5,229.5) calc(var(--c) + (var(--b) - var(--c))*0.5000),rgb(229.4,229.4,232.8) calc(var(--c) + (var(--b) - var(--c))*0.5417),rgb(233.1,233.1,236.1) calc(var(--c) + (var(--b) - var(--c))*0.5833),rgb(236.8,236.8,239.3) calc(var(--c) + (var(--b) - var(--c))*0.6250),rgb(240.2,240.2,242.2) calc(var(--c) + (var(--b) - var(--c))*0.6667),rgb(243.5,243.5,245.0) calc(var(--c) + (var(--b) - var(--c))*0.7083),rgb(246.4,246.4,247.5) calc(var(--c) + (var(--b) - var(--c))*0.7500),rgb(248.9,248.9,249.7) calc(var(--c) + (var(--b) - var(--c))*0.7917),rgb(251.0,251.0,251.6) calc(var(--c) + (var(--b) - var(--c))*0.8333),rgb(252.8,252.8,253.1) calc(var(--c) + (var(--b) - var(--c))*0.8750),rgb(254.0,254.0,254.1) calc(var(--c) + (var(--b) - var(--c))*0.9167),rgb(254.7,254.7,254.8) calc(var(--c) + (var(--b) - var(--c))*0.9583),rgb(255.0,255.0,255.0) calc(var(--c) + (var(--b) - var(--c))*1.0000))}
 #top .pin{position:relative}#top .wrap{position:relative}
 /* 진한 회색 위에서도 글자 대비 4.5 이상 */
-#top .lead,#top .from{color:#4c4c52}#top .link{color:#0a49b0}
+#top .lead,#top .from{color:#4c4c52}#top .link{color:#0057a3}
 .floor{position:absolute;z-index:-1;left:3%;right:3%;top:calc(100% - 3.2%);height:9%;background:radial-gradient(50% 50% at 50% 50%,rgba(24,28,44,0.4600) 0.00%,rgba(24,28,44,0.4580) 4.17%,rgba(24,28,44,0.4522) 8.33%,rgba(24,28,44,0.4425) 12.50%,rgba(24,28,44,0.4292) 16.67%,rgba(24,28,44,0.4125) 20.83%,rgba(24,28,44,0.3926) 25.00%,rgba(24,28,44,0.3700) 29.17%,rgba(24,28,44,0.3450) 33.33%,rgba(24,28,44,0.3180) 37.50%,rgba(24,28,44,0.2895) 41.67%,rgba(24,28,44,0.2600) 45.83%,rgba(24,28,44,0.2300) 50.00%,rgba(24,28,44,0.2000) 54.17%,rgba(24,28,44,0.1705) 58.33%,rgba(24,28,44,0.1420) 62.50%,rgba(24,28,44,0.1150) 66.67%,rgba(24,28,44,0.0900) 70.83%,rgba(24,28,44,0.0674) 75.00%,rgba(24,28,44,0.0475) 79.17%,rgba(24,28,44,0.0308) 83.33%,rgba(24,28,44,0.0175) 87.50%,rgba(24,28,44,0.0078) 91.67%,rgba(24,28,44,0.0020) 95.83%,rgba(24,28,44,0.0000) 100.00%)}
 /* 스크롤에 맞춰 움직이는 장면. .motion 은 아래 스크립트가 붙인다(움직임 줄이기 설정이면 안 붙고, 정지 화면이 나온다). */
 .scene,.bars{display:none}
-.motion #top{display:block;min-height:0;height:655vh;height:655svh;padding:0}
+.motion #top{display:block;min-height:0;height:660vh;height:660svh;padding:0}
 .motion #top .pin,.motion .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .motion #top .wrap{position:absolute;left:0;right:0;margin:auto;padding-top:clamp(88px,13vh,136px);will-change:transform,opacity}
 .motion .cut{display:none}
@@ -100,17 +102,17 @@ h3{font-size:1.625rem;line-height:1.25;font-weight:700;letter-spacing:-.025em}
 .film{position:absolute;left:50%;top:0;transform-origin:50% 0;will-change:transform}
 .film>img{position:absolute;left:0;top:0;display:block;border-radius:28px;width:100%;height:100%}
 .veil{position:absolute;top:-2px;bottom:-2px;background:#fff;will-change:transform}
-.veil b{position:absolute;top:0;bottom:0;width:4px;background:var(--blue);opacity:0}
+.veil b{position:absolute;top:0;bottom:0;width:4px;background:#0a8fff;opacity:0}
 .veil.l{right:100%}.veil.l b{right:0}
 .veil.r{left:100%}.veil.r b{left:0}
-.veil.l b::before{content:"";position:absolute;left:-11px;top:-13px;width:26px;height:26px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 2px 7px rgba(10,31,77,.35)}
+.veil.l b::before{content:"";position:absolute;left:-11px;top:-13px;width:26px;height:26px;border-radius:50%;background:#0a8fff;border:3px solid #fff;box-shadow:0 2px 7px rgba(10,31,77,.35)}
 .veil.r svg{position:absolute;left:-22px;bottom:-20px;width:48px;height:55px;overflow:visible}
 /* 휴대폰: Blender 렌더 28장(assets/phone-00 … 27.webp). 한 장은 440×872 단위, 그 가운데 화면이 360×760 단위. */
 .phone{position:absolute;left:50%;top:0;width:0;height:0;will-change:transform,opacity;opacity:0}
 .phone .skin{position:absolute;left:calc(var(--u)*-220);top:calc(var(--u)*-436);width:calc(var(--u)*440);height:calc(var(--u)*872)}
 .phone i{position:absolute;left:calc(var(--u)*-176);top:calc(var(--u)*-350);width:calc(var(--u)*352);height:calc(var(--u)*748);border-radius:calc(var(--u)*60);background:rgba(10,31,77,.42);filter:blur(calc(var(--u)*24))}
-/* 휴대폰 → 모니터 조립: 휴대폰 속 영상이 편집 화면의 미리보기가 되고, 물러나는 동안 창과 클립이 하나씩 맞물린다. #top 의 끝 한 화면이 #how 의 시작과 겹쳐 그대로 이어진다. */
-.motion .flow{margin-top:-100vh;margin-top:-100svh}
+/* 휴대폰 → 모니터 조립: 휴대폰 속 영상이 편집 화면의 미리보기가 되고, 물러나는 동안 창과 클립이 하나씩 맞물린다. #top 의 끝 1.6화면이 #how 의 시작과 겹쳐 그대로 이어진다: 넘겨받는 순간(#how 의 시작)에 .pin 이 풀리면 휴대폰에서 스크롤이 그리기보다 앞서 그림이 밀려 올라가므로, .6화면 더 붙들어 둔다. */
+.motion .flow{margin-top:-160vh;margin-top:-160svh}
 .asm{position:absolute;inset:0;overflow:hidden;visibility:hidden}
 .asm canvas{position:absolute;inset:0;width:100%;height:100%}
 .asm .vid{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;will-change:transform,opacity}
@@ -121,9 +123,9 @@ h3{font-size:1.625rem;line-height:1.25;font-weight:700;letter-spacing:-.025em}
 .motion .rail{display:block;position:absolute;left:0;right:0;top:0;pointer-events:none;z-index:1}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .desk{position:absolute;inset:0;width:100%;height:100%}
-.rend{position:absolute;left:0;top:0;padding:.62em 1.5em;border-radius:.42em;background:linear-gradient(#3b86f7,#2169e4);color:#fff;font-weight:650;font-size:clamp(1.625rem,3vw,2.375rem);line-height:1.2;letter-spacing:-.01em;white-space:nowrap;opacity:0}
+.rend{position:absolute;left:0;top:0;padding:.62em 1.5em;border-radius:.42em;background:linear-gradient(#0a8fff,#0078db);color:#fff;font-weight:650;font-size:clamp(1.625rem,3vw,2.375rem);line-height:1.2;letter-spacing:-.01em;white-space:nowrap;opacity:0}
 .cur{position:absolute;left:0;top:0;width:38px;height:54px;transform-origin:0 0;opacity:0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
-.beam{position:absolute;left:0;top:0;opacity:0;mix-blend-mode:screen;background:radial-gradient(50% 6% at 50% 50%,rgba(150,196,255,.6),transparent),radial-gradient(50% 50% at 50% 50%,rgba(70,138,255,.42),rgba(70,138,255,.14) 55%,transparent)}
+.beam{position:absolute;left:0;top:0;opacity:0;mix-blend-mode:screen;background:radial-gradient(50% 6% at 50% 50%,rgba(150,196,255,.6),transparent),radial-gradient(50% 50% at 50% 50%,rgba(10,143,255,.42),rgba(10,143,255,.14) 55%,transparent)}
 .ph{position:absolute;left:50%;top:50%;width:calc(var(--u)*440);height:calc(var(--u)*872);margin:calc(var(--u)*-436) 0 0 calc(var(--u)*-220)}
 .ph>img{display:block;width:100%;height:100%}
 .scr{position:absolute;left:9.1%;top:6.42%;width:81.8%;height:73.4%;overflow:hidden;background:#000;border-radius:calc(var(--u)*46) calc(var(--u)*46) 0 0}
@@ -135,7 +137,7 @@ h3{font-size:1.625rem;line-height:1.25;font-weight:700;letter-spacing:-.025em}
 .pic>img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:100%;max-height:100%}
 .motion .pic>*{visibility:hidden}
 .after{position:absolute;left:24px;right:24px;top:clamp(76px,11vh,120px);text-align:center;font-weight:700;font-size:clamp(1.875rem,7.4vw,3.5rem);line-height:1.14;letter-spacing:-.035em;text-wrap:balance;opacity:0;will-change:transform,opacity}
-.motion #how{display:block;min-height:0;height:570vh;height:570svh;padding:0}
+.motion #how{display:block;min-height:0;height:512vh;height:512svh;padding:0}
 .motion #how .pin{z-index:2}
 .mail{display:table;margin-left:auto;margin-right:auto}
 .motion #how .wrap{height:100%}
@@ -146,7 +148,7 @@ h3{font-size:1.625rem;line-height:1.25;font-weight:700;letter-spacing:-.025em}
 .motion .steps h3{font-size:clamp(2.125rem,8vw,4rem);line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
 .motion .steps p{font-size:clamp(1.1875rem,2.2vw,1.5rem);max-width:22em}
 .motion .steps .num{margin-top:36px}
-.motion #ai{display:block;min-height:0;height:290vh;height:290svh;padding:0}
+.motion #ai{display:block;min-height:0;height:250vh;height:250svh;padding:0}
 .motion #ai .wrap{height:100%}
 .motion .say{position:absolute;inset:0;margin:auto;height:max-content;max-width:1000px;padding:0 24px;opacity:0;will-change:transform,opacity}
 .motion .bars{display:flex;gap:10px;position:absolute;left:50%;bottom:clamp(36px,7vh,72px);transform:translateX(-50%)}
@@ -162,7 +164,7 @@ section{scroll-margin-top:-72px}
 /* 포인트 색: 파랑 */
 #ai .hl,#ai h2 em{color:var(--pop);font-style:normal}
 #contact h2 em{font-style:normal}
-#how{--pop:#5ea3ff}
+#how{--pop:#0a8fff}
 .steps li:nth-child(2) h3{color:var(--pop)}
 .bars i{background:var(--pop)!important}
 /* 정지 화면의 모니터에도 같은 주변광 */
@@ -186,7 +188,7 @@ html:not(.motion) #how .pic:has(img[src*="desk"]){background:radial-gradient(52%
 .frame video{display:block;width:100%;height:100%;background:#000;border-radius:18px;box-shadow:0 0 0 1px rgba(255,255,255,.16)}
 .shut{position:absolute;right:0;top:-52px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#2a2a2e;color:#f6f6f8;cursor:pointer}
 .shut:hover{background:#3a3a3f}.shut svg{width:16px;height:16px}
-.view :focus-visible{outline-color:#5ea3ff}.frame video:focus-visible{border-radius:18px}
+.view :focus-visible{outline-color:#0a8fff}.frame video:focus-visible{border-radius:18px}
 html:has(.view[open]){overflow:hidden}
 .told{margin-top:44px}
 .told h3{font-size:clamp(1.5rem,6.2vw,3rem);line-height:1.15;letter-spacing:-.035em;text-wrap:balance}
@@ -198,34 +200,33 @@ html:has(.view[open]){overflow:hidden}
 .motion .told .toggle{margin-top:10px}
 .motion .show :is(figcaption,.zoom,.told){visibility:hidden}
 /* 파란 리퀴드 글라스 버튼(플랫): 비치는 파랑 한 겹, 뒤는 흐리게, 가장자리 바로 안쪽만 빛이 꺾인 듯 밝다. 세 페이지(index·how·price) 함께 고칠 것 */
-.btn{--tint:rgba(0,84,222,.88);--tint-on:rgba(0,76,208,.88);--rim:.72;position:relative;line-height:26px;background:var(--tint);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
+.btn{--tint:rgba(0,98,186,.88);--tint-on:rgba(0,90,172,.88);--rim:.72;position:relative;line-height:26px;background:var(--tint);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
  -webkit-tap-highlight-color:transparent;transition:transform .5s cubic-bezier(.25,1.35,.45,1),background-color .25s}
-.dark .btn{--tint:rgba(18,106,250,.88);--tint-on:rgba(30,114,255,.88)}
+.dark .btn{--tint:rgba(8,128,236,.88);--tint-on:rgba(10,132,242,.88)}
 .btn::before{content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;opacity:var(--rim);transition:opacity .25s;
  box-shadow:inset 0 0 0 1px #dcedff;-webkit-mask:var(--light);mask:var(--light);--light:linear-gradient(112deg,#000 8%,rgba(0,0,0,.22) 42%,rgba(0,0,0,.22) 58%,rgba(0,0,0,.85) 92%)}
 @media(hover:hover){.btn:hover{background:var(--tint-on);--rim:1}}
 .btn:active{transform:scale(.965);transition-duration:.12s}
 @media(prefers-reduced-transparency:reduce){.btn{background:var(--blue);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){.btn{transition:none}.btn:active{transform:none}}
-/* 맨 위 메뉴 바. .night 는 어두운 구간 위에 있을 때. 흐림은 ::before 에 둔다(header 에 직접 걸면 전체 화면 메뉴가 바 안에 갇힌다). 세 페이지(index·how·price) 함께 고칠 것 */
-.bar{--ink:#111113;--dim:#5c5c62;--glass:rgba(255,255,255,.78);--solid:#fff;--tile:#f4f4f6;--tile-on:#eaeaee;--line:rgba(0,0,0,.09);position:fixed;left:0;right:0;top:0;z-index:50;height:56px;color:var(--ink);transition:color .25s}
-.bar.night{--ink:#f6f6f8;--dim:#b4b4bb;--glass:rgba(12,12,14,.7);--solid:#000;--tile:#1c1c1f;--tile-on:#29292d;--line:rgba(255,255,255,.13)}
-.bar::before{content:"";position:absolute;inset:0;background:var(--glass);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);transition:background-color .25s,border-color .25s}
+/* 맨 위 메뉴 바: 어디서나 비치는 회색 유리 + 흰 글씨. .night 는 어두운 구간 위에 있을 때(밝은 구간에서는 흰 글씨가 읽히게 유리를 조금 더 짙게). 흐림은 ::before 에 둔다(header 에 직접 걸면 전체 화면 메뉴가 바 안에 갇힌다). 세 페이지(index·how·price) 함께 고칠 것 */
+.bar{--ink:#fff;--dim:rgba(255,255,255,.82);--glass:rgba(30,30,32,.8);--solid:#1e1e20;--tile:#2c2c2f;--tile-on:#38383c;--line:rgba(255,255,255,.2);position:fixed;left:0;right:0;top:0;z-index:50;height:56px;color:var(--ink);transition:color .25s}
+.bar.night{--glass:rgba(30,30,32,.72)}
+.bar::before{content:"";position:absolute;inset:0;background:var(--glass);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);transition:background-color .25s,border-color .25s}
 .bar .wrap{position:relative;display:flex;align-items:center;height:56px}
-.bar .brand{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:-8px;padding:0}
-.bar .brand img{display:block;width:28px;height:28px}
+.bar .brand{flex:none;display:flex;align-items:center;gap:9px;height:44px;margin-left:-8px;padding:0 8px;font-size:1.3125rem;font-weight:700;letter-spacing:-.025em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.bar .brand img{display:block;width:30px;height:30px}
 .menu{display:flex;align-items:center;flex:1;margin-left:20px}
 .menu ul{display:flex;gap:28px;list-style:none;padding:0}
-.menu li a{display:block;padding:10px 0;font-size:.9375rem;line-height:24px;color:var(--dim);text-decoration:none;white-space:nowrap}
+.menu li a{display:block;padding:10px 0;font-size:.8125rem;font-weight:400;line-height:24px;color:var(--dim);text-decoration:none;white-space:nowrap}
 .menu li a:hover,.menu li a[aria-current]{color:var(--ink)}
-.menu li a[aria-current]{font-weight:600}
+.menu li a[aria-current]{font-weight:500}
 .menu .lang{margin:0 12px 0 auto}
-.menu .lang button{color:var(--dim);white-space:nowrap}
-.menu .lang button[aria-pressed=true]{color:var(--ink)}
-.bar .btn{flex:none;margin:0;padding:7px 16px;font-size:.9375rem;line-height:20px;white-space:nowrap}
-.bar .btn::after{content:"";position:absolute;inset:-5px 0}
-.bar.night .btn{--tint:rgba(18,106,250,.88);--tint-on:rgba(30,114,255,.88)}
-.bar.night :focus-visible{outline-color:#5ea3ff}
+.menu .lang button{color:var(--dim);font-size:.8125rem;white-space:nowrap}
+.menu .lang button[aria-pressed=true]{color:var(--ink);font-weight:500}
+.bar .btn{--tint:rgba(8,128,236,.88);--tint-on:rgba(10,132,242,.88);flex:none;margin:0;padding:4px 13px;font-size:.8125rem;line-height:20px;white-space:nowrap}
+.bar .btn::after{content:"";position:absolute;inset:-8px 0}
+.bar :focus-visible{outline-color:#fff}
 .burger{display:none;position:relative;width:44px;height:44px;margin:0 -10px 0 8px;padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .burger i{position:absolute;left:12px;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s}
 .burger i:nth-child(1){top:17px}.burger i:nth-child(2){top:25px}
@@ -241,7 +242,7 @@ html:has(.view[open]){overflow:hidden}
  .menu ul{display:block}
  .menu li+li{border-top:1px solid var(--line)}
  .menu li a{padding:16px 0;font-size:1.625rem;line-height:1.3;font-weight:600;letter-spacing:-.025em;color:var(--ink)}
- .menu li a[aria-current]{color:var(--dim)}
+ .menu li a[aria-current]{color:var(--dim);font-weight:600}
  .menu .lang{margin:20px 0 0 -10px}
  .menu .lang button{font-size:1.0625rem}
  html:has(.bar.open){overflow:hidden}
@@ -249,9 +250,9 @@ html:has(.view[open]){overflow:hidden}
 @media(prefers-reduced-transparency:reduce){.bar::before{background:var(--solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){.bar,.bar::before,.menu,.burger i{transition:none}}
 /* '상품' 펼침: 넓은 화면은 바(.bar::before)가 그대로 아래로 늘어나고, '상품' 글자 아래에 두 항목이 세로로 나온다. 휴대폰은 전체 화면 메뉴 안에 바로 늘어놓는다 */
-.drop{font:inherit;font-size:.9375rem;line-height:24px;display:block;padding:10px 0;border:0;background:none;color:var(--dim);white-space:nowrap;cursor:pointer}
+.drop{font:inherit;font-size:.8125rem;line-height:24px;display:block;padding:10px 0;border:0;background:none;color:var(--dim);white-space:nowrap;cursor:pointer}
 .drop:hover,.drop.on,.drop[aria-expanded=true]{color:var(--ink)}
-.drop.on{font-weight:600}
+.drop.on{font-weight:500}
 .group{display:none}
 @media(min-width:800px){
  .prod{position:relative}
@@ -269,12 +270,28 @@ html:has(.view[open]){overflow:hidden}
  .pair{padding-bottom:6px}
 }
 @media(prefers-reduced-motion:reduce){.bar::before,.pair,.drop[aria-expanded=true]~.pair{transition:none}}
+/* 초록 10% 이하: 상단 버튼과 작은 표시만. 파랑은 원래 분량 */
+/* 상단 버튼은 유리 효과 없이 평평한 라임. 세 페이지 함께 고칠 것 */
+.bar .btn,.bar .btn:hover{background:var(--lime);color:#000;font-weight:700;-webkit-backdrop-filter:none;backdrop-filter:none}
+.bar .btn::before{display:none}
+.price .was i,.plans .pick .was i{background:var(--lime);color:#0b0b0c}
+.plans .pick .tag{color:#0b0b0c;background:var(--lime);display:inline-block;width:max-content;border-radius:99px;padding:1px 9px;font-size:.8125rem}
+/* 넓은 화면: 메뉴바의 글자와 버튼을 회색 바의 아래쪽에 맞춘다 */
+@media(min-width:800px){
+ .bar .wrap{align-items:flex-end}
+ .bar .wrap>*{margin-bottom:6px}
+ .bar .menu{align-items:flex-end}
+ .bar .brand{height:30px;line-height:30px}
+ .bar .menu li a,.bar .drop{padding:6px 0 0;line-height:30px}
+ .bar .lang button{min-height:30px;padding:0 10px;line-height:30px}
+ .bar .btn{margin-bottom:7px}
+}
 </style>
 
 </head>
 <body>
 <header class="bar"><div class="wrap">
-  <a class="brand" href="#top" aria-label="처음으로" data-en-label="Back to home"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b63e5'/%3E%3Crect x='11' y='7' width='10' height='18' rx='2' fill='%23fff'/%3E%3C/svg%3E" alt="" width="28" height="28"></a>
+  <a class="brand" href="#top" aria-label="림라이트, 처음으로" data-en-label="Rimlight, back to home"><img src="assets/logo.svg" alt="" width="30" height="30"><span data-en="Rimlight">림라이트</span></a>
   <nav class="menu" id="menu" aria-label="메뉴" data-en-label="Menu">
     <ul>
       <li class="prod">
@@ -292,7 +309,7 @@ html:has(.view[open]){overflow:hidden}
       <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
     </div>
   </nav>
-  <a class="btn" href="mailto:jisenmov@gmail.com?subject=%EB%AC%B4%EB%A3%8C%20%EC%83%98%ED%94%8C%20%EB%AC%B8%EC%9D%98&amp;body=%EC%98%81%EC%83%81%20%EB%A7%81%ED%81%AC%3A%20%0D%0A%EC%93%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B5%AC%EA%B0%84%28%EB%A7%A1%EA%B8%B0%EC%8B%9C%EB%A0%A4%EB%A9%B4%20%EB%B9%84%EC%9B%8C%20%EB%91%90%EC%84%B8%EC%9A%94%29%3A%20%0D%0A%0D%0A" data-en="Free sample">무료 샘플</a>
+  <a class="btn" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EB%AC%B4%EB%A3%8C%20%EC%83%98%ED%94%8C%20%EB%AC%B8%EC%9D%98&amp;body=%EC%98%81%EC%83%81%20%EB%A7%81%ED%81%AC%3A%20%0D%0A%EC%93%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B5%AC%EA%B0%84%28%EB%A7%A1%EA%B8%B0%EC%8B%9C%EB%A0%A4%EB%A9%B4%20%EB%B9%84%EC%9B%8C%20%EB%91%90%EC%84%B8%EC%9A%94%29%3A%20%0D%0A%0D%0A" data-en="Free sample">무료 샘플</a>
   <button class="burger" type="button" aria-label="메뉴" data-en-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </div></header>
 
@@ -301,7 +318,7 @@ html:has(.view[open]){overflow:hidden}
   <h1 data-en="Long videos into Shorts.">긴 영상을 쇼츠로.</h1>
   <p class="lead" data-en="We pick the part and edit it vertical. The first one is a free sample.">쓸 구간만 골라, 세로로 편집해 드립니다. 첫 1개는 무료 샘플.</p>
   <div class="acts">
-    <a class="btn" href="mailto:jisenmov@gmail.com?subject=%EB%AC%B4%EB%A3%8C%20%EC%83%98%ED%94%8C%20%EB%AC%B8%EC%9D%98&amp;body=%EC%98%81%EC%83%81%20%EB%A7%81%ED%81%AC%3A%20%0D%0A%EC%93%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B5%AC%EA%B0%84%28%EB%A7%A1%EA%B8%B0%EC%8B%9C%EB%A0%A4%EB%A9%B4%20%EB%B9%84%EC%9B%8C%20%EB%91%90%EC%84%B8%EC%9A%94%29%3A%20%0D%0A%0D%0A" data-en="Ask for a free sample">무료 샘플 문의하기</a>
+    <a class="btn" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EB%AC%B4%EB%A3%8C%20%EC%83%98%ED%94%8C%20%EB%AC%B8%EC%9D%98&amp;body=%EC%98%81%EC%83%81%20%EB%A7%81%ED%81%AC%3A%20%0D%0A%EC%93%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B5%AC%EA%B0%84%28%EB%A7%A1%EA%B8%B0%EC%8B%9C%EB%A0%A4%EB%A9%B4%20%EB%B9%84%EC%9B%8C%20%EB%91%90%EC%84%B8%EC%9A%94%29%3A%20%0D%0A%0D%0A" data-en="Ask for a free sample">무료 샘플 문의하기</a>
     <a class="link" data-page="price.html" href="price.html" data-en="See pricing">요금 보기</a>
   </div>
   <p class="from" data-en="Plans to fit your needs.">다양한 요금으로 제공합니다.</p>
@@ -311,7 +328,7 @@ html:has(.view[open]){overflow:hidden}
     <div class="film">
       <!-- 강제 다크 모드가 색을 바꾸지 못하게 인라인 SVG 대신 그림 파일로 넣는다 -->
       <img src="assets/room.webp" srcset="assets/room-s.webp 960w,assets/room.webp 1920w" sizes="(max-width:700px) 320px,1140px" alt="" fetchpriority="high"><img class="seek" src="assets/room-seek.webp" alt="" fetchpriority="high">
-      <div class="veil l"><b></b></div><div class="veil r"><b><svg viewBox="0 0 44 50"><g fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"><path d="M16.6 31L26.5 3.5c2.6 3 2.700 6.500 1.500 9.800L21.400 32zM27.400 31L17.500 3.500c-2.600 3-2.700 6.500-1.500 9.800L22.600 32z"/><path fill-rule="evenodd" d="M13 29.500a8.500 8.500 0 100 17 8.500 8.500 0 000-17zm0 4.600a3.900 3.900 0 110 7.800 3.900 3.900 0 010-7.800zM31 29.500a8.500 8.500 0 100 17 8.500 8.500 0 000-17zm0 4.600a3.900 3.900 0 110 7.800 3.900 3.900 0 010-7.800z"/></g><g fill="#0b63e5"><path d="M16.6 31L26.5 3.5c2.6 3 2.700 6.500 1.500 9.800L21.400 32zM27.400 31L17.500 3.500c-2.600 3-2.700 6.500-1.500 9.800L22.600 32z"/><path fill-rule="evenodd" d="M13 29.500a8.500 8.500 0 100 17 8.500 8.500 0 000-17zm0 4.600a3.900 3.900 0 110 7.800 3.900 3.900 0 010-7.800zM31 29.500a8.500 8.500 0 100 17 8.500 8.500 0 000-17zm0 4.600a3.900 3.900 0 110 7.800 3.900 3.900 0 010-7.800z"/></g><circle cx="22" cy="24" r="1.900" fill="#fff"/></svg></b></div><i class="floor"></i>
+      <div class="veil l"><b></b></div><div class="veil r"><b><svg viewBox="0 0 44 50"><g fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"><path d="M16.6 31L26.5 3.5c2.6 3 2.700 6.500 1.500 9.800L21.400 32zM27.400 31L17.500 3.500c-2.600 3-2.700 6.500-1.500 9.800L22.600 32z"/><path fill-rule="evenodd" d="M13 29.500a8.500 8.500 0 100 17 8.500 8.500 0 000-17zm0 4.600a3.900 3.900 0 110 7.800 3.900 3.900 0 010-7.800zM31 29.500a8.500 8.500 0 100 17 8.500 8.500 0 000-17zm0 4.600a3.900 3.900 0 110 7.800 3.900 3.900 0 010-7.800z"/></g><g fill="#0a8fff"><path d="M16.6 31L26.5 3.5c2.6 3 2.700 6.500 1.500 9.800L21.400 32zM27.400 31L17.500 3.500c-2.600 3-2.700 6.500-1.500 9.800L22.600 32z"/><path fill-rule="evenodd" d="M13 29.500a8.500 8.500 0 100 17 8.500 8.500 0 000-17zm0 4.600a3.900 3.900 0 110 7.800 3.900 3.900 0 010-7.800zM31 29.500a8.500 8.500 0 100 17 8.500 8.500 0 000-17zm0 4.600a3.900 3.900 0 110 7.800 3.900 3.900 0 010-7.800z"/></g><circle cx="22" cy="24" r="1.900" fill="#fff"/></svg></b></div><i class="floor"></i>
       </div>
     <div class="asm"><canvas></canvas><div class="vid"></div></div>
     <div class="phone"><i></i><canvas class="skin" width="638" height="1264"></canvas><div class="lens"><img src="assets/phone-play.webp" alt="" loading="lazy"></div></div>
@@ -360,10 +377,10 @@ html:has(.view[open]){overflow:hidden}
 <section id="contact"><div class="wrap" data-rise>
   <h2 data-en="All we need is a link.">필요한 건 영상&nbsp;링크&nbsp;하나.</h2>
   <p class="lead" data-en="We will make you one free sample.">무료 샘플 1개를 만들어 드립니다.</p>
-  <div class="acts"><a class="btn" href="mailto:jisenmov@gmail.com?subject=%EB%AC%B4%EB%A3%8C%20%EC%83%98%ED%94%8C%20%EB%AC%B8%EC%9D%98&amp;body=%EC%98%81%EC%83%81%20%EB%A7%81%ED%81%AC%3A%20%0D%0A%EC%93%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B5%AC%EA%B0%84%28%EB%A7%A1%EA%B8%B0%EC%8B%9C%EB%A0%A4%EB%A9%B4%20%EB%B9%84%EC%9B%8C%20%EB%91%90%EC%84%B8%EC%9A%94%29%3A%20%0D%0A%0D%0A" data-en="Ask for a free sample">무료 샘플 문의하기</a>
+  <div class="acts"><a class="btn" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EB%AC%B4%EB%A3%8C%20%EC%83%98%ED%94%8C%20%EB%AC%B8%EC%9D%98&amp;body=%EC%98%81%EC%83%81%20%EB%A7%81%ED%81%AC%3A%20%0D%0A%EC%93%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B5%AC%EA%B0%84%28%EB%A7%A1%EA%B8%B0%EC%8B%9C%EB%A0%A4%EB%A9%B4%20%EB%B9%84%EC%9B%8C%20%EB%91%90%EC%84%B8%EC%9A%94%29%3A%20%0D%0A%0D%0A" data-en="Ask for a free sample">무료 샘플 문의하기</a>
     <a class="link" data-page="price.html" href="price.html" data-en="See pricing">요금 보기</a></div>
-  <a class="mail" href="mailto:jisenmov@gmail.com?subject=%EB%AC%B4%EB%A3%8C%20%EC%83%98%ED%94%8C%20%EB%AC%B8%EC%9D%98&amp;body=%EC%98%81%EC%83%81%20%EB%A7%81%ED%81%AC%3A%20%0D%0A%EC%93%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B5%AC%EA%B0%84%28%EB%A7%A1%EA%B8%B0%EC%8B%9C%EB%A0%A4%EB%A9%B4%20%EB%B9%84%EC%9B%8C%20%EB%91%90%EC%84%B8%EC%9A%94%29%3A%20%0D%0A%0D%0A">jisenmov@gmail.com</a>
-  <p class="by" data-en="Made by Minseong&nbsp;Kim">Made by 김민성</p>
+  <a class="mail" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EB%AC%B4%EB%A3%8C%20%EC%83%98%ED%94%8C%20%EB%AC%B8%EC%9D%98&amp;body=%EC%98%81%EC%83%81%20%EB%A7%81%ED%81%AC%3A%20%0D%0A%EC%93%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B5%AC%EA%B0%84%28%EB%A7%A1%EA%B8%B0%EC%8B%9C%EB%A0%A4%EB%A9%B4%20%EB%B9%84%EC%9B%8C%20%EB%91%90%EC%84%B8%EC%9A%94%29%3A%20%0D%0A%0D%0A">jisenmov@gmail.com</a>
+  <p class="by" data-en="Rimlight · Made by Minseong&nbsp;Kim">림라이트 · Made by 김민성</p>
 </div></section>
 </main>
 <dialog class="view" id="view"><div class="frame"><button class="shut" type="button" aria-label="닫기" data-en-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><video muted playsinline loop preload="none"></video></div></dialog>
@@ -371,11 +388,11 @@ html:has(.view[open]){overflow:hidden}
 <script>
 (() => {
   const $ = s => [...document.querySelectorAll(s)];
-  const TITLE = {ko: document.title, en: 'Long videos into Shorts.'};
+  const TITLE = {ko: document.title, en: 'Long videos into Shorts. | Rimlight'};
   const T = {ko: ['영상 멈추기', '영상 재생하기'], en: ['Pause videos', 'Play videos']};
   const MAIL = {
-    ko: ['무료 샘플 문의', '영상 링크: \r\n쓰고 싶은 구간(맡기시려면 비워 두세요): \r\n\r\n'],
-    en: ['Free sample request', 'Video link: \r\nPart to use (leave blank if you want us to choose): \r\n\r\n']
+    ko: ['[림라이트] 무료 샘플 문의', '영상 링크: \r\n쓰고 싶은 구간(맡기시려면 비워 두세요): \r\n\r\n'],
+    en: ['[Rimlight] Free sample request', 'Video link: \r\nPart to use (leave blank if you want us to choose): \r\n\r\n']
   };
   let lang = 'ko', relayout = () => {}, recast = () => {};
   let wantPlay = !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -658,7 +675,7 @@ void main(){
   function camera(a) {
     const {H, W} = L, U = L.u0 * L.z1, S0 = 360 * U / (V1[0] - V0[0]), Sb = Math.max(S0 * 1.05, Math.min(H * .97 / 524, W * .97 / 564)), n = clamp((a - IN) / (OUT - IN)), t = n < .7 ? n / .85 : 1 - (1 - n) * (1 - n) / .51, e = .55 * t + .45 * t * t * (3 - 2 * t);
     const near = seg(a, .1, .2), S = S0 * Math.pow(Sb / S0, near) * Math.pow(L.big / Sb, e), m = seg(t, .12, .8);
-    return {S, S0, U, tx: VX * (1 - m), ty: VY + (-130 - VY) * m, px: W / 2, py: H / 2 - 60 * U * (1 - near)};
+    return {S, S0, U, tx: VX * (1 - m), ty: VY + (-130 - VY) * m, px: W / 2, py: H / 2 - 60 * U * (1 - near) - (H / 2 + 130 * L.big - L.endY) * m};
   }
   const canvas = (w, h) => { const cv = document.createElement('canvas'); cv.width = Math.ceil(w); cv.height = Math.ceil(h); return cv; };
   let parts = null, spark, halo;
@@ -923,7 +940,9 @@ void main(){
     const dpr = Math.min(2, devicePixelRatio || 1); deskCv.dpr = dpr; deskCv.width = W * dpr; deskCv.height = H * dpr; asmCv.dpr = dpr; asmCv.width = W * dpr; asmCv.height = H * dpr;
     rail.style.height = how.offsetHeight + 'px';
     const m0 = Math.min(W * .97 / 4080, ph * 1.12 / 1540);
-    L = {H, W, y0, y1, s0, w, u0, z1, u, c1: mid(0), c2: mid(1), k0: u / big, k1: pu / big, spots, m0, big: Math.max(m0, Math.min(W * .965 / 4180, H * .8 / 1500)), monY: mid(0) + 140 * m0,
+    // endY: 조립이 끝나는 자리. 더 줄일 크기가 없는 좁은 화면에서는 처음부터 #how 의 자리(monY)에서 끝나, 글이 뜰 때 모니터는 움직이지 않는다.
+    const mBig = Math.max(m0, Math.min(W * .965 / 4180, H * .8 / 1500)), monY = mid(0) + 140 * m0, endY = mBig === m0 ? monY : H / 2 + 130 * mBig;
+    L = {H, W, y0, y1, s0, w, u0, z1, u, c1: mid(0), c2: mid(1), k0: u / big, k1: pu / big, spots, m0, big: mBig, monY, endY,
       gap: (w - slice) / 2, topLen: top.offsetHeight - H,
       howY: pageY(how), howLen: how.offsetHeight - H, aiY: pageY(ai), aiLen: ai.offsetHeight - H,
       rises: rises.map(e => range(e, .4))};
@@ -934,7 +953,7 @@ void main(){
     if (!on) return;
     const y = scrollY, {H} = L;
     // 조립 구간: 0 휴대폰 → .925 화면 완성 → 1.1 모니터까지. 끝나는 곳이 #how 의 시작이고, 그때까지 #how 는 보이지 않는다.
-    const join = Math.max(0, (Math.min(y, L.howY) - H * 2.35) / (H * 2.9)), ready = y >= L.howY - 1;
+    const join = Math.max(0, (Math.min(y, L.howY) - H * 2.35) / (H * 2.4)), ready = y >= L.howY - 1;
     how.style.opacity = rail.style.opacity = ready ? '' : 0;
     if (y >= L.howY + H) dots.at('');
     if (y < L.howY + H) {
@@ -971,8 +990,9 @@ void main(){
     if (y <= L.howY - H || y >= L.howY + L.howLen + H) roll(0);
     else {
       // t: #how 에서 지나온 화면 수. 0 모니터가 자리로 → .62 커서와 Render → 1.46 빛과 픽셀 → 3.24 샘플 1개. q 는 그 뒤(세 종류의 샘플)의 진행
-      const t = Math.max(0, (y - L.howY) / H), q = clamp((t - 1.2) / 4), u = L.u, sit = seg(t, .048, .3);
-      if (sit < 1) drawDesk(deskCv, L.m0 * Math.pow(L.big / L.m0, 1 - sit), L.W / 2, H / 2 + 130 * L.big + (L.monY - H / 2 - 130 * L.big) * sit, 1);
+      // 실제 스크롤보다 1.14배 빠르게 흐른다(#how 의 높이 512svh = 4.7 / 1.14 + 1 화면)
+      const t = Math.max(0, (y - L.howY) / H * 1.14), q = clamp((t - 1.2) / 4), u = L.u, sit = seg(t, .02, .24);
+      if (sit < 1) drawDesk(deskCv, L.m0 * Math.pow(L.big / L.m0, 1 - sit), L.W / 2, L.endY + (L.monY - L.endY) * sit, 1);
       if (t < 3.9 || L.last !== 'end') { if (sit === 1) render(Math.min(t, 3.9)); else { btn.style.opacity = cur.style.opacity = beam.style.opacity = livePhone.style.opacity = 0; } L.last = t < 3.9 ? '' : 'end'; }
       // 앞 폰 뒤에 숨어 있던 두 대가 차례로 미끄러져 나와 제자리에 선다
       fans.forEach((el, i) => {
@@ -982,20 +1002,20 @@ void main(){
       const told1 = seg(q, .765, .82);
       fades.forEach(e => { e.style.opacity = told1; e.style.visibility = told1 > .02 ? 'visible' : ''; if (e === told) e.style.transform = `translate3d(0,${40 * (1 - told1)}px,0)`; });
       const past = y > L.howY + L.howLen + H * .7; freeze(t < 3.36); roll(past || t < 3.36 ? 0 : vids.length); spread(!past && q > .58 && q < .8);
-      const ins = [seg(t, .16, .34), seg(t, 3.02, 3.26)], outs = [seg(t, .56, .76), seg(q, .61, .66)], span = [[0, .7], [.7, 4.6]];
+      const ins = [seg(t, .04, .22), seg(t, 2.8, 3.04)], outs = [seg(t, .78, .96), seg(q, .61, .66)], span = [[0, .7], [.7, 4.6]];
       steps.forEach((el, i) => {
         put(el, `translate3d(0,${50 * (1 - ins[i]) - 50 * outs[i]}px,0)`, ins[i] * (1 - outs[i]));
       });
       bars.forEach((e, i) => put(e, `scaleX(${clamp((t - span[i][0]) / (span[i][1] - span[i][0]))})`));
-      title.style.opacity = clamp(ins[0] - seg(t, .48, .68) + ins[1]) * (1 - outs[1]);
+      title.style.opacity = clamp(ins[0] - seg(t, .78, .96) + ins[1]) * (1 - outs[1]);
       bars[0].parentNode.parentNode.style.opacity = ins[0];
     }
     if (y > L.aiY - H && y < L.aiY + L.aiLen + H) {
-      /* 앞 글이 사라지자마자 다음 글이 나온다. 빈 스크롤은 두지 않는다 */
+      /* 앞 글이 위로 빠지는 동안 다음 글이 아래에서 들어온다. 빈 화면은 한순간도 두지 않는다. 첫 글은 흰 바탕의 위쪽에 실려 들어와 가운데에 선다 */
       const q = clamp((y - L.aiY) / L.aiLen) * 5.1, at = [0, 1, 2, 3, 4];
       says.forEach((e, i) => {
-        const a = i ? seg(q, at[i], at[i] + .2) : seg(y, L.aiY - H * .6, L.aiY), b = i < 4 ? seg(q, at[i + 1] - .2, at[i + 1]) : 0;
-        put(e, `translate3d(0,${60 * (1 - a) - 60 * b}px,0) scale(${.92 + .08 * a})`, a * (1 - b));
+        const a = i ? seg(q, at[i] - .16, at[i] + .12) : seg(y, L.aiY - H * .85, L.aiY - H * .6), b = i < 4 ? seg(q, at[i + 1] - .16, at[i + 1] + .12) : 0, far = H * .17, from = i ? far * (1 - a) : -H * .3 * (1 - clamp((y - L.aiY + H * .7) / (H * .7)));
+        put(e, `translate3d(0,${from - far * b}px,0) scale(${.92 + .08 * a})`, a * (1 - b));
       });
     }
     const each = (els, spans, f) => els.forEach((e, i) => {
@@ -1048,7 +1068,7 @@ void main(){
   const tone = () => {
     toned = false;
     const z = zones.find(e => { const r = e.getBoundingClientRect(); return r.top <= 28 && r.bottom > 28; }) || zones[0];
-    bar.classList.toggle('night', z.classList.contains('dark') || (z === top && on && scrollY > L.H * (2.35 + 2.9 * .095)));
+    bar.classList.toggle('night', z.classList.contains('dark') || (z === top && on && scrollY > L.H * (2.35 + 2.4 * .095)));
   };
   const retone = () => { if (!toned) { toned = true; requestAnimationFrame(tone); } };
   addEventListener('scroll', retone, {passive: true}); addEventListener('resize', retone); addEventListener('load', retone); calm.addEventListener('change', retone);
