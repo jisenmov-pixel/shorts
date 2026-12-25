@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- 마스터 클래스 안내. 한국어는 태그 안, 영어는 같은 태그의 data-en 에 있다. -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -11,8 +10,6 @@
 <meta name="darkreader-lock">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <script>
-/* 늘 맨 위에서 시작: 새로고침·뒤로 가기 때 브라우저가 예전 스크롤 위치를 되살리는 것을 막고, 주소에 남은 #… 을 지운다.
-   열린 뒤에는 되돌려, 각주를 보고 뒤로 가면 읽던 자리로 간다. 세 페이지(index·how·price) 함께 고칠 것 */
 (h => {
   h.scrollRestoration = 'manual';
   if (location.hash) try { h.replaceState(null, '', location.pathname + location.search); } catch (e) {}
@@ -22,11 +19,10 @@
 })(history);
 </script>
 <style>
-/* 강조 파랑은 #0A8FFF(--pop). 흰색과의 대비가 3.3:1 이라, 작은 흰 글씨를 얹는 면과 흰 바탕의 작은 글씨에는 같은 색조의 진한 파랑(--blue, 4.7:1)을 쓴다 */
-:root{--lime:#d1fe17;--blue:#0074d6;--pop:#0a8fff;--soft:#a3a3aa;--card:#1c1c1f;color-scheme:only light}
-@media(color-gamut:p3){:root{--lime:color(display-p3 .83 1 .05)}}
+:root{--blue:#8b0029;--pop:#ec3b63;--soft:#a3a3aa;--card:#1c1c1f;color-scheme:only light}
 *{box-sizing:border-box;margin:0}
-html{background:#000;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+html{background:#000;--bar:44px;scroll-padding-top:calc(var(--bar) + 16px);-webkit-text-size-adjust:100%}
+@media(max-width:639px){html{--bar:48px}}
 body{background:#000;color:#f6f6f8;font:400 1.1875rem/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Malgun Gothic",Roboto,"Noto Sans KR",sans-serif;letter-spacing:-.012em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
 :focus-visible{outline:3px solid var(--pop);outline-offset:4px;border-radius:6px}
 .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 24px}
@@ -50,9 +46,8 @@ h2{font-size:clamp(2.25rem,9vw,4.25rem)}
 .course .min{flex:none;margin-left:auto;font-size:1rem;color:var(--soft);white-space:nowrap}
 #top{padding:144px 0 72px}
 @media(min-width:800px){#top{padding:184px 0 96px}section{padding:96px 0}}
-@media(prefers-reduced-motion:no-preference){/* both 로 두면 끝난 뒤에도 header 에 투명도 애니메이션이 남아 메뉴 바의 흐림이 뒤 화면을 못 잡는다 */header,main{animation:in .7s .05s ease-out backwards}}
+@media(prefers-reduced-motion:no-preference){header,main{animation:in .7s .05s ease-out backwards}}
 @keyframes in{from{opacity:0}}
-/* 가격: 두 선택은 같은 크기·같은 색. 아래는 당신 몫 한 줄(작게) 대 AI 몫(큰 세 줄 → 작아지는 흐린 막대) */
 #price h2{white-space:pre-line}
 :lang(en) #price h2{font-size:clamp(1.75rem,8vw,4.25rem)}
 .two{display:grid;max-width:920px;margin:56px auto 0}
@@ -64,27 +59,21 @@ h2{font-size:clamp(2.25rem,9vw,4.25rem)}
 .two .btn{margin-top:26px}
 .sum{list-style:none;padding:0;width:100%;max-width:340px;margin:24px auto 0;font-size:1.0625rem;color:var(--soft);font-variant-numeric:tabular-nums}
 .sum li{display:flex;justify-content:space-between;gap:16px;padding:5px 0}
-/* 스튜디오 칸: 옆 칸의 항목+합계와 같은 높이가 되도록 다섯 줄을 조금 넓게 */
 .ease li{padding:8.9px 0}.ease b{font-weight:600;color:#f6f6f8}
-/* 합계 → 판매가: 큰 합계에 취소선, 바로 그 아래에 붙여 더 큰 판매가. 두 금액이 한 덩어리로 읽혀야 한다 */
 .worth{width:100%}
-.two .was{max-width:340px;margin:16px auto 0;padding-top:20px;border-top:1px solid #2a2a2e;font-size:1.0625rem;line-height:1.4;font-variant-numeric:tabular-nums}
-.was span,.was s{display:block;width:fit-content;margin:0 auto}
-.was s{position:relative;margin-top:2px;font-size:2.5rem;font-weight:600;letter-spacing:-.03em;line-height:1.2;text-decoration:none;white-space:nowrap;transform-origin:50% 0}
-.was s::after{content:"";position:absolute;left:-.12em;right:-.12em;top:50%;border-top:3px solid #f6f6f8;transform-origin:0 50%}
+.sum li.was{margin-top:6px;padding-top:10px;border-top:1px solid rgba(255,255,255,.18);color:#f6f6f8;font-weight:600}
+.sum li.was s{text-decoration-thickness:2px}
 .two .cost{white-space:nowrap}
 .cost b{font-size:clamp(2.5rem,12vw,3rem);font-weight:700;letter-spacing:-.04em;line-height:1.1}
-.fall .cost{margin-top:0}
 .fall .cost b{font-size:4.25rem}
-.fall .cost span{display:inline-block;width:0} /* 폭을 0으로 두어 59만 원이 130만 원과 같은 가운데에 선다 */
-@media(max-width:480px){.fall .cost span{font-size:1.0625rem}} /* ', 평생'과 ', lifetime' 이 휴대폰 화면 밖으로 나가지 않게 */
+.fall .cost span{display:inline-block;width:0}
+@media(max-width:480px){.fall .cost span{font-size:1.0625rem}}
 @media(max-width:359px){.fall .cost b{font-size:3.25rem}}
 .two .est{max-width:340px;margin:14px auto 0;font-size:.9375rem;line-height:1.5}
 .you{margin-top:88px;font-size:1rem;color:var(--soft);text-wrap:balance}
 .rest{margin-top:20px;font-size:clamp(2.75rem,11.6vw,6rem);font-weight:700;letter-spacing:-.035em;line-height:1.1}
 .ai{list-style:none;padding:0;margin:40px auto 0;font-size:clamp(2rem,8vw,3.5rem);font-weight:700;letter-spacing:-.03em;line-height:1.2}
 .ai li+li{margin-top:.4em}
-/* 큰 세 줄 뒤로는 항목 이름이 옆으로 흐르며 점점 작고 흐려지다가 세로 점 세 개로 끝난다 */
 .ai.flow{max-width:860px;font-weight:600;letter-spacing:-.025em;line-height:1.3;text-wrap:balance}
 .ai.flow li{display:inline-block;margin:.25em .45em}
 .ai.f1{margin-top:44px;font-size:clamp(1.5rem,3.4vw,2.125rem);color:#cfcfd5}
@@ -95,7 +84,6 @@ h2{font-size:clamp(2.25rem,9vw,4.25rem)}
 .more span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(min-width:800px){.two{grid-template-columns:1fr 1fr;margin-top:80px}.two>div{padding:12px 32px}.two>div{display:grid;grid-row:span 5;grid-template-rows:subgrid;justify-items:center;align-items:start}.two .cost{grid-row:4;align-self:end}.two .btn{grid-row:5}.two>div+div{border-top:0;border-left:1px solid #2a2a2e}.you{margin-top:136px}.ai{margin-top:56px}}
 #apply{padding:32px 0 96px}
-/* 상품 사진: Blender 로 렌더한 정지 이미지(만드는 법은 shorts-site-src/books3d). 세 장의 배율과 바닥선이 같고 가장자리는 완전한 검정이라 배경과 이어진다 */
 .boxes{display:grid;grid-template-columns:1fr 1fr;gap:48px 12px;margin:40px auto 0}
 .big{grid-column:1/-1}
 .pack{display:block;width:100%;max-width:308px;height:auto;margin:0 auto 12px}
@@ -109,11 +97,9 @@ h2{font-size:clamp(2.25rem,9vw,4.25rem)}
 .total span{color:var(--soft)}
 .total sup{top:-1.6em;font-size:.35em}
 .own{max-width:26em;margin:16px auto 0;font-size:.9375rem;color:var(--soft);text-wrap:balance}
-/* 차례: 번호 두 자리 + 이름 */
 .toc{list-style:none;padding:0;counter-reset:n}
 .toc li{counter-increment:n;display:flex;align-items:center;height:1.72em;border-top:var(--line,1px) solid var(--rule);white-space:nowrap}
 .toc li::before{content:counter(n,decimal-leading-zero);flex:none;width:2em;font-size:.875em;font-weight:500;font-variant-numeric:tabular-nums;color:var(--sub)}
-/* 점점 세지는 흐림: 실제 글자에 blur 만 건다. --k 는 0(보이는 항목 바로 아래, 거의 선명)에서 1(맨 아래, 읽을 수 없음)까지 줄마다 조금씩 커진다 */
 .veil{filter:blur(calc(.38em*var(--k)));opacity:calc(1 - .5*var(--k))}
 .skills{display:grid;gap:64px;max-width:1072px;margin:96px auto 0;text-align:left;--sub:#8e8e96;--rule:#2a2a2e}
 .skills h3{margin-bottom:20px;font-size:1.5rem;font-weight:700;letter-spacing:-.025em}
@@ -121,9 +107,9 @@ h2{font-size:clamp(2.25rem,9vw,4.25rem)}
 .skills>div{min-width:0}
 .skills .toc li{height:auto;min-height:2.35em;white-space:normal;line-height:1.25}
 .skills .more{margin-top:20px}
-@media(min-width:600px){.boxes{column-gap:24px}.skills{grid-template-columns:1fr 1fr;align-items:start}}
-@media(min-width:1100px){.boxes{grid-template-columns:1200fr 880fr 880fr}.big{grid-column:auto}}
-/* 각주: 본문 위첨자와 번호로 이어진다. 가장 작은 글자지만 13px, 검정 위 대비 6:1 이상 */
+.extra{grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
+@media(min-width:600px){.boxes{grid-template-columns:repeat(3,1fr);column-gap:24px}.extra{grid-column:auto;width:auto;justify-self:auto}.skills{grid-template-columns:1fr 1fr;align-items:start}}
+@media(min-width:1100px){.boxes{grid-template-columns:1200fr 880fr 880fr 880fr}.big{grid-column:auto}}
 sup{position:relative;top:-.6em;margin-left:.1em;font-size:.6em;font-weight:400;letter-spacing:0;line-height:0;vertical-align:baseline;white-space:nowrap}
 :is(h1,h2,.rest,.ai) sup{top:-1.45em;font-size:.32em;font-weight:500}
 sup a{color:inherit;text-decoration:none}
@@ -133,46 +119,41 @@ sup a:hover{text-decoration:underline}
 .fn li{padding-left:.3em}
 .fn li+li{margin-top:7px}
 .fn li:target{color:#f6f6f8}
-/* .wait 는 스크립트가 화면 아래에 있는 줄에만 붙인다. 움직임 줄이기에서는 규칙이 없어 그대로 보인다 */
 @media(prefers-reduced-motion:no-preference){.ai li{transition:opacity .8s ease-out,transform .8s cubic-bezier(.2,.7,.2,1)}.ai li.wait{opacity:0;transform:translateY(14px)}}
-/* 파란 리퀴드 글라스 버튼(플랫): 비치는 파랑 한 겹, 뒤는 흐리게, 가장자리 바로 안쪽만 빛이 꺾인 듯 밝다. 세 페이지(index·how·price) 함께 고칠 것 */
-.btn{--tint:rgba(0,98,186,.88);--tint-on:rgba(0,90,172,.88);--rim:.72;position:relative;line-height:26px;background:var(--tint);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
+.btn{--tint:#8b0029;--tint-on:#a00632;--rim:.72;position:relative;line-height:26px;background:var(--tint);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
  -webkit-tap-highlight-color:transparent;transition:transform .5s cubic-bezier(.25,1.35,.45,1),background-color .25s}
-body .btn{--tint:rgba(8,128,236,.88);--tint-on:rgba(10,132,242,.88)}
 .btn::before{content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;opacity:var(--rim);transition:opacity .25s;
- box-shadow:inset 0 0 0 1px #dcedff;-webkit-mask:var(--light);mask:var(--light);--light:linear-gradient(112deg,#000 8%,rgba(0,0,0,.22) 42%,rgba(0,0,0,.22) 58%,rgba(0,0,0,.85) 92%)}
+ box-shadow:inset 0 0 0 1px #ffdce4;-webkit-mask:var(--light);mask:var(--light);--light:linear-gradient(112deg,#000 8%,rgba(0,0,0,.22) 42%,rgba(0,0,0,.22) 58%,rgba(0,0,0,.85) 92%)}
 @media(hover:hover){.btn:hover{background:var(--tint-on);--rim:1}}
 .btn:active{transform:scale(.965);transition-duration:.12s}
 @media(prefers-reduced-transparency:reduce){.btn{background:var(--blue);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){.btn{transition:none}.btn:active{transform:none}}
-/* 맨 위 메뉴 바: 어디서나 비치는 회색 유리 + 흰 글씨. .night 는 어두운 구간 위에 있을 때(밝은 구간에서는 흰 글씨가 읽히게 유리를 조금 더 짙게). 흐림은 ::before 에 둔다(header 에 직접 걸면 전체 화면 메뉴가 바 안에 갇힌다). 세 페이지(index·how·price) 함께 고칠 것 */
-.bar{--ink:#fff;--dim:rgba(255,255,255,.82);--glass:rgba(30,30,32,.8);--solid:#1e1e20;--tile:#2c2c2f;--tile-on:#38383c;--line:rgba(255,255,255,.2);position:fixed;left:0;right:0;top:0;z-index:50;height:56px;color:var(--ink);transition:color .25s}
+.bar{--ink:#fff;--dim:rgba(255,255,255,.82);--glass:rgba(30,30,32,.8);--solid:#161616;--tile:#2c2c2f;--tile-on:#38383c;--line:rgba(255,255,255,.2);position:fixed;left:0;right:0;top:0;z-index:50;height:var(--bar);color:var(--ink);transition:color .25s}
 .bar.night{--glass:rgba(30,30,32,.72)}
 .bar::before{content:"";position:absolute;inset:0;background:var(--glass);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);transition:background-color .25s,border-color .25s}
-.bar .wrap{position:relative;display:flex;align-items:center;height:56px}
+.bar .wrap{position:relative;display:flex;align-items:center;height:var(--bar)}
 .bar .brand{flex:none;display:flex;align-items:center;gap:9px;height:44px;margin-left:-8px;padding:0 8px;font-size:1.3125rem;font-weight:700;letter-spacing:-.025em;color:var(--ink);text-decoration:none;white-space:nowrap}
-.bar .brand img{display:block;width:30px;height:30px}
+.bar .brand img{display:block;width:24px;height:24px}
 .menu{display:flex;align-items:center;flex:1;margin-left:20px}
 .menu ul{display:flex;gap:28px;list-style:none;padding:0}
-.menu li a{display:block;padding:10px 0;font-size:.8125rem;font-weight:400;line-height:24px;color:var(--dim);text-decoration:none;white-space:nowrap}
+.menu li a{display:block;padding:10px 0;font-size:.75rem;letter-spacing:-.01em;font-weight:400;line-height:24px;color:var(--dim);text-decoration:none;white-space:nowrap}
 .menu li a:hover,.menu li a[aria-current]{color:var(--ink)}
 .menu li a[aria-current]{font-weight:500}
 .menu .lang{margin:0 12px 0 auto}
-.menu .lang button{color:var(--dim);font-size:.8125rem;white-space:nowrap}
+.menu .lang button{color:var(--dim);font-size:.75rem;letter-spacing:-.01em;white-space:nowrap}
 .menu .lang button[aria-pressed=true]{color:var(--ink);font-weight:500}
-.bar .btn{--tint:rgba(8,128,236,.88);--tint-on:rgba(10,132,242,.88);flex:none;margin:0;padding:4px 13px;font-size:.8125rem;line-height:20px;white-space:nowrap}
-.bar .btn::after{content:"";position:absolute;inset:-8px 0}
+.bar .btn{--tint:#8b0029;--tint-on:#a00632;-webkit-backdrop-filter:none;backdrop-filter:none;flex:none;margin:0;padding:2px 11px;font-size:.75rem;line-height:20px;white-space:nowrap}
+.bar .btn::after{content:"";position:absolute;inset:-10px 0}
 .bar :focus-visible{outline-color:#fff}
 .burger{display:none;position:relative;width:44px;height:44px;margin:0 -10px 0 8px;padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .burger i{position:absolute;left:12px;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s}
 .burger i:nth-child(1){top:17px}.burger i:nth-child(2){top:25px}
 .open .burger i:nth-child(1){transform:translateY(4px) rotate(45deg)}
 .open .burger i:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
-@media(max-width:799px){
+@media(max-width:639px){
  .burger{display:block}
  .bar .btn{margin-left:auto}
- .menu{position:fixed;left:0;right:0;top:56px;bottom:0;margin:0;padding:20px 24px 32px;flex-direction:column;align-items:stretch;background:var(--solid);overflow-y:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
- /* 보임은 곧바로: 늦으면 첫 항목에 포커스가 가지 않는다 */
+ .menu{position:fixed;left:0;right:0;top:var(--bar);bottom:0;margin:0;padding:20px 24px 32px;flex-direction:column;align-items:stretch;background:var(--solid);overflow-y:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
  .open .menu{visibility:visible;opacity:1;transition:opacity .2s}
  .open.bar::before{background:var(--solid)}
  .menu ul{display:block}
@@ -185,21 +166,38 @@ body .btn{--tint:rgba(8,128,236,.88);--tint-on:rgba(10,132,242,.88)}
 }
 @media(prefers-reduced-transparency:reduce){.bar::before{background:var(--solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){.bar,.bar::before,.menu,.burger i{transition:none}}
-/* '상품' 펼침: 넓은 화면은 바(.bar::before)가 그대로 아래로 늘어나고, '상품' 글자 아래에 두 항목이 세로로 나온다. 휴대폰은 전체 화면 메뉴 안에 바로 늘어놓는다 */
-.drop{font:inherit;font-size:.8125rem;line-height:24px;display:block;padding:10px 0;border:0;background:none;color:var(--dim);white-space:nowrap;cursor:pointer}
+.drop{font:inherit;font-size:.75rem;letter-spacing:-.01em;line-height:24px;display:block;padding:10px 0;border:0;background:none;color:var(--dim);white-space:nowrap;cursor:pointer}
 .drop:hover,.drop.on,.drop[aria-expanded=true]{color:var(--ink)}
 .drop.on{font-weight:500}
 .group{display:none}
-@media(min-width:800px){
- .prod{position:relative}
- .bar::before{transition:bottom .28s cubic-bezier(.3,0,.2,1),background-color .25s,border-color .25s}
- .bar:has(.drop[aria-expanded=true])::before{bottom:-112px;background:var(--solid)}
- .pair{position:absolute;left:0;top:50px;z-index:1;visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .16s,transform .28s,visibility .16s}
- .drop[aria-expanded=true]~.pair{visibility:visible;opacity:1;transform:none;transition:opacity .24s .06s,transform .28s cubic-bezier(.3,0,.2,1)}
- /* 늘어난 바 전체에서 마우스가 머물 수 있게 하는 투명한 자리 */
- .prod:has(.drop[aria-expanded=true])::after{content:"";position:fixed;left:0;right:0;top:50px;height:118px}
+.bar::before{left:-2px;right:-2px}
+@media(min-width:640px){
+ .bar::before{transition:bottom .32s cubic-bezier(.4,0,.6,1) .09s,background-color .25s,border-color .25s}
+ .bar:has(.drop[aria-expanded=true])::before{bottom:-198px;background:var(--solid);border-color:transparent;transition:bottom .4s cubic-bezier(.4,0,.6,1),background-color .2s,border-color .1s}
+ .bar::after{content:"";position:fixed;inset:-2px;z-index:-1;visibility:hidden;opacity:0;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);transition:opacity .32s cubic-bezier(.4,0,.6,1) .09s,visibility 0s .41s}
+ .bar:not(.night)::after{background:rgba(232,232,237,.4)}
+ .bar:has(.drop[aria-expanded=true])::after{visibility:visible;opacity:1;transition:opacity .4s cubic-bezier(.4,0,.6,1)}
+ .bar .group,.pair{position:absolute;left:24px;z-index:1;visibility:hidden;transition:visibility 0s .14s}
+ .bar .group{display:block;top:calc(var(--bar) + 34px);font-size:.75rem;line-height:16px;color:#86868b}
+ .bar:not(.night) .group{color:#6e6e73}
+ .pair{top:calc(var(--bar) + 58px)}
+ .bar .menu .pair a{padding:4px 0;font-size:1.5rem;line-height:29px;font-weight:600;letter-spacing:-.02em;color:#e8e8ed}
+ .bar:not(.night) .menu .pair a{color:#333336}
+ .bar .menu .pair a:hover{color:#fff}.bar:not(.night) .menu .pair a:hover{color:#000}
+ .bar .group,.pair a{opacity:0;transform:translateY(-8px)}
+ .pair a{transition:opacity .14s,transform .14s,color .2s}
+ .bar .group{transition:opacity .14s,transform .14s,visibility 0s .14s}
+ .drop[aria-expanded=true]~.pair{visibility:visible;transition:none}
+ .bar .drop[aria-expanded=true]~.group{visibility:visible;opacity:1;transform:none;transition:opacity .32s cubic-bezier(.4,0,.6,1) .12s,transform .32s cubic-bezier(.4,0,.6,1) .12s}
+ .drop[aria-expanded=true]~.pair a{opacity:1;transform:none;transition:opacity .32s cubic-bezier(.4,0,.6,1) .18s,transform .32s cubic-bezier(.4,0,.6,1) .18s,color .2s}
+ .drop[aria-expanded=true]~.pair a+a{transition-delay:.21s,.21s,0s}
+ .prod:has(.drop[aria-expanded=true])::after{content:"";position:fixed;left:0;right:0;top:calc(var(--bar) - 6px);height:204px}
 }
-@media(max-width:799px){
+@media(min-width:640px) and (prefers-reduced-motion:reduce){.bar::before,.bar::after,.bar .group,.pair,.pair a{transition:none!important}.bar .group,.pair a{transform:none}}
+@media(prefers-reduced-transparency:reduce){.bar::after{-webkit-backdrop-filter:none;backdrop-filter:none}}
+.bar:not(.night){--solid:#fafafc}
+.bar:not(.night) :focus-visible{outline-color:var(--blue)}
+@media(max-width:639px){
  .drop{display:none}
  .group{display:block;padding:16px 0 8px;font-size:.9375rem;color:var(--dim)}
  .menu .pair a{padding:10px 0}
@@ -212,24 +210,18 @@ sup i{font-style:normal;font-size:.6875rem}
 .two .cost>sup{top:-1.05em}
 :is(h1,h2,.rest,.ai) sup{font-size:1em;top:-.66em}
 :is(h1,h2,.rest,.ai) sup a{font-size:.75rem}
-/* 초록 10% 이하: 상단 버튼과 작은 표시만. 파랑은 원래 분량 */
-/* 상단 버튼은 유리 효과 없이 평평한 라임. 세 페이지 함께 고칠 것 */
-.bar .btn,.bar .btn:hover{background:var(--lime);color:#000;font-weight:700;-webkit-backdrop-filter:none;backdrop-filter:none}
-.bar .btn::before{display:none}
-.price .was i,.plans .pick .was i{background:var(--lime);color:#0b0b0c}
-.plans .pick .tag{color:#0b0b0c;background:var(--lime);display:inline-block;width:max-content;border-radius:99px;padding:1px 9px;font-size:.8125rem}
-/* 보너스: 세컨드 브레인. 라임은 '보너스' 표시에만, 그래프는 파랑·흰색만 */
-.gift{display:inline-block;margin-right:.35em;padding:1px 10px;border-radius:99px;background:var(--lime);color:#0b0b0c;font-style:normal;font-size:.875rem;font-weight:600;line-height:1.6;letter-spacing:-.01em;vertical-align:.1em;white-space:nowrap}
-.gift::before{content:"+";position:absolute;right:100%;top:50%;transform:translateY(-54%);margin-right:.4em;color:var(--lime);font-size:1.5em;font-weight:700;line-height:1}
+.gift{display:inline-block;margin-right:.35em;padding:1px 10px;border-radius:99px;background:#fff;color:#8b0029;font-style:normal;font-size:.875rem;font-weight:600;line-height:1.6;letter-spacing:-.01em;vertical-align:.1em;white-space:nowrap}
+.gift::before{content:"+";position:absolute;right:100%;top:50%;transform:translateY(-54%);margin-right:.4em;color:#fff;font-size:1.5em;font-weight:700;line-height:1}
 .gift{position:relative;margin-left:1.5em}
+.boxes .gift{margin:0}.boxes .gift::before{content:none}
 .plus{margin-top:56px;font-size:clamp(1.1875rem,2.2vw,1.5rem);font-weight:600;letter-spacing:-.025em}
 .plus a{color:inherit;text-decoration:none}.plus a:hover{text-decoration:underline;text-underline-offset:.2em}
-.add{display:block;margin-top:8px;color:#f6f6f8}
+.add{display:block;margin-top:8px;color:#f6f6f8}.only{display:block;margin-top:6px;font-size:.875rem;line-height:1.45}
 .tag-en{margin-top:20px;color:var(--pop);font-size:1.0625rem;font-weight:600;letter-spacing:-.015em}
 :root:lang(en) .tag-en{display:none}
 .graph{position:relative;max-width:960px;margin:48px auto 0;aspect-ratio:840/700}
 .graph canvas{display:block;width:100%;height:100%}
-.graph span{position:absolute;transform:translate(-50%,11px);padding:0 6px;border-radius:6px;background:rgba(0,0,0,.72);color:#c9d2dd;font-size:.9375rem;font-weight:500;line-height:1.5;white-space:nowrap;pointer-events:none}
+.graph span{position:absolute;transform:translate(-50%,11px);padding:0 6px;border-radius:6px;background:rgba(0,0,0,.72);color:#e2d0d5;font-size:.9375rem;font-weight:500;line-height:1.5;white-space:nowrap;pointer-events:none}
 .cap{margin-top:8px;font-size:.875rem;color:var(--soft)}
 .what{max-width:33em;margin:64px auto 0}
 .what h3{font-size:clamp(1.375rem,3vw,1.75rem);font-weight:700;letter-spacing:-.025em;line-height:1.25}
@@ -241,20 +233,220 @@ sup i{font-style:normal;font-size:.6875rem}
 .vs .mine h3{color:var(--pop)}
 @media(max-width:599px){.graph{margin-left:-14px;margin-right:-14px}.graph span{font-size:.75rem;transform:translate(-50%,7px);padding:0 4px}.graph .w{display:none}}
 @media(min-width:800px){.vs{grid-template-columns:1fr 1fr}.vs>div{padding:12px 32px;border-top:0}.vs>div+div{border-left:1px solid #2a2a2e}}
-/* 회색은 가로로 화면 끝까지 같은 진하기의 띠. 인덱스 높이(50.7%) */
 #brain{overflow:clip}
 .graph{isolation:isolate}
-.graph canvas.haze{position:absolute;z-index:-1;left:50%;top:50.7%;width:100vw;height:136%;transform:translate(-50%,-50%);pointer-events:none}
 .graph span{background:none!important;text-shadow:0 1px 3px #000,0 0 6px rgba(0,0,0,.9)}
-/* 넓은 화면: 메뉴바의 글자와 버튼을 회색 바의 아래쪽에 맞춘다 */
-@media(min-width:800px){
- .bar .wrap{align-items:flex-end}
- .bar .wrap>*{margin-bottom:6px}
- .bar .menu{align-items:flex-end}
- .bar .brand{height:30px;line-height:30px}
- .bar .menu li a,.bar .drop{padding:6px 0 0;line-height:30px}
- .bar .lang button{min-height:30px;padding:0 10px;line-height:30px}
- .bar .btn{margin-bottom:7px}
+.bar .brand span{display:none}
+@media(max-width:799px){
+ :root{--t1:calc(.9375rem + 3vw);--t2:calc(.875rem + 2.8vw);--tx:calc(.8125rem + .7vw)}
+ body{font-size:calc(.875rem + .45vw)}
+ h1{font-size:var(--t1)}h2,:lang(en) #price h2{font-size:var(--t2)}
+ .lead{margin-top:10px;font-size:var(--tx)}
+ .btn{padding:7px 16px;font-size:.9375rem;line-height:22px}
+ .fold>summary{min-height:48px;padding:11px 4px;font-size:1rem}
+ .fold>.in{padding-bottom:20px}
+ .folds{margin-top:36px}
+ section{padding:56px 0}#top{padding:104px 0 56px}#apply{padding:24px 0 72px}
+ .kick{margin-bottom:8px;font-size:1rem}
+ .btn{margin-top:20px}
+ .course{margin-top:36px}.course li{gap:16px;padding:15px 0}
+ .course b,.course h3{font-size:1.125rem}.course .min{font-size:.9375rem}
+ .two{margin-top:32px}.two>div{padding:32px 0}
+ .two h3{font-size:1.375rem}.two p{margin-top:6px}
+ .two .cost{margin-top:14px;font-size:1.1875rem}
+ .two .btn{margin-top:18px}
+ .sum{margin-top:16px;font-size:.9375rem}
+ .cost b{font-size:1.75rem}
+ .fall .cost b{font-size:calc(1.375rem + 5vw)}
+ .fall .cost span{font-size:.9375rem}
+ .two .est{margin-top:10px}
+ .you{margin-top:56px;font-size:.9375rem}
+ .rest{margin-top:10px;font-size:var(--t1)}
+ .ai{margin-top:24px;font-size:calc(.8125rem + 2.4vw)}
+ .ai.f1{margin-top:28px;font-size:1.125rem}.ai.f2{margin-top:20px;font-size:1.0625rem}.ai.f3{margin-top:16px;font-size:.9375rem}
+ .more{gap:9px;margin-top:24px}.more i{width:5px;height:5px}
+ .boxes{gap:32px 12px;margin-top:28px}
+ .boxes h3{font-size:1.0625rem}.boxes article>p{margin-top:4px}
+ .boxes article>.qty{margin-top:4px;font-size:1.1875rem}
+ .note{margin-top:48px;font-size:.8125rem}
+ .total{font-size:var(--t1)}
+ .own{margin-top:10px}
+ .skills{gap:40px;margin-top:56px}.skills h3{margin-bottom:12px;font-size:1.1875rem}.skills .toc{font-size:.9375rem}
+ .plus{margin-top:36px;font-size:1.0625rem}.add{margin-top:4px}
+ .gift{font-size:.8125rem}
+ .tag-en{margin-top:12px;font-size:.9375rem}
+ .graph{margin-top:32px}
+ .cap{font-size:.8125rem}
+ .what{margin-top:40px}.what h3{font-size:1.1875rem}.what p{margin-top:8px}
+ .vs{margin-top:40px}.vs>div{padding:22px 0}.vs h3{font-size:.9375rem}.vs p{margin-top:4px;font-size:1.25rem}
+ sup a,sup i{font-size:.75rem}
+}
+@media(max-width:639px){
+ .bar .btn{padding:2px 10px;font-size:.75rem;line-height:20px}
+ .bar .btn::after{inset:-10px 0}
+ .bar.open:not(.night){--ink:#333336;--dim:rgba(17,17,19,.72)}
+ .open.bar::before{border-color:transparent}
+ .open .brand,.open.bar .btn{visibility:hidden}
+ .menu{padding:4px 7.9vw max(12px,env(safe-area-inset-bottom))}
+ .menu .group{display:none}
+ .menu li+li{border-top:0}
+ .menu .pair{padding:0}
+ .menu li a,.menu .pair a,.menu li a[aria-current]{display:flex;align-items:center;min-height:max(36px,7.5vw);padding:0;font-size:clamp(1.0625rem,4.5vw,1.75rem);line-height:1.2;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+ .menu .lang{margin:auto 0 0 -10px;padding-top:24px}
+ .menu .lang button{font-size:.8125rem}
+}
+.score{max-width:560px;margin:56px auto 0;padding:36px 32px 32px;border-radius:28px;background:var(--card);text-align:left;font-variant-numeric:tabular-nums}
+.sum86{display:flex;align-items:baseline;gap:10px;color:var(--soft)}
+.sum86 b{color:#f6f6f8;font-size:4.25rem;font-weight:700;letter-spacing:-.04em;line-height:1}
+.score ul{list-style:none;padding:0;margin-top:24px}
+.score li{display:grid;grid-template-columns:8.5em 1fr 3.6em;align-items:center;gap:14px;padding:9px 0;font-size:1.0625rem;line-height:1.3}
+.score i{height:8px;border-radius:9px;background:#38383c;overflow:hidden}
+.score i b{display:block;height:100%;border-radius:9px;background:var(--pop)}
+.score em{font-style:normal;font-weight:600;text-align:right}
+.score small{font-size:.8125rem;font-weight:400;color:var(--soft)}
+#check .cap{margin-top:16px}#top .cap{margin-top:14px}
+@media(max-width:799px){.score{margin-top:28px;padding:24px 20px 20px;border-radius:22px}.sum86 b{font-size:3rem}.score ul{margin-top:14px}.score li{grid-template-columns:7.2em 1fr 3.2em;gap:10px;padding:7px 0;font-size:.9375rem}}
+.making{padding:96px 0}
+.making section{padding:0}
+.making .open{text-align:center;font-size:clamp(1.1875rem,2.2vw,1.5rem);font-weight:600;letter-spacing:-.025em}
+.step{display:flex;justify-content:center;gap:44px;margin-bottom:24px;font-size:.8125rem;font-weight:600;line-height:26px;letter-spacing:0;font-variant-numeric:tabular-nums}
+.step>*{position:relative;width:26px;border-radius:50%;font-style:normal;color:#85858d;box-shadow:inset 0 0 0 1.5px #3a3a40;transition:color .25s,background-color .25s,box-shadow .25s}
+.step>*+*::before{content:"";position:absolute;right:100%;top:12px;width:44px;height:2px;background:linear-gradient(var(--pop),var(--pop)) 0 0/var(--fill,100%) 100% no-repeat #3a3a40}
+.step .next{--fill:0%}
+.step .past{color:var(--pop);box-shadow:inset 0 0 0 1.5px var(--pop)}
+.step .now{background:var(--pop);color:#000;box-shadow:none}
+.pre{margin-bottom:24px;color:#b4b4bb;font-size:1rem;font-weight:600;line-height:26px;letter-spacing:-.01em}
+.sub{max-width:29em;margin:24px auto 0;font-size:clamp(1.375rem,2.8vw,2rem);font-weight:600;letter-spacing:-.025em;line-height:1.3;text-wrap:balance}#top .lead{margin-top:10px}
+.grow{margin-top:96px}.grow+.skills{margin-top:56px}
+.making .wrap{position:relative}.making section .wrap{padding-top:88px}
+.making section+section{margin-top:40px}.making .open+section{margin-top:24px}
+.making .score{margin-top:48px}
+@media(max-width:799px){.making{padding:56px 0}.step{margin-bottom:16px}.sub{margin-top:14px;font-size:1.0625rem}#top .lead{margin-top:6px}.grow{margin-top:56px}.grow+.skills{margin-top:36px}.making section .wrap{padding-top:60px}.making section+section{margin-top:28px}.making .score{margin-top:28px}}
+.bar .wrap{max-width:1024px}
+.scene canvas{display:none}
+.scene.on{height:300vh;height:300svh}
+.scene.on .hold{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.scene.on canvas{display:block;width:100%;height:100%}
+.scene.on .head{position:absolute;inset:0;height:max-content;max-width:none;margin:auto;padding:0}
+.scene.on h2{font-size:clamp(2.75rem,11.6vw,6rem);font-weight:700;letter-spacing:-.035em;line-height:1.12;white-space:nowrap;text-wrap:nowrap;color:transparent}
+:lang(en) .scene.on h2{letter-spacing:-.028em;line-height:1.08}
+@media(max-width:799px){.scene.on h2{font-size:var(--t1)}}
+.scene h2 span:first-child{display:block}
+.scene.on.tall h2 span:nth-child(2){display:block}
+.scene.on .top{position:absolute;left:0;right:0;bottom:100%;margin-bottom:12px}
+.scene.on :is(.top,sup){visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
+.scene.on.end :is(.top,sup){visibility:visible;opacity:1}
+.scene.on sup{position:absolute;top:auto;margin:.1em 0 0 4px;font-size:1rem;line-height:1;color:#f6f6f8}
+.scene.cut.on h2{color:#fff;clip-path:inset(-10% calc(100% - var(--cut,0)*100%) -10% 0)}
+.scene .cap{display:none}
+.scene:is(.cut,.say,.look).on .top{visibility:visible;opacity:1;transition:none}
+.scene:is(.cut,.say,.look).on.end .kick{transition:opacity .3s}
+.scene:is(.cut,.say,.look).on:not(.end) .kick{opacity:0;transition:none}
+.scene.on .cap{display:block;position:absolute;left:0;right:0;bottom:20px;margin:0;opacity:0;text-align:center}
+.scene.say.on h2{color:#fff}
+.scene.say.on h2 span{display:block;opacity:0}
+.scene.look.on{height:386vh;height:386svh}
+.scene.look.on h2{color:#fff;clip-path:circle(var(--light,0px))}
+.scene.look.on h2 span{display:block}
+@media(min-width:800px){:lang(en) .scene.look.on h2{font-size:min(6rem,8vw)}}
+.making #check .after{padding-top:0}
+.scene.look.on+.after{margin-top:-20vh;margin-top:-20svh}
+.unfold>summary{display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:10px 4px;min-height:44px;color:var(--pop);font-size:1.1875rem;font-weight:600;list-style:none;cursor:pointer}
+.unfold>summary::-webkit-details-marker{display:none}
+.unfold>summary i{position:relative;width:26px;height:26px;border-radius:50%;background:var(--pop);transition:transform .45s cubic-bezier(.3,0,.1,1)}
+.unfold>summary i::before,.unfold>summary i::after{content:"";position:absolute;left:7px;top:12px;width:12px;height:2px;border-radius:1px;background:#000}
+.unfold>summary i::after{transform:rotate(90deg)}
+.unfold[open]:not(.shut)>summary i{transform:rotate(45deg)}
+.unfold:is(:not([open]),.shut) .less,.unfold[open]:not(.shut) .open{display:none}
+.unfold>.in.go{overflow-y:clip}
+@media(max-width:799px){.unfold>summary{margin-top:4px;font-size:1rem}}
+.unfold .what{margin-top:0;padding-top:1px}
+@media(prefers-reduced-motion:reduce){.unfold>summary i{transition:none}}
+.boxes article{display:flex;flex-direction:column;align-items:center}
+.boxes article .btn{margin-top:auto;white-space:nowrap}
+.boxes article>p:nth-last-child(2){margin-bottom:20px}
+.boxes+.each{margin:48px auto 0;color:var(--soft);text-wrap:balance}
+@media(max-width:799px){.boxes+.each{margin-top:36px;font-size:.9375rem}.boxes article>p:nth-last-child(2){margin-bottom:14px}}
+:root{--red:#ec3b63}
+.fall .off{margin-top:10px;color:var(--red);font-size:1.0625rem;font-weight:600;line-height:1.4}
+.fall .off sup{color:var(--soft);font-weight:400}
+@media(min-width:800px){.two>div{grid-row:span 6}.two .off{grid-row:5}.two .btn{grid-row:6}}
+@media(max-width:799px){.fall .off{margin-top:6px;font-size:.9375rem}}
+:root{--deep:radial-gradient(75% 85% at 78% -4%,#d81f55 0,rgba(184,12,62,.72) 34%,transparent),linear-gradient(180deg,#9a0430 0,#8b0029 48%,#700021 100%)}
+:is(#top,.fall) .btn{--tint:#fff;--tint-on:#ffe3ea;--rim:0;color:#8b0029;-webkit-backdrop-filter:none;backdrop-filter:none}
+:is(#top,.fall) .btn:focus-visible{outline-color:#fff}
+.rise{--s:max(170px,12vw);--w:max(2400px,240vw);--k:0;position:relative;isolation:isolate}
+#top{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:min(100vh,940px);min-height:min(100svh,940px);padding:calc(var(--bar) + 56px) 0 calc(var(--s) + 70px);background:linear-gradient(180deg,#000 0,#1c0009 42%,#5a001b 100%)}
+#top::before{content:"";position:absolute;z-index:-1;left:50%;bottom:-60px;width:min(1500px,190vw);height:460px;transform:translate(-50%,calc(var(--k)*-46vh)) scale(calc(1 + var(--k)*.5));pointer-events:none;background:radial-gradient(closest-side,rgba(214,22,78,.75),rgba(139,0,41,.45) 45%,transparent)}
+.rise.go #top{position:sticky;top:var(--hang,0px);z-index:0}
+.rise.go #top .wrap{transform:translateY(calc(var(--k)*-7vh)) scale(calc(1 - var(--k)*.08));opacity:calc(1 - var(--k)*var(--k)*1.1)}
+.rise.over #top{visibility:hidden}
+#course{position:relative;z-index:1;margin-top:calc(var(--s)*-1);background:linear-gradient(#000,#000) 0 var(--s) no-repeat}
+.arc{position:absolute;left:0;right:0;top:-140px;height:calc(140px + var(--s));overflow:hidden;pointer-events:none}
+.arc i{position:absolute;left:50%;top:140px;width:calc(var(--w)*(1 + var(--k)*var(--k)*2.4));aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#000;box-shadow:0 -1px 0 1px #ffc2d0,0 -3px 14px 2px #f2436c,0 -10px 60px 8px rgba(216,31,85,.8),inset 0 26px 60px -20px rgba(139,0,41,.7)}
+#top .sub{margin-top:28px;font-size:clamp(1.375rem,2.9vw,2rem);font-weight:600;letter-spacing:-.028em;line-height:1.3;text-wrap:balance}
+#top .lead{margin-top:12px;color:#e3c9d0}
+#top .btn{margin-top:36px}
+#top .cap{color:#d9bcc4}
+#course{padding-top:calc(var(--s) + 56px)}
+.course{max-width:880px}
+.course li{align-items:center;gap:28px;padding:26px 0}
+.course b{width:1.1em;color:#8e8e96;font-size:3rem;font-weight:700;letter-spacing:-.04em;line-height:1}
+.boxes{gap:16px}
+.boxes .pack{mix-blend-mode:screen}
+.boxes article{isolation:isolate;overflow:hidden;padding:0 0 28px;border:1px solid #2c2c30;border-radius:24px;background:#000}
+.boxes article>:is(h3,p){padding:0 14px}
+#grow,.skills{--soft:#a3a3aa;--rule:#2a2a2e}#grow .kick{color:#d6d6db}
+.skills{gap:16px}
+.skills>div{padding:36px 36px 32px;border:1px solid #2c2c30;border-radius:28px;background:#0f0f11}
+.score,.book,.plate{border:1px solid #2c2c30;background:#0f0f11}
+.turn{--lit:1}.plate,.bit,.num{display:none}
+.book{max-width:560px;margin:16px auto 0;padding:28px 32px 32px;border-radius:28px;text-align:left}
+.book .row{display:flex;align-items:center;gap:22px}
+.thumb{flex:none;width:90px;aspect-ratio:9/16;background:url(assets/say-text-ko.webp) 40% 0/600% 100%,url(assets/say-pic-ko.webp) 40% 0/600% 100%;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+:lang(en) .thumb{border-radius:7px;background-image:url(assets/say-text-en.webp),url(assets/say-pic-en.webp)}
+.book .name{color:#f6f6f8;font-size:1.5rem;font-weight:600;letter-spacing:-.025em;line-height:1.3}
+.book .got{margin-top:6px;color:var(--soft);font-size:1.0625rem;line-height:1.3}.book .n{display:inline-block;color:#f6f6f8;font-size:1.375rem;font-weight:700;letter-spacing:-.04em;line-height:1}
+.book button{appearance:none;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.book button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.book .sw{flex:none;display:grid;place-items:center;width:56px;height:44px;margin-left:auto;border-radius:12px}.sw span{position:relative;display:block;width:56px;height:34px;border-radius:99px;background:#39393f;overflow:hidden}
+.sw span::before,.days button::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--pop);opacity:var(--lit)}
+.sw i{position:absolute;left:3px;top:3px;width:28px;height:28px;border-radius:50%;background:#fff;transform:translateX(calc(var(--lit)*22px))}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:24px}
+.book .days button{position:relative;display:grid;place-items:center;height:56px;border-radius:12px;background:#1c1c1f}.days b{position:relative;color:#d6d6db;font-size:1rem;font-weight:600}
+.days button::before{background:#8b0029;opacity:0}.days [aria-checked=true]::before{opacity:calc(var(--lit)*var(--show,1))}
+.turn.off .days{opacity:.4}.turn.off .days button{cursor:default}.turn.off .book :is(.name,.n){color:#8e8e95}
+.turn.live :is(.sw i,.days,.name,.n){transition:opacity .22s,transform .22s,color .22s}
+.turn.live :is(.sw span,.days button)::before{transition:opacity .22s}
+@media (hover:hover){.turn:not(.off) .days button:hover{background:#2a2a2e}}
+@media (prefers-reduced-motion:reduce){.turn.live *,.turn.live *::before{transition:none!important}}
+.turn.on{height:250vh;height:250svh}
+.turn.on .stick{position:sticky;top:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;height:100vh;height:100svh;padding-top:var(--bar)}
+.turn.on :is(.plate,.score,.book){grid-area:1/1;align-self:center;width:100%;max-width:560px;margin:0}
+.turn.on :is(.score,.book){border-color:transparent;background:none}
+.turn.on .plate{display:block;border-radius:28px}.turn.on .cap{grid-row:2}
+.turn.on .book{position:relative;z-index:1}.bit,.num{position:absolute}.num{z-index:2;left:0;top:0;transform-origin:0 0;color:#f6f6f8;font-style:normal;font-weight:700;letter-spacing:-.04em;line-height:1}
+.two{max-width:1000px;gap:16px}
+.two>div,.two>div+div{padding:40px 24px;border:1px solid #2c2c30;border-radius:28px;background:#0f0f11}
+.two>div:not(.fall) .btn{--tint:rgba(255,255,255,.14);--tint-on:rgba(255,255,255,.22)}
+.two>div:not(.fall) :is(p,.sum){color:#a3a3aa}.two>div:not(.fall) .cost{color:#f6f6f8}
+.two>.fall{--red:#ffd3dd;--soft:#ffdfe6;border-color:transparent!important;background:var(--deep)!important}
+.fall .sum li.was{border-top-color:rgba(255,255,255,.34)}
+#price .total{margin-bottom:40px}
+#apply .wrap{max-width:1048px}
+#apply .in{padding:72px 28px;border:1px solid #2c2c30;border-radius:32px;background:#0f0f11}
+#apply .lead{margin-top:0;color:#fff}
+@media(min-width:800px){.two>div,.two>div+div{padding:44px 36px;border-left:1px solid #2c2c30}#apply{padding:64px 0 112px}}
+@media(max-width:799px){
+ #top{min-height:min(88vh,720px);min-height:min(88svh,720px);padding:calc(var(--bar) + 40px) 0 170px}
+ .rise{--s:110px;--w:max(1100px,240vw)}#top::before{height:320px;bottom:-40px}
+ #top .sub{margin-top:14px;font-size:calc(1rem + 1.1vw)}#top .lead{margin-top:8px}#top .btn{margin-top:24px}
+ #course{padding-top:calc(var(--s) + 32px)}
+ .course li{gap:14px;padding:17px 0}.course b{font-size:1.875rem}
+ .book{padding:20px 20px 22px}.book,.turn.on .plate{border-radius:22px}.book .row{gap:16px}.thumb{width:72px}.book .name{font-size:1.1875rem}.book .got{font-size:.9375rem}.days{gap:6px;margin-top:18px}.book .days button{height:48px}
+ .boxes{gap:12px}.boxes article{padding-bottom:20px;border-radius:20px}.boxes article>:is(h3,p){padding:0 8px}
+ .skills{gap:12px}.skills>div{padding:24px 20px;border-radius:22px}
+ .two{gap:12px}.two>div,.two>div+div{padding:32px 18px;border-radius:22px}
+ #apply .in{padding:44px 20px;border-radius:24px}
 }
 </style>
 </head>
@@ -267,7 +459,7 @@ sup i{font-style:normal;font-size:.6875rem}
         <button class="drop on" type="button" aria-expanded="false" aria-controls="products" data-en="Product">상품</button>
         <span class="group" data-en="Product">상품</span>
         <div class="pair" id="products">
-          <a data-page="index.html" href="index.html" data-en="Studio">스튜디오</a>
+          <a data-page="studio.html" href="studio.html" data-en="Studio">스튜디오</a>
           <a href="#top" aria-current="page" data-en="Masterclass">마스터 클래스</a>
         </div>
       </li>
@@ -282,13 +474,15 @@ sup i{font-style:normal;font-size:.6875rem}
   <button class="burger" type="button" aria-label="메뉴" data-en-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </div></header>
 <main>
+<div class="rise">
 <section id="top"><div class="wrap">
-  <p class="kick" data-en="On your own, on repeat.">혼자서도, 계속.</p>
-  <h1><span data-en="150+ hours of trial and error,">150시간 넘는 시행착오를,</span><sup><a href="#fn1">&#8288;1</a></sup> <span data-en="in&nbsp;about an&nbsp;hour.">약&nbsp;1시간에.</span><sup><a href="#fn2">&#8288;2</a></sup></h1>
+  <h1 data-en="Your computer. Your&nbsp;own&nbsp;editor.">내 컴퓨터에, 내&nbsp;편집자.</h1>
+  <p class="sub"><span data-en="150+ hours of trial and error,">150시간 넘는 시행착오를,</span><sup><a href="#fn1">&#8288;1</a></sup> <span data-en="in&nbsp;about an&nbsp;hour.">약&nbsp;1시간에.</span><sup><a href="#fn2">&#8288;2</a></sup></p>
   <p class="lead"><span data-en="A five-lesson Masterclass on automating your Shorts.">쇼츠 자동화 마스터&nbsp;클래스, 5강.</span><sup><a href="#fn3">&#8288;3</a></sup></p>
   <a class="btn" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EB%A7%88%EC%8A%A4%ED%84%B0%20%ED%81%B4%EB%9E%98%EC%8A%A4%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" data-en="Sign up early">사전 신청하기</a>
+  <p class="cap"><span data-en="AI subscription required separately.">AI 구독은 따로 필요합니다.</span><sup><a href="#fn4">&#8288;4</a></sup></p>
 </div></section>
-<section id="course"><div class="wrap">
+<section id="course"><div class="arc" aria-hidden="true"><i></i></div><div class="wrap">
   <h2><span data-en="From setup to scheduling.">설치부터 예약까지.</span><sup><a href="#fn2">&#8288;2</a></sup></h2>
   <ol class="course">
     <li><b aria-hidden="true">1</b><div><h3 data-en="Set up the tools">준비물 설치</h3></div><span class="min" data-en="10–15 min">약 10~15분</span></li>
@@ -298,68 +492,128 @@ sup i{font-style:normal;font-size:.6875rem}
     <li><b aria-hidden="true">5</b><div><h3 data-en="Schedule uploads">업로드 예약</h3></div><span class="min" data-en="10–15 min">약 10~15분</span></li>
   </ol>
 </div></section>
+</div>
 <section id="files"><div class="wrap">
   <h2 data-en="What’s in the Masterclass.">마스터 클래스 구성.</h2>
   <div class="boxes">
     <article class="big">
-      <img class="pack ko" src="assets/pack-course-ko.webp" width="1200" height="1760" loading="lazy" decoding="async" alt="마스터 클래스 제품 상자. 검정 앞면에 라임색으로 RIMLIGHT라고 적힌 파란 영화 슬레이트가 크게 그려져 있다.">
-      <img class="pack en" src="assets/pack-course-en.webp" width="1200" height="1760" loading="lazy" decoding="async" alt="Masterclass product box in black, with a large blue film clapperboard reading RIMLIGHT in lime on the front.">
+      <img class="pack ko" src="assets/pack-course-ko-black.webp" width="1200" height="1760" loading="lazy" decoding="async" alt="마스터 클래스 제품 상자. 검정 앞면에 크림슨색으로 RIMLIGHT라고 적힌 검은 영화 슬레이트가 크게 그려져 있다.">
+      <img class="pack en" src="assets/pack-course-en-black.webp" width="1200" height="1760" loading="lazy" decoding="async" alt="Masterclass product box in black, with a large black film clapperboard reading RIMLIGHT in crimson on the front.">
       <h3><span data-en="Masterclass, 5 lessons">마스터 클래스 5강</span></h3>
       <p class="val" data-en="$379">50만 원</p>
       <p data-en="From setup to scheduling&nbsp;uploads.">설치부터 업로드&nbsp;예약까지.</p>
+      <a class="btn" data-mail="solo1" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EB%A7%88%EC%8A%A4%ED%84%B0%20%ED%81%B4%EB%9E%98%EC%8A%A4%205%EA%B0%95%2850%EB%A7%8C%20%EC%9B%90%29%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" aria-label="마스터 클래스 5강 사전 신청하기" data-en-label="Sign up early: Masterclass, 5 lessons" data-en="Sign up early">사전 신청하기</a>
     </article>
     <article>
-      <img class="pack ko" src="assets/pack-edit-ko.webp" width="880" height="1760" loading="lazy" decoding="async" alt="‘편집 스킬’이라고 적힌 파란 제품 상자. ‘스킬’은 라임색이고, 앞면에 가운데가 잘린 필름이 있다.">
-      <img class="pack en" src="assets/pack-edit-en.webp" width="880" height="1760" loading="lazy" decoding="async" alt="Blue product box titled Editing Skill, with “Skill” in lime and a strip of film cut in two on the front.">
+      <img class="pack ko" src="assets/pack-edit-ko-black.webp" width="880" height="1760" loading="lazy" decoding="async" alt="‘편집 스킬’이라고 적힌 검정 제품 상자. ‘스킬’은 크림슨색이고, 앞면에 가운데가 잘린 필름이 있다.">
+      <img class="pack en" src="assets/pack-edit-en-black.webp" width="880" height="1760" loading="lazy" decoding="async" alt="Black product box titled Editing Skill, with “Skill” in crimson and a strip of film cut in two on the front.">
       <h3><span data-en="Editing skill file">편집 스킬 파일</span></h3>
       <p class="val" data-en="$379">50만 원</p>
       <p data-en="For editing Shorts, 34&nbsp;items.">쇼츠를 편집하는 34개&nbsp;항목.</p>
+      <a class="btn" data-mail="solo2" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%ED%8E%B8%EC%A7%91%20%EC%8A%A4%ED%82%AC%20%ED%8C%8C%EC%9D%BC%2850%EB%A7%8C%20%EC%9B%90%29%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" aria-label="편집 스킬 파일 사전 신청하기" data-en-label="Sign up early: Editing skill file" data-en="Sign up early">사전 신청하기</a>
     </article>
     <article>
-      <img class="pack ko" src="assets/pack-review-ko.webp" width="880" height="1760" loading="lazy" decoding="async" alt="‘검수 스킬’이라고 적힌 남색 제품 상자. 앞면에 큰 라임색 교정 부호가 있다.">
-      <img class="pack en" src="assets/pack-review-en.webp" width="880" height="1760" loading="lazy" decoding="async" alt="Navy product box titled Review Skill, with a large lime proofreading mark on the front.">
+      <img class="pack ko" src="assets/pack-review-ko-black.webp" width="880" height="1760" loading="lazy" decoding="async" alt="‘검수 스킬’이라고 적힌 검정 제품 상자. 앞면에 큰 크림슨색 교정 부호가 있다.">
+      <img class="pack en" src="assets/pack-review-en-black.webp" width="880" height="1760" loading="lazy" decoding="async" alt="Black product box titled Review Skill, with a large crimson proofreading mark on the front.">
       <h3><span data-en="Review skill file">검수 스킬 파일</span></h3>
       <p class="val" data-en="$229">30만 원</p>
       <p data-en="For reviewing Shorts, 21&nbsp;items.">쇼츠를 검수하는 21개&nbsp;항목.</p>
+      <a class="btn" data-mail="solo3" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EA%B2%80%EC%88%98%20%EC%8A%A4%ED%82%AC%20%ED%8C%8C%EC%9D%BC%2830%EB%A7%8C%20%EC%9B%90%29%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" aria-label="검수 스킬 파일 사전 신청하기" data-en-label="Sign up early: Review skill file" data-en="Sign up early">사전 신청하기</a>
+    </article>
+    <article class="extra">
+      <img class="pack ko" src="assets/pack-setup-ko-black.webp" width="880" height="1760" loading="lazy" decoding="async" alt="‘셋업 스킬’이라고 적힌 검정 제품 상자. ‘스킬’은 크림슨색이고, 앞면에 렌즈·마이크·드라이버·케이블이 제자리에 꽂힌 검은 장비 케이스가 있다.">
+      <img class="pack en" src="assets/pack-setup-en-black.webp" width="880" height="1760" loading="lazy" decoding="async" alt="Black product box titled Setup Skill, with “Skill” in crimson and a black equipment case holding a lens, microphone, screwdriver, and cable, each in its own slot.">
+      <h3><span data-en="Setup skill file">셋업 스킬 파일</span></h3>
+      <p class="val" data-en="$119">15만 원</p>
+      <p><span data-en="All&nbsp;the&nbsp;fiddly&nbsp;stuff, in&nbsp;one&nbsp;line.">귀찮은&nbsp;건&nbsp;전부, 한마디에.</span><sup><a href="#fn5">&#8288;5</a></sup></p>
+      <a class="btn" data-mail="solo4" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EC%85%8B%EC%97%85%20%EC%8A%A4%ED%82%AC%20%ED%8C%8C%EC%9D%BC%2815%EB%A7%8C%20%EC%9B%90%29%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" aria-label="셋업 스킬 파일 사전 신청하기" data-en-label="Sign up early: Setup skill file" data-en="Sign up early">사전 신청하기</a>
     </article>
   </div>
-  <p class="plus"><i class="gift" data-en="Bonus">보너스</i> <a href="#brain" data-en="Build a second&nbsp;brain">세컨드 브레인&nbsp;구축</a></p>
+  <p class="each"><span data-en="You can sign up for each one separately. We are only taking early sign&#8209;ups, with no payment&nbsp;now.">하나씩 따로 신청할 수 있습니다. 사전&nbsp;신청만 받고 지금은 결제하지&nbsp;않습니다.</span><sup><a href="#fn3">&#8288;3</a><i>, </i><a href="#fn4">&#8288;4</a><i>, </i><a href="#fn9">&#8288;9</a></sup></p>
+  <div class="grow" id="grow">
+    <p class="kick" data-en="Editing and Review Skills">편집·검수 스킬</p>
+    <h2 data-en="Skills that grow with&nbsp;you.">당신과 함께 성장하는&nbsp;스킬.</h2>
+    <p class="lead" data-en="They remember the fixes you ask for and apply them to the next&nbsp;video.">고쳐 달라고 한 것을 기억해, 다음&nbsp;영상에 적용합니다.</p>
+  </div>
   <div class="skills">
     <div>
       <h3 data-en="Editing Skill, 34 items">편집 스킬 34개 항목</h3>
-      <ol class="toc"><li><span data-en="Picking the part">구간 고르기</span></li><li><span data-en="Opening hook">첫 2초 훅</span></li><li><span data-en="Start and end points">시작·끝 잡기</span></li><li><span class="veil" style="--k:0.144" data-en="Skipping intros">인사말 빼기</span></li><li><span class="veil" style="--k:0.379" data-en="Trimming silence">무음 정리</span></li><li><span class="veil" style="--k:0.668" data-en="Cutting repeats">반복 덜어내기</span></li><li><span class="veil" style="--k:1" data-en="Transitions">장면 전환</span></li></ol>
+      <ol class="toc"><li><span data-en="Picking the part">구간 고르기</span></li><li><span data-en="Opening hook">첫 2초 훅</span></li><li><span data-en="Start and end points">시작·끝 잡기</span></li><li><span class="veil" style="--k:0.144" data-en="Skipping intros">인사말 빼기</span></li><li><span class="veil" style="--k:0.379" aria-hidden="true" data-en="Ajfnuvek oswawpu">룐듕 챙븐</span></li><li><span class="veil" style="--k:0.668" aria-hidden="true" data-en="Udoapzn fodsuke">젹묑 흄묑젹겅</span></li><li><span class="veil" style="--k:1" aria-hidden="true" data-en="Getoahaoawd">솝켤 켤켤</span></li></ol>
       <p class="more"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span data-en="And more">그 밖에도 더</span></p>
     </div>
     <div>
       <h3 data-en="Review Skill, 21 items">검수 스킬 21개 항목</h3>
-      <ol class="toc"><li><span data-en="Typos">오탈자</span></li><li><span data-en="Missing words">빠진 말</span></li><li><span class="veil" style="--k:0.105" data-en="Names and numbers">이름·숫자 대조</span></li><li><span class="veil" style="--k:0.277" data-en="Doubled captions">겹친 자막</span></li><li><span class="veil" style="--k:0.489" data-en="Captions behind buttons">버튼에 가린 자막</span></li><li><span class="veil" style="--k:0.732" data-en="Cropped faces">얼굴 잘림</span></li><li><span class="veil" style="--k:1" data-en="Black frames">검은 화면</span></li></ol>
+      <ol class="toc"><li><span data-en="Typos">오탈자</span></li><li><span data-en="Missing words">빠진 말</span></li><li><span class="veil" style="--k:0.105" data-en="Names and numbers">이름·숫자 대조</span></li><li><span class="veil" style="--k:0.277" aria-hidden="true" data-en="Uauovuu woeskdwt">흄겅 멥읍</span></li><li><span class="veil" style="--k:0.489" aria-hidden="true" data-en="Fauueora wunuar ugeaouh">윰챙숭 묑눕 헝춥</span></li><li><span class="veil" style="--k:0.732" aria-hidden="true" data-en="Gjatpzu zumta">숭텀 픗솝</span></li><li><span class="veil" style="--k:1" aria-hidden="true" data-en="Ruaoo puvbgo">갸픗 펑겅</span></li></ol>
       <p class="more"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span data-en="And more">그 밖에도 더</span></p>
     </div>
   </div>
 </div></section>
+<div class="making">
+<p class="open wrap" data-en="How one Short gets&nbsp;made.">쇼츠 한 편이 만들어지는&nbsp;순서.</p>
+<section id="rule"><div class="scene"><div class="hold"><canvas aria-hidden="true"></canvas><div class="wrap head"><div class="top">
+  <p class="pre" data-en="Before we start: the standard">시작 전에, 기준</p>
+  <p class="kick" data-en="Viral rules">바이럴 규칙</p>
+  </div><h2><span data-en="We compared">쇼츠 16,913편을</span> <span data-en="16,913 Shorts.">비교했습니다.</span><sup><a href="#fn6">&#8288;6</a></sup></h2>
+</div></div></div></section>
+<section id="pick"><div class="scene cut"><div class="hold"><canvas aria-hidden="true"></canvas><p class="cap" aria-hidden="true" data-en="Example view.">예시 화면.</p><div class="wrap head"><div class="top">
+  <p class="step" role="img" aria-label="3단계 중 1단계" data-en-label="Step 1 of 3"><b class="now">1</b><i class="next">2</i><i class="next">3</i></p>
+  <p class="kick" data-en="Picking the part">구간 고르기</p>
+  </div><h2><span data-en="Because the cut">어디를 자를지가</span> <span data-en="is everything.">전부니까.</span></h2>
+</div></div></div></section>
+<section id="caps"><div class="scene say"><div class="hold"><canvas aria-hidden="true"></canvas><p class="cap" aria-hidden="true" data-en="Example view.">예시 화면.</p><div class="wrap head"><div class="top">
+  <p class="step" role="img" aria-label="3단계 중 2단계" data-en-label="Step 2 of 3"><i class="past">1</i><b class="now">2</b><i class="next">3</i></p>
+  <p class="kick" data-en="Captions">자막</p>
+  </div><h2><span data-en="Different moments.">다양한 상황.</span> <span data-en="Different captions.">다양한 자막.</span></h2>
+</div></div></div></section>
+<section id="check"><div class="scene look"><div class="hold"><canvas aria-hidden="true"></canvas><p class="cap" aria-hidden="true" data-en="Example view.">예시 화면.</p><div class="wrap head"><div class="top">
+  <p class="step" role="img" aria-label="3단계 중 3단계" data-en-label="Step 3 of 3"><i class="past">1</i><i class="past">2</i><b class="now">3</b></p>
+  <p class="kick" data-en="Review Skill">검수 스킬</p>
+  </div><h2><span data-en="Checked by fresh eyes,">맥락을 모르는</span> <span data-en="without context.">새로운 눈으로.</span></h2>
+</div></div></div><div class="wrap after"><div class="turn"><div class="stick"><div class="plate" aria-hidden="true"></div>
+  <div class="score">
+    <p class="sum86"><b>100</b><span><span data-en="out of 100">100점 만점</span><sup><a href="#fn7">&#8288;7</a></sup></span></p>
+    <ul>
+      <li><span data-en="Title">제목</span><i aria-hidden="true"><b style="width:100%"></b></i><em>14<small>/14</small></em></li>
+      <li><span data-en="First 2 seconds">첫 2초</span><i aria-hidden="true"><b style="width:100%"></b></i><em>12<small>/12</small></em></li>
+      <li><span data-en="Part and story">구간과 이야기</span><i aria-hidden="true"><b style="width:100%"></b></i><em>18<small>/18</small></em></li>
+      <li><span data-en="Captions">자막</span><i aria-hidden="true"><b style="width:100%"></b></i><em>10<small>/10</small></em></li>
+      <li><span data-en="Everything else">나머지</span><i aria-hidden="true"><b style="width:100%"></b></i><em>46<small>/46</small></em></li>
+    </ul>
+  </div>
+  <div class="book" role="group" aria-label="예시 화면. 점수 100을 받은 쇼츠의 업로드 예약. 눌러 볼 수 있지만 실제로 예약되지는 않습니다." data-en-label="Example. Upload schedule for a Short that scored 100. You can try the controls, but nothing is actually scheduled.">
+    <div class="row"><span class="thumb"></span><div><p class="name" data-en="Schedule upload">업로드 예약</p><p class="got"><b class="n">100</b> <span class="of" data-en="out of 100">100점 만점</span></p></div><button type="button" class="sw" role="switch" aria-checked="true" aria-label="업로드 예약" data-en-label="Schedule upload"><span><i></i></span></button></div>
+    <div class="days" role="radiogroup" aria-label="올릴 요일" data-en-label="Upload day"><button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="월요일" data-en-label="Monday"><b data-en="Mon">월</b></button><button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="화요일" data-en-label="Tuesday"><b data-en="Tue">화</b></button><button type="button" role="radio" aria-checked="true" tabindex="0" aria-label="수요일" data-en-label="Wednesday"><b data-en="Wed">수</b></button><button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="목요일" data-en-label="Thursday"><b data-en="Thu">목</b></button><button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="금요일" data-en-label="Friday"><b data-en="Fri">금</b></button></div>
+  </div>
+  <p class="cap" data-en="Example view.">예시 화면.</p>
+</div></div></div></section>
+</div>
 <section id="brain"><div class="wrap">
   <p class="kick"><i class="gift" data-en="Bonus">보너스</i> <span data-en="Build a second&nbsp;brain">세컨드 브레인&nbsp;구축</span></p>
-  <h2><span data-en="Giving AI its&nbsp;own&nbsp;brain.">AI에게 하나의&nbsp;뇌를.</span><sup><a href="#fn3">&#8288;3</a></sup></h2>
-  <p class="lead"><span data-en="Permanent memory (a&nbsp;vault), in&nbsp;Markdown&nbsp;files.">마크다운 파일을 통한 영원한&nbsp;메모리(볼트).</span><sup><a href="#fn4">&#8288;4</a></sup></p>
-  <div class="graph"><canvas role="img" aria-label="예시 화면. 노트를 뜻하는 점들이 선으로 이어져 뇌 옆모습을 이룬다." data-en-label="Example. Dots for notes, joined by lines, form the side view of a brain."></canvas><div aria-hidden="true"><span style="left:18.0%;top:30.3%" data-en="Scripts">대본</span><span style="left:29.2%;top:13.4%" data-en="Ideas">아이디어</span><span style="left:46.8%;top:30.3%" data-en="References">레퍼런스</span><span class="w" style="left:61.8%;top:25.1%" data-en="Titles">제목</span><span class="w" style="left:78.0%;top:17.4%" data-en="Thumbnails">썸네일</span><span style="left:85.1%;top:32.9%" data-en="Audience notes">반응 기록</span><span style="left:38.7%;top:57.4%" data-en="Edit notes">편집 메모</span><span class="w" style="left:61.3%;top:54.6%" data-en="Caption rules">자막 규칙</span><span class="w" style="left:18.5%;top:50.3%" data-en="Hooks">훅</span><span style="left:82.3%;top:71.0%" data-en="Upload plan">업로드 일정</span><span style="left:50.0%;top:50.7%;margin-top:4px;color:#D1FE17;font-weight:700;background:none;text-shadow:0 1px 3px #000,0 0 6px #000" data-en="Index">인덱스</span></div></div>
-  <p class="tag-en" lang="en">Giving AI its own brain.</p>
+  <h2><span data-en="Permanent memory for&nbsp;AI.">AI에게 영원한&nbsp;메모리를.</span><sup><a href="#fn3">&#8288;3</a></sup></h2>
+  <p class="lead"><span data-en="What you say, kept for a long, long&nbsp;time.">당신이 한 말, 영원토록 오래오래.</span><sup><a href="#fn8">&#8288;8</a></sup></p>
+  <div class="graph"><canvas role="img" aria-label="예시 화면. 노트를 뜻하는 점들이 선으로 이어져 뇌 옆모습을 이룬다." data-en-label="Example. Dots for notes, joined by lines, form the side view of a brain."></canvas><div aria-hidden="true"><span style="left:18.0%;top:30.3%" data-en="Scripts">대본</span><span style="left:29.2%;top:13.4%" data-en="Ideas">아이디어</span><span style="left:46.8%;top:30.3%" data-en="References">레퍼런스</span><span class="w" style="left:61.8%;top:25.1%" data-en="Titles">제목</span><span class="w" style="left:78.0%;top:17.4%" data-en="Thumbnails">썸네일</span><span style="left:85.1%;top:32.9%" data-en="Audience notes">반응 기록</span><span style="left:38.7%;top:57.4%" data-en="Edit notes">편집 메모</span><span class="w" style="left:61.3%;top:54.6%" data-en="Caption rules">자막 규칙</span><span class="w" style="left:18.5%;top:50.3%" data-en="Hooks">훅</span><span style="left:82.3%;top:71.0%" data-en="Upload plan">업로드 일정</span><span style="left:50.0%;top:50.7%;margin-top:4px;color:#ff9db3;font-weight:700;background:none;text-shadow:0 1px 3px #000,0 0 6px #000" data-en="Index">인덱스</span></div></div>
+  <p class="tag-en" lang="en">Permanent memory for AI.</p>
   <p class="cap" data-en="Example view. Each dot is a note, each line a&nbsp;link.">예시 화면. 점은 노트, 선은 노트 사이의&nbsp;연결입니다.</p>
   <div class="what">
     <h3 data-en="What is a second brain?">세컨드 브레인이란?</h3>
+  </div>
+  <details class="unfold"><summary><span class="open" data-en="Learn more">자세히 보기</span><span class="less" data-en="Show less">접기</span><i aria-hidden="true"></i></summary><div class="in">
+  <div class="what">
     <p data-en="Instead of holding everything in your head, you save ideas, notes, and references as Markdown (.md) files in a folder (a vault) on your own computer, link them together, and pull them up when you need them. Markdown is plain text, so it opens in almost any app and any AI that can read files. Unlike the memory inside one AI service, it stays with you when you switch.">머릿속에 다 담는 대신 아이디어, 메모, 자료를 마크다운(.md) 파일로 내 컴퓨터 폴더&#8288;(볼트)에 쌓고, 서로 연결해 필요할 때 꺼내 쓰는 노트 체계입니다. 마크다운은 일반 텍스트라 대부분의 앱과 파일을 읽을 수 있는 AI에서 열립니다. 특정 AI 서비스 안의 메모리와 달리, AI를 바꿔도 그대로 남습니다.</p>
   </div>
   <div class="vs">
     <div><h3 data-en="Claude and ChatGPT memory">클로드·챗GPT 메모리</h3><p data-en="Builds up inside that&nbsp;AI.">그 AI 안에 쌓입니다.</p></div>
     <div class="mine"><h3 data-en="Second brain">세컨드 브레인</h3><p data-en="Builds up on your&nbsp;computer.">내 컴퓨터에 쌓입니다.</p></div>
   </div>
+  </div></details>
 </div></section>
 <section id="price"><div class="wrap">
-  <p class="total"><span data-en="Total">합계</span> <b data-en="$987">130만 원</b><sup><a href="#fn5">&#8288;5</a></sup></p>
+  <p class="total"><span data-en="Total">합계</span> <b data-en="$1,106">145만 원</b><sup><a href="#fn9">&#8288;9</a></sup></p>
   <h2><span data-en="Easy when we do&nbsp;it.&#10;Less when you learn&nbsp;it.">맡기면 편하게. 배우면&nbsp;싸게.</span><sup><a href="#fn6">&#8288;6</a></sup></h2>
   <div class="two">
     <div>
       <h3 data-en="Studio">스튜디오</h3>
-      <p data-en="Plus: 5 Shorts a week, made by us.">플러스 주 5편, 저희가 만듭니다.</p>
+      <p><span data-en="Plus: 5 Shorts a week, made by us.">플러스 주 5편, 저희가 만듭니다.</span><br><span data-en="We study your captions and match them.">원래 영상의 자막을 분석해 맞춰&nbsp;드립니다.</span></p>
       <div class="worth"><ul class="sum ease">
         <li><span data-en="Time to learn">배우는 시간</span><b data-en="None">없음</b></li>
         <li><span data-en="Things to install">설치할 것</span><b data-en="None">없음</b></li>
@@ -367,54 +621,65 @@ sup i{font-style:normal;font-size:.6875rem}
         <li><span data-en="Editing and review">편집·검수</span><b data-en="No worries">걱정 없음</b></li>
         <li><span data-en="Revisions">수정</span><b data-en="One per Short">편당 1회</b></li>
       </ul></div>
-      <p class="cost"><span data-en="">월 </span><b data-en="$199">19만 9천 원</b><span data-en=" a month"></span><sup><a href="#fn7">&#8288;7</a></sup></p>
+      <p class="cost"><span data-en="">월 </span><b data-en="$349">34만 9천 원</b><span data-en=" a month"></span><sup><a href="#fn10">&#8288;10</a></sup></p>
       <a class="btn" data-mail="service" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%20%EB%AC%B8%EC%9D%98" data-en="Ask about Studio">스튜디오 문의</a>
     </div>
     <div class="fall">
       <h3 data-en="Masterclass">마스터 클래스</h3>
-      <p><span data-en="Take the Masterclass. Make your own.">마스터 클래스로 배워 직접 만듭니다.</span><span class="add"><i class="gift" data-en="Bonus">보너스</i> <span data-en="Build a second&nbsp;brain">세컨드 브레인&nbsp;구축</span></span></p>
-      <div class="worth">
-      <p class="was"><span><bdi data-en="Total">합계</bdi><sup><a href="#fn5">&#8288;5</a></sup></span><s data-en="$987">130만 원</s></p></div>
-      <p class="cost"><b data-en="$449">59만 원</b><span>, <bdi style="color:var(--pop)" data-en="lifetime">평생</bdi><sup><a href="#fn8">&#8288;8</a><i>, </i><a href="#fn9">&#8288;9</a></sup></span></p>
+      <p><span data-en="Take the Masterclass. Make your own.">마스터 클래스로 배워 직접 만듭니다.</span><span class="add"><i class="gift" data-en="Bonus">보너스</i> <span data-en="Build a second&nbsp;brain">세컨드 브레인&nbsp;구축</span><small class="only" data-en="Included free with the full&nbsp;set. Not&nbsp;sold&nbsp;separately.">전체&nbsp;묶음에 무료로&nbsp;포함. 따로&nbsp;판매하지&nbsp;않습니다.</small></span></p>
+      <div class="worth"><ul class="sum">
+        <li><span data-en="Masterclass, 5 lessons">마스터 클래스 5강</span><b data-en="$379">50만 원</b></li>
+        <li><span data-en="Editing skill file">편집 스킬 파일</span><b data-en="$379">50만 원</b></li>
+        <li><span data-en="Review skill file">검수 스킬 파일</span><b data-en="$229">30만 원</b></li>
+        <li><span data-en="Setup skill file">셋업 스킬 파일</span><b data-en="$119">15만 원</b></li>
+        <li class="was"><span data-en="Total">합계</span><b><s data-en="$1,106">145만 원</s><sup><a href="#fn9">&#8288;9</a></sup></b></li>
+      </ul></div>
+      <p class="cost"><b data-en="$449">59만 원</b><span>, <bdi style="color:var(--red)" data-en="lifetime">평생</bdi><sup><a href="#fn4">&#8288;4</a><i>, </i><a href="#fn11">&#8288;11</a></sup></span></p>
+      <p class="off"><span data-en="Save $657 (about 59% less than buying separately)">따로 살 때보다 86만 원 절약 (약 59% 저렴)</span><sup><a href="#fn9">&#8288;9</a></sup></p>
       <a class="btn" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EB%A7%88%EC%8A%A4%ED%84%B0%20%ED%81%B4%EB%9E%98%EC%8A%A4%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" data-en="Sign up early">사전 신청하기</a>
     </div>
   </div>
-  <p class="you" data-en="You: add your video · final&nbsp;check · schedule&nbsp;uploads">당신은 영상 넣기 · 마지막 확인 · 업로드&nbsp;예약</p>
-  <h3 class="rest"><span data-en="AI does the&nbsp;rest.">나머지는 AI가.</span><sup><a href="#fn10">&#8288;10</a><i>, </i><a href="#fn11">&#8288;11</a></sup></h3>
+  <p class="you" data-en="You: just the final&nbsp;check.">당신은 마지막&nbsp;확인만.</p>
+  <h3 class="rest"><span data-en="AI does the&nbsp;rest.">나머지는 AI가.</span><sup><a href="#fn12">&#8288;12</a><i>, </i><a href="#fn13">&#8288;13</a></sup></h3>
   <ul class="ai">
     <li data-en="Picking the part">구간 고르기</li>
     <li data-en="Opening hook">첫 2초 훅</li>
     <li data-en="Typos">오탈자</li>
   </ul>
-  <ul class="ai flow f1"><li data-en="Start and end points">시작·끝 잡기</li><li data-en="Skipping intros">인사말 빼기</li><li data-en="Vertical framing">세로 화면</li><li class="veil" style="--k:0.025" data-en="Trimming silence">무음 정리</li><li class="veil" style="--k:0.037" data-en="Captions">자막</li><li class="veil" style="--k:0.049" data-en="Cutting repeats">반복 덜어내기</li><li class="veil" style="--k:0.062" data-en="Zooms">확대</li><li class="veil" style="--k:0.076" data-en="Transitions">장면 전환</li><li class="veil" style="--k:0.09" data-en="B-roll">보조 화면</li><li class="veil" style="--k:0.105" data-en="Arrows">화살표 표시</li><li class="veil" style="--k:0.12" data-en="Sound effects">효과음</li><li class="veil" style="--k:0.136" data-en="Color correction">색 보정</li><li class="veil" style="--k:0.152" data-en="Matching brightness">밝기 맞추기</li></ul>
-  <ul class="ai flow f2"><li class="veil" style="--k:0.169" data-en="Sharpness">선명도</li><li class="veil" style="--k:0.186" data-en="Transcribing">받아쓰기</li><li class="veil" style="--k:0.204" data-en="Caption sync">자막 싱크</li><li class="veil" style="--k:0.222" data-en="Line breaks">자막 줄바꿈</li><li class="veil" style="--k:0.24" data-en="Caption position">자막 위치</li><li class="veil" style="--k:0.258" data-en="Caption size">자막 크기</li><li class="veil" style="--k:0.277" data-en="Fonts">글꼴</li><li class="veil" style="--k:0.296" data-en="Text outlines">글자 외곽선</li><li class="veil" style="--k:0.316" data-en="Keyword highlights">핵심어 강조</li><li class="veil" style="--k:0.335" data-en="Missing words">빠진 말</li><li class="veil" style="--k:0.355" data-en="Names and numbers">이름·숫자 대조</li><li class="veil" style="--k:0.375" data-en="Doubled captions">겹친 자막</li><li class="veil" style="--k:0.396" data-en="Noise reduction">노이즈 줄이기</li><li class="veil" style="--k:0.417" data-en="Volume leveling">음량 맞추기</li><li class="veil" style="--k:0.437" data-en="Voice over music">목소리·음악 균형</li><li class="veil" style="--k:0.459" data-en="Effect timing">효과음 타이밍</li><li class="veil" style="--k:0.48" data-en="Audio fades">소리 페이드</li></ul>
-  <ul class="ai flow f3"><li class="veil" style="--k:0.502" data-en="Split screen">화면 분할</li><li class="veil" style="--k:0.524" data-en="Empty bars">빈 띠 없애기</li><li class="veil" style="--k:0.546" data-en="Cropped faces">얼굴 잘림</li><li class="veil" style="--k:0.568" data-en="Captions behind buttons">버튼에 가린 자막</li><li class="veil" style="--k:0.59" data-en="Phone-size check">휴대폰 크기로 보기</li><li class="veil" style="--k:0.613" data-en="Sound-off check">소리 끄고 보기</li><li class="veil" style="--k:0.636" data-en="Context check">앞뒤 맥락</li><li class="veil" style="--k:0.659" data-en="Cut-off sentences">잘린 문장</li><li class="veil" style="--k:0.682" data-en="Hook matches story">훅·본문 일치</li><li class="veil" style="--k:0.706" data-en="Ending check">결말 확인</li><li class="veil" style="--k:0.729" data-en="Black frames">검은 화면</li><li class="veil" style="--k:0.753" data-en="Glitches">깨진 화면</li><li class="veil" style="--k:0.777" data-en="Audio pops">소리 튐</li><li class="veil" style="--k:0.801" data-en="Aspect ratio">화면비</li><li class="veil" style="--k:0.825" data-en="Length">길이</li><li class="veil" style="--k:0.85" data-en="Resolution">해상도</li><li class="veil" style="--k:0.874" data-en="Thumbnail frame">썸네일 장면</li><li class="veil" style="--k:0.899" data-en="Thumbnail text">썸네일 문구</li><li class="veil" style="--k:0.924" data-en="Title and description drafts">제목·설명 초안</li><li class="veil" style="--k:0.949" data-en="Fix notes">수정점 기록</li><li class="veil" style="--k:0.975" data-en="Recheck after fixes">고친 뒤 재검수</li><li class="veil" style="--k:1" data-en="Music check">음악 점검</li></ul>
+  <ul class="ai flow f1"><li data-en="Adding the video">영상 넣기</li><li data-en="Start and end points">시작·끝 잡기</li><li data-en="Skipping intros">인사말 빼기</li><li data-en="Vertical framing">세로 화면</li><li data-en="Scheduling uploads">업로드 예약</li><li class="veil" style="--k:0.025" data-en="Trimming silence">무음 정리</li><li class="veil" style="--k:0.037" data-en="Captions">자막</li><li class="veil" style="--k:0.049" data-en="Cutting repeats">반복 덜어내기</li><li class="veil" style="--k:0.062" data-en="Zooms">확대</li><li class="veil" style="--k:0.076" data-en="Transitions">장면 전환</li><li class="veil" style="--k:0.09" data-en="B-roll">보조 화면</li><li class="veil" style="--k:0.105" data-en="Arrows">화살표 표시</li><li class="veil" style="--k:0.12" data-en="Sound effects">효과음</li><li class="veil" style="--k:0.136" data-en="Color correction">색 보정</li><li class="veil" style="--k:0.152" data-en="Matching brightness">밝기 맞추기</li></ul>
+  <ul class="ai flow f2"><li class="veil" style="--k:0.169" data-en="Sharpness">선명도</li><li class="veil" style="--k:0.186" data-en="Transcribing">받아쓰기</li><li class="veil" style="--k:0.204" aria-hidden="true" data-en="Tdajbrw rsro">븐벙 숭튼</li><li class="veil" style="--k:0.222" aria-hidden="true" data-en="Oees prueoe">벙룐 챙흄룐</li><li class="veil" style="--k:0.24" aria-hidden="true" data-en="Mabgbwo jvmabsra">뎡븐 솝헝</li><li class="veil" style="--k:0.258" aria-hidden="true" data-en="Embeude uoua">겅챙 읍텀</li><li class="veil" style="--k:0.277" aria-hidden="true" data-en="Juvan">켤듕</li><li class="veil" style="--k:0.296" aria-hidden="true" data-en="Fajt uweoboot">콥듕 멥텀냔</li><li class="veil" style="--k:0.316" aria-hidden="true" data-en="Esdeaok bmsasewuuz">튼듕챙 펑롬</li><li class="veil" style="--k:0.335" aria-hidden="true" data-en="Suwgojf japoa">갸묑 텀</li><li class="veil" style="--k:0.355" aria-hidden="true" data-en="Boogo det vbkovuo">솝헝·콥겅 븐흄</li><li class="veil" style="--k:0.375" aria-hidden="true" data-en="Agoaewe wndkbomz">쟌룐 펑룐</li><li class="veil" style="--k:0.396" aria-hidden="true" data-en="Egdvp zjhuafhaz">콥흄눕 벙솝픗</li><li class="veil" style="--k:0.417" aria-hidden="true" data-en="Szozjf rnjtjmau">묑튼 흄뎡쟌</li><li class="veil" style="--k:0.437" aria-hidden="true" data-en="Njmov emhr etoot">펑읍챙·텀춥 룐듕</li><li class="veil" style="--k:0.459" aria-hidden="true" data-en="Dzvsaj odvuhu">젹쟌윰 읍튼춥</li><li class="veil" style="--k:0.48" aria-hidden="true" data-en="Eajdz turau">읍윰 튼룐헝</li></ul>
+  <ul class="ai flow f3"><li class="veil" style="--k:0.502" aria-hidden="true" data-en="Oumsm dhjhtu">텀뎡 픗윰</li><li class="veil" style="--k:0.524" aria-hidden="true" data-en="Jvfwt phwr">겅 쟌 숭튼롬</li><li class="veil" style="--k:0.546" aria-hidden="true" data-en="Unaasnm noeem">룐멥 룐멥</li><li class="veil" style="--k:0.568" aria-hidden="true" data-en="Ohjafdtu beogfu ebentzt">벙븐멥 겅숭 멥숭</li><li class="veil" style="--k:0.59" aria-hidden="true" data-en="Jkepf-beps fbusv">묑눕뎡 듕솝룐 펑숭</li><li class="veil" style="--k:0.613" aria-hidden="true" data-en="Wahnr-eav zfzze">읍냔 냔윰 윰펑</li><li class="veil" style="--k:0.636" aria-hidden="true" data-en="Sprbjze augzb">챙젹 헝눕</li><li class="veil" style="--k:0.659" aria-hidden="true" data-en="Oao-heo nbbbufhhe">룐젹 펑픗</li><li class="veil" style="--k:0.682" aria-hidden="true" data-en="Ajdr enavodu obuog">듕·펑뎡 콥뎡</li><li class="veil" style="--k:0.706" aria-hidden="true" data-en="Uutdjz budee">쟌뎡 헝쟌</li><li class="veil" style="--k:0.729" aria-hidden="true" data-en="Uakav aefjav">흄묑 묑븐</li><li class="veil" style="--k:0.753" aria-hidden="true" data-en="Uvuraubu">켤벙 윰픗</li><li class="veil" style="--k:0.777" aria-hidden="true" data-en="Opejr dgkn">헝켤 멥</li><li class="veil" style="--k:0.801" aria-hidden="true" data-en="Eurveu nauso">룐룐펑</li><li class="veil" style="--k:0.825" aria-hidden="true" data-en="Uorume">챙윰</li><li class="veil" style="--k:0.85" aria-hidden="true" data-en="Heodduevst">냔멥쟌</li><li class="veil" style="--k:0.874" aria-hidden="true" data-en="Fwaufkeju huwsh">뎡벙펑 펑챙</li><li class="veil" style="--k:0.899" aria-hidden="true" data-en="Gwaptpejj wgek">흄솝윰 눕눕</li><li class="veil" style="--k:0.924" aria-hidden="true" data-en="Jhmtt fgd whooutoomor owojgf">갸읍·멥윰 롬헝</li><li class="veil" style="--k:0.949" aria-hidden="true" data-en="Ned astvp">켤춥윰 룐븐</li><li class="veil" style="--k:0.975" aria-hidden="true" data-en="Amuapng dampu uvewn">펑롬 윰 픗펑갸</li><li class="veil" style="--k:1" aria-hidden="true" data-en="Mzppa onwbf">헝콥 챙춥</li></ul>
   <p class="more"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span data-en="And more">그 밖에도 더</span></p>
 </div></section>
-<section id="apply"><div class="wrap">
+<section id="apply"><div class="wrap"><div class="in">
   <p class="lead"><span data-en="The Masterclass is still in production. We are only taking early sign&#8209;ups, with no payment&nbsp;now.">마스터 클래스는 아직 제작&nbsp;중입니다. 사전&nbsp;신청만 받고 지금은 결제하지&nbsp;않습니다.</span><sup><a href="#fn3">&#8288;3</a></sup></p>
   <a class="btn" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EB%A7%88%EC%8A%A4%ED%84%B0%20%ED%81%B4%EB%9E%98%EC%8A%A4%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" data-en="Sign up early for the Masterclass">마스터 클래스 사전 신청하기</a>
-</div></section>
+</div></div></section>
 <footer class="wrap"><ol class="fn">
   <li id="fn1" data-en="The 150 hours are based on the operator's own working time. They do not indicate how much time a student will spend or save.">150시간은 운영자 본인의 작업 시간을 기준으로 한 것이며, 수강생이 들이거나 줄이게 되는 시간을 뜻하지 않습니다.</li>
   <li id="fn2" data-en="About an hour, and 10–15 minutes per lesson, refer to video length only. Setup and practice time is not included and varies with your environment.">약 1시간과 강의별 10~15분은 영상 길이 기준입니다. 설치와 실습에 걸리는 시간은 포함되지 않으며, 사용 환경에 따라 다릅니다.</li>
-  <li id="fn3" data-en="The Masterclass is in production. Its structure, content, price, and release date may change, and the release may be canceled. Early sign-up is not a payment or a contract.">마스터 클래스는 제작 중이며 구성, 내용, 가격, 출시 시기가 바뀌거나 출시가 취소될 수 있습니다. 사전 신청은 결제나 계약이 아닙니다.</li>
-  <li id="fn4" data-en="“Permanent” assumes the Markdown files are not lost. If you delete or lose them, they may not be recoverable.">‘영원한’은 마크다운 파일이 사라지지 않는다는 가정하의 표현입니다. 파일을 지우거나 잃으면 복구되지 않을 수 있습니다.</li>
-  <li id="fn5" data-en="Item values and the total are our own estimates. The items have not been sold separately at these prices, and the total is not a previous selling price. The boxes show sample contents; everything is provided as video and files, not physical boxes.">항목별 금액과 합계는 저희가 자체적으로 책정한 가치입니다. 해당 금액으로 따로 판매한 적이 없으며, 이전 판매가를 뜻하지 않습니다. 상자 그림은 구성 예시이며, 실물 상자가 아닌 영상과 파일로 제공합니다.</li>
-  <li id="fn6" data-en="Neither Studio nor Masterclass guarantees views, income, or channel growth.">스튜디오와 마스터 클래스 모두 조회수, 수익, 채널 성장을 보장하지 않습니다.</li>
-  <li id="fn7" data-en="The Studio price is based on Plus (5 Shorts a week). Please confirm the scope and price when you contact us.">스튜디오 요금은 플러스(주 5편) 기준입니다. 작업 범위와 요금은 상담할 때 확인해 주세요.</li>
-  <li id="fn8" data-en="Lifetime means you pay once and use it with no time limit. If the service shuts down, it may become hard to use.">‘평생’은 한 번 결제하고 기간 제한 없이 이용한다는 뜻입니다. 서비스가 종료되면 이용이 어려울 수 있습니다.</li>
-  <li id="fn9" data-en="AI tool subscriptions for the Masterclass are not included. Third-party AI services may change their prices, features, and policies, and methods shown in the Masterclass may stop working as shown.">마스터 클래스에 필요한 AI 도구 구독료는 별도입니다. 외부 AI 서비스의 요금, 기능, 정책은 바뀔 수 있으며, 그에 따라 마스터 클래스에서 다루는 방법이 그대로 작동하지 않을 수 있습니다.</li>
-  <li id="fn10" data-en="AI output can be wrong, so you need to check it yourself before publishing. The tasks listed are not always fully automatic, and some may need manual work.">AI 결과물은 틀릴 수 있으므로 게시 전에 본인이 직접 확인해야 합니다. 나열한 작업이 항상 완전 자동으로 처리되는 것은 아니며, 직접 해야 하는 부분이 있을 수 있습니다.</li>
-  <li id="fn11" data-en="Whoever publishes a video is responsible for music and video copyright, the rights of people shown, and platform policies. The checks do not guarantee that a video is free of infringement or policy violations.">음악과 영상의 저작권, 초상권, 플랫폼 정책을 지킬 책임은 게시하는 사람에게 있습니다. 점검 기능은 권리 침해나 정책 위반이 없음을 보증하지 않습니다.</li>
+  <li id="fn3" data-en="The Masterclass, including the items offered separately, is in production. Its structure, content, price, and release date may change, and the release may be canceled. Early sign-up is not a payment or a contract.">마스터 클래스는 따로 신청하는 구성품을 포함해 제작 중이며 구성, 내용, 가격, 출시 시기가 바뀌거나 출시가 취소될 수 있습니다. 사전 신청은 결제나 계약이 아닙니다.</li>
+  <li id="fn4" data-en="AI tool subscriptions for the Masterclass and the skill files are not included. Third-party AI services may change their prices, features, and policies, and methods shown in the Masterclass may stop working as shown.">마스터 클래스와 스킬 파일에 필요한 AI 도구 구독료는 별도입니다. 외부 AI 서비스의 요금, 기능, 정책은 바뀔 수 있으며, 그에 따라 마스터 클래스에서 다루는 방법이 그대로 작동하지 않을 수 있습니다.</li>
+  <li id="fn5" data-en="On Macs without Homebrew, you’ll need to enter your administrator password once.">Homebrew가 없는 맥은 관리자 비밀번호가 한 번 필요합니다.</li>
+  <li id="fn6" data-en="Neither Studio nor Masterclass guarantees views, income, or channel growth. The analysis of 16,913 Shorts (9,155 Korean and 7,758 US, from 108 channels) compares titles, length, and views, not editing (cuts, captions, sound).">스튜디오와 마스터 클래스 모두 조회수, 수익, 채널 성장을 보장하지 않습니다. 16,913편(한국 9,155편·미국 7,758편, 108개 채널) 분석은 제목·길이·조회수를 비교한 것이며 편집(컷·자막·소리) 분석이 아닙니다.</li>
+  <li id="fn7" data-en="The scorecard and the upload schedule are examples. The score shows how closely a video resembles reference videos. It does not predict views.">점수표와 업로드 예약은 예시 화면입니다. 점수는 참고 영상과 닮은 정도이며 조회수 예측이 아닙니다.</li>
+  <li id="fn8" data-en="“Permanent” assumes the Markdown files are not lost. If you delete or lose them, they may not be recoverable.">‘영원한’은 마크다운 파일이 사라지지 않는다는 가정하의 표현입니다. 파일을 지우거나 잃으면 복구되지 않을 수 있습니다.</li>
+  <li id="fn9" data-en="Item prices are the planned prices for each item on its own, and the total is their sum. Nothing has been sold yet, and the total is not a previous selling price. The bonus, building a second brain, is included free with the full set. It is not sold separately and is not counted in the total. The boxes show sample contents; everything is provided as video and files, not physical boxes.">항목별 금액은 하나씩 따로 구매할 때의 예정 가격이고, 합계는 이를 더한 금액입니다. 아직 판매한 적이 없으며, 합계는 이전 판매가를 뜻하지 않습니다. 보너스인 세컨드 브레인 구축은 전체 묶음에 무료로 포함되며, 따로 판매하지 않고 합계에도 넣지 않았습니다. 상자 그림은 구성 예시이며, 실물 상자가 아닌 영상과 파일로 제공합니다.</li>
+  <li id="fn10" data-en="The Studio price is based on Plus (5 Shorts a week). Please confirm the scope and price when you contact us.">스튜디오 요금은 플러스(주 5편) 기준입니다. 작업 범위와 요금은 상담할 때 확인해 주세요.</li>
+  <li id="fn11" data-en="Lifetime means you pay once and use it with no time limit. If the service shuts down, it may become hard to use.">‘평생’은 한 번 결제하고 기간 제한 없이 이용한다는 뜻입니다. 서비스가 종료되면 이용이 어려울 수 있습니다.</li>
+  <li id="fn12" data-en="AI output can be wrong, so you need to check it yourself before publishing. The tasks listed are not always fully automatic, and some may need manual work.">AI 결과물은 틀릴 수 있으므로 게시 전에 본인이 직접 확인해야 합니다. 나열한 작업이 항상 완전 자동으로 처리되는 것은 아니며, 직접 해야 하는 부분이 있을 수 있습니다.</li>
+  <li id="fn13" data-en="Whoever publishes a video is responsible for music and video copyright, the rights of people shown, and platform policies. The checks do not guarantee that a video is free of infringement or policy violations.">음악과 영상의 저작권, 초상권, 플랫폼 정책을 지킬 책임은 게시하는 사람에게 있습니다. 점검 기능은 권리 침해나 정책 위반이 없음을 보증하지 않습니다.</li>
 </ol><p class="mark" data-en="Rimlight">림라이트</p></footer>
 </main>
 <script>
 (() => {
   const $ = s => [...document.querySelectorAll(s)], texts = $('[data-en]');
   const TITLE = {ko: document.title, en: 'On your own, on repeat. | Rimlight'};
-  // [제목, 본문]. 스튜디오 본문은 price.html 에서 플러스(주 5편)를 고른 문의 메일과 같다
   const MAIL = {
+    solo1: {ko: ['[림라이트] 마스터 클래스 5강(50만 원) 사전 신청'], en: ['[Rimlight] Masterclass, 5 lessons ($379) early sign-up']},
+    solo2: {ko: ['[림라이트] 편집 스킬 파일(50만 원) 사전 신청'], en: ['[Rimlight] Editing skill file ($379) early sign-up']},
+    solo3: {ko: ['[림라이트] 검수 스킬 파일(30만 원) 사전 신청'], en: ['[Rimlight] Review skill file ($229) early sign-up']},
+    solo4: {ko: ['[림라이트] 셋업 스킬 파일(15만 원) 사전 신청'], en: ['[Rimlight] Setup skill file ($119) early sign-up']},
     course: {ko: ['[림라이트] 마스터 클래스 사전 신청'], en: ['[Rimlight] Masterclass early sign-up']},
     service: {
       ko: ['[림라이트] 스튜디오 문의', '영상 링크: \r\n쓰고 싶은 구간(맡기시려면 비워 두세요): \r\n\r\n원하는 요금제: 플러스(주 5편)'],
@@ -437,7 +702,6 @@ sup i{font-style:normal;font-size:.6875rem}
     $('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   };
   $('.lang button').forEach(b => b.onclick = () => { setLang(b.dataset.lang); try { localStorage.setItem('lang', b.dataset.lang); } catch (e) {} });
-  // 휴대폰 메뉴: ≡ 로 열고, Esc·항목 선택·화면 넓힘으로 닫는다. 열려 있는 동안 본문은 눌리지 않는다. 세 페이지(index·how·price) 함께 고칠 것
   const bar = $('.bar')[0], burger = $('.burger')[0], page = $('main')[0];
   const openMenu = (open, back) => {
     if (open === bar.classList.contains('open')) return;
@@ -447,14 +711,13 @@ sup i{font-style:normal;font-size:.6875rem}
   burger.onclick = () => openMenu(!bar.classList.contains('open'), true);
   addEventListener('keydown', e => { if (e.key === 'Escape') openMenu(false, true); });
   $('.bar a').forEach(a => a.addEventListener('click', () => openMenu(false)));
-  matchMedia('(min-width:800px)').addEventListener('change', e => { if (e.matches) openMenu(false); });
-  // '상품' 펼침: 마우스는 올리면, 터치·키보드는 누르면 열린다. Esc·바깥 누름·포커스가 나가면 닫힌다. 눌러서 연 것은 마우스가 나가도 남는다
+  matchMedia('(min-width:640px)').addEventListener('change', e => { if (e.matches) openMenu(false); });
   const prod = $('.prod')[0], drop = $('.drop')[0];
   let pinned = false, leave = 0;
   const unfold = (open, pin) => { clearTimeout(leave); pinned = open && !!pin; drop.setAttribute('aria-expanded', open); };
   const unfolded = () => drop.getAttribute('aria-expanded') === 'true';
   prod.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { clearTimeout(leave); if (!unfolded()) unfold(true); } });
-  prod.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !pinned) leave = setTimeout(() => unfold(false), 180); });
+  prod.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !pinned) leave = setTimeout(() => unfold(false), 320); });
   drop.onclick = () => unfold(!(unfolded() && pinned), true);
   drop.onkeydown = e => { if (e.key === 'ArrowDown') { e.preventDefault(); unfold(true, true); $('.pair a')[0].focus(); } };
   prod.addEventListener('focusout', e => { if (e.relatedTarget && !prod.contains(e.relatedTarget)) unfold(false); });
@@ -462,41 +725,18 @@ sup i{font-style:normal;font-size:.6875rem}
   addEventListener('keydown', e => { if (e.key === 'Escape' && unfolded()) { const back = prod.contains(document.activeElement); unfold(false); if (back) drop.focus(); } });
   $('.bar a').forEach(a => a.addEventListener('click', () => unfold(false)));
   addEventListener('pagehide', () => unfold(false));
-  // AI 목록: 화면에 들어올 때 한 번 은은하게 나타난다
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.remove('wait'); io.unobserve(e.target); }
     }), {rootMargin: '0px 0px -8% 0px'});
     $('.ai li').forEach(e => { if (e.getBoundingClientRect().top > innerHeight) { e.classList.add('wait'); io.observe(e); } });
   }
-  // 뇌 모양 노트 그래프(예시). n: 점 x,y / e: 이웃 연결 / l: 큰 점끼리의 긴 연결 / h: 큰 점. 좌표는 shorts-site-src/brain/make_brain.py 로 만든다
   (() => {
     const G = {"n":[236,250,330,132,478,250,604,214,740,160,800,268,410,440,600,420,240,390,461,425,626,462,246,212,470,345,516,479,633,356,670,261,327,97,894,316,161,273,712,129,236,425,618,128,265,231,749,254,360,249,583,299,876,374,801,172,585,332,668,222,579,247,681,96,559,138,657,442,612,373,538,544,840,286,602,306,589,104,409,542,484,204,253,339,568,262,229,352,895,353,463,67,285,144,606,349,651,184,676,170,374,517,624,187,891,410,376,105,514,535,614,400,549,259,560,185,747,427,311,367,381,465,689,132,295,182,448,302,524,157,788,460,830,262,772,332,512,431,241,187,717,269,513,338,422,181,510,60,631,432,300,319,477,163,390,241,585,127,464,186,523,133,692,210,708,177,396,371,372,549,438,223,158,428,659,240,350,318,824,216,390,293,495,410,435,148,179,174,274,174,523,396,219,155,768,190,345,258,341,363,399,526,553,357,533,250,412,497,865,427,776,447,424,99,591,156,830,417,500,145,604,183,470,133,550,425,630,256,695,306,616,75,353,87,740,133,382,442,777,287,155,200,283,495,574,203,319,417,469,553,546,482,283,345,238,152,231,221,140,325,591,77,817,360,267,283,266,363,722,398,214,449,275,246,282,474,404,270,319,156,287,112,665,421,109,312,496,443,357,220,305,498,723,470,506,257,286,381,528,209,743,313,670,467,639,205,325,540,189,271,323,312,856,218,315,202,390,224,487,328,420,523,613,287,699,416,377,339,240,289,636,331,456,448,319,481,318,454,699,453,162,294,145,360,423,460,880,327,360,378,705,377,590,445,772,270,707,438,694,330,400,350,116,339,655,310,689,435,464,376,330,219,488,233,318,391,554,284,629,98,517,102,499,182,432,376,161,398,722,226,521,275,738,412,407,141,342,173,715,318,745,384,602,262,815,439,533,358,847,395,453,107,492,373,493,308,445,509,623,506,574,527,751,331,587,358,336,514,769,305,568,114,294,246,474,404,743,466,463,316,860,342,205,185,767,149,402,108,247,125,615,163,529,302,556,390,249,275,323,246,242,314,208,320,606,237,346,547,652,152,792,299,583,391,365,146,205,416,799,217,768,383,397,325,810,286,887,291,527,440,358,430,403,168,694,253,508,84,428,416,643,275,491,543,277,214,356,478,644,496,648,417,656,115,520,228,144,284,678,403,722,296,768,407,145,248,382,187,595,491,753,226,659,329,202,254,557,94,557,323,466,92,575,224,259,187,330,435,582,469,458,477,287,299,195,390,176,380,696,155,187,198,647,81,298,129,830,458,364,292,289,408,397,69,444,412,124,247,796,390,507,358,389,541,218,374,570,502,838,198,791,192,697,285,434,126,203,343,194,230,477,440,462,219,112,276,858,250,724,247,440,437,705,103,669,196,651,472,725,188,144,406,387,403,539,458,183,357,404,418,312,348,529,59,854,324,371,396,681,487,560,243,448,82,521,321,815,389,124,375,746,180,228,331,379,204,606,101,450,353,455,248,188,304,268,422,444,543,542,193,493,468,351,395,328,291,770,211,797,245,491,285,297,457,501,500,338,386,568,345,808,319,211,285,294,273,853,446,468,296,315,173,647,375,753,359,259,391,425,395,866,269,424,355,141,381,608,462,131,300,182,410,407,564,434,561,167,346,249,406,467,535,428,63,296,96,700,351,481,99,383,121,268,114,398,508,444,276,583,418,629,231,457,162,418,283,411,385,271,403,869,305,537,79,859,409,408,207,182,332,674,317,782,241,444,195,461,497,308,228,787,433,539,514,865,387,740,448,229,275,621,146,602,139,675,374,826,323,401,463,247,442,378,308,560,165,744,279,563,302,354,274,635,300,183,443,127,269,641,167,565,62,749,201,679,349,346,113,218,393,725,431,421,163,377,88,246,362,487,122,489,74,412,249,479,179,438,251,759,134,434,333,345,138,833,237,406,191,792,352,663,93,381,265,590,508,203,153,274,325,901,333,814,188,730,352,256,298,354,452,728,329,350,339,582,178,285,428,549,532,151,220,470,276,385,151,170,190,801,411,376,378,657,354,327,271,548,116,165,311,877,345,316,521,326,330,185,250,368,322,363,501,362,121,445,461,221,195,648,131,310,105,542,344,359,530,356,187,211,229,570,448,645,250,674,295,218,172,306,294,720,157,597,199,518,191,489,356,785,371,361,357,900,379,434,492,832,374,478,507,646,392,616,486,268,263,837,437,180,217,231,409,763,169,781,317,337,473,450,563,409,304,535,175,787,147,271,462,630,390,766,349,337,306,267,440,714,200,446,61,856,358,505,393,231,454,622,216,530,423,163,367,730,204,811,462,822,307,409,79,284,363,578,280,265,146,754,295,388,564,559,407,611,438,543,134,709,480,310,260,796,333,454,140,816,339,767,469,677,145,621,317,294,211,344,412,551,224,692,182,506,216,430,208,539,398,415,120,290,514,378,360,606,519,222,134,508,162,487,266,276,129,703,399,673,125,221,432,485,490,723,374,514,460,234,169,444,174,381,170,199,372,765,429,650,222,763,241,533,382,168,254,335,202,191,429,817,248,335,82,425,299,501,524,574,315,521,551,856,289,502,241,332,349,133,231,779,164,287,228,474,474,336,235,482,146,519,497,254,254,519,518,786,258,538,273,337,156,705,234,452,334,574,85,356,165,498,100,541,318,450,386,573,371,298,156,622,340,758,449,730,114,735,262,600,116,535,494,300,474,879,398,127,391,116,292,278,190,315,121,880,276,482,420,692,468,255,162,122,324,575,145,545,239,321,505,244,235,688,385,381,497,822,275,450,210,378,425,566,426,562,473,674,441,848,421,595,376,415,323,394,86,823,402,849,235,867,237,801,374,556,515,506,119,146,306,423,264,219,244,134,341,522,74,426,82,547,303,312,142,336,452,678,246,663,484,371,231,776,535,726,499,765,567,820,502,806,597,722,610,694,579,828,601,841,568,784,616,769,487,811,482,863,551,798,544,833,509,757,600,763,535,873,536,804,562,869,503,696,510,678,515,764,611,847,548,857,532,784,485,821,565,849,490,691,552,667,531,734,489,675,549,735,571,736,531,844,594,682,534,789,507,748,504,871,519,762,502,785,597,751,561,754,489,854,586,668,565,695,597,713,540,796,531,730,583,814,541,727,543,715,576,778,562,746,543,739,603,788,575,830,529,725,513,749,573,855,572,810,525,704,571,852,512,833,489,805,616,801,497,712,510,696,528,876,558,746,618,750,526,622,591,619,535,653,683,624,632,620,570,669,706,646,573,648,709,661,635,692,660,651,605,668,617,692,694,644,551,660,668,674,651,647,638,679,678,639,524,603,554,645,656,660,596,592,538,650,533,684,624,685,708,621,555,641,625,637,597,608,590,635,583,667,690,624,613],"e":[0,128,0,228,0,267,0,394,0,469,0,487,0,579,0,613,0,634,1,139,1,282,1,413,1,426,1,461,1,465,1,583,1,604,1,639,2,147,2,186,2,301,2,330,2,340,2,423,2,446,2,544,2,570,3,51,3,110,3,122,3,152,3,232,3,271,3,375,3,476,3,508,4,82,4,117,4,222,4,309,4,325,4,424,4,475,4,491,4,573,5,66,5,119,5,177,5,235,5,242,5,339,5,563,5,581,5,616,6,60,6,118,6,172,6,249,6,305,6,314,6,399,6,462,6,618,7,34,7,55,7,112,7,236,7,374,7,499,7,520,7,619,7,623,8,20,8,133,8,292,8,353,8,364,8,379,8,414,8,418,8,490,9,217,9,287,9,300,9,305,9,606,10,358,10,521,11,128,11,613,12,159,12,329,12,478,12,585,13,335,13,551,13,578,13,598,14,165,14,351,14,451,14,593,15,87,15,247,15,250,15,641,16,413,16,465,16,604,17,173,17,380,17,455,18,170,18,258,18,408,18,560,19,61,19,306,19,595,20,135,20,364,20,400,20,490,20,507,20,548,21,395,21,396,21,597,22,136,22,252,22,613,23,177,23,265,23,403,23,558,23,596,24,98,24,405,24,643,25,37,25,404,25,516,25,567,26,44,26,392,26,481,26,505,26,600,27,295,27,436,28,344,28,567,29,81,29,87,29,307,29,557,29,641,30,42,30,201,30,271,30,320,31,61,31,256,31,547,32,453,32,522,32,610,33,74,33,141,33,255,33,621,34,47,34,55,34,499,34,623,35,54,35,391,35,580,36,66,36,569,36,616,37,161,37,530,38,115,38,130,38,215,38,328,38,597,39,100,39,160,39,291,39,361,39,362,39,519,40,191,40,301,40,422,40,535,41,230,41,326,41,418,41,434,42,56,42,516,43,292,43,298,43,326,43,418,44,173,44,455,45,270,45,321,46,282,46,517,46,545,46,592,47,212,47,593,48,49,48,307,48,409,49,409,49,529,49,534,50,84,50,233,50,372,50,460,50,467,50,615,51,110,51,152,51,225,51,508,52,104,52,382,52,600,53,116,53,370,53,417,53,461,53,625,54,251,54,566,54,568,54,580,55,485,55,499,56,102,56,320,56,582,57,122,57,402,57,442,58,196,58,261,58,393,58,415,58,556,59,187,59,315,59,515,60,118,60,253,60,399,61,279,61,306,61,529,61,547,62,94,62,350,62,592,62,603,63,219,63,349,63,373,64,80,64,496,64,543,65,105,65,390,65,594,66,427,66,563,66,616,67,211,67,214,67,492,67,500,68,91,68,143,68,244,68,509,69,272,69,463,69,552,70,247,70,260,70,296,70,304,70,596,71,159,71,203,71,290,71,322,72,246,72,416,72,428,73,248,73,420,73,636,74,255,74,521,75,155,75,434,75,457,76,376,76,422,76,553,76,577,77,158,77,421,77,431,77,643,78,215,78,597,78,610,79,387,79,422,79,553,80,631,81,307,81,503,82,309,82,475,82,503,82,534,83,180,83,354,83,378,83,450,83,540,84,100,84,291,84,467,85,301,85,423,85,536,85,617,86,193,86,360,87,471,87,557,88,155,88,441,88,459,88,501,89,156,89,239,89,294,89,436,90,284,90,401,90,495,91,217,91,506,91,606,92,197,92,297,92,416,93,221,93,280,93,473,94,272,94,603,94,608,95,506,95,537,95,559,96,127,96,433,96,473,96,542,96,552,97,295,97,338,97,411,97,491,98,405,98,452,98,576,99,343,99,480,99,571,100,160,100,291,100,361,100,372,100,519,101,203,101,269,101,344,101,466,102,195,102,582,102,611,103,160,103,372,103,482,104,348,104,382,104,622,105,218,105,390,105,512,105,528,105,556,105,594,106,223,106,297,106,514,106,538,106,637,107,225,107,396,107,442,107,610,108,488,108,622,108,626,109,543,109,577,110,225,110,442,110,476,111,419,111,526,111,577,112,244,112,509,112,520,112,619,113,201,113,250,113,471,114,199,114,296,114,385,114,472,115,189,115,328,116,413,116,417,116,461,117,424,117,595,118,245,118,618,119,177,119,214,119,235,119,492,120,280,120,489,121,137,121,145,121,599,122,271,122,442,122,476,123,187,123,532,124,251,124,333,124,365,124,566,125,312,125,578,125,598,125,620,126,133,126,434,126,515,127,224,127,433,127,542,127,552,127,608,128,469,128,613,129,142,129,181,129,609,129,632,129,635,130,328,130,586,131,429,131,483,131,527,131,629,132,164,132,228,132,276,132,438,132,487,133,148,133,418,133,515,134,196,134,546,134,550,135,238,135,548,135,562,136,216,136,487,137,498,137,599,138,377,138,421,138,431,138,633,139,350,139,583,139,592,139,639,140,282,140,465,140,545,140,604,141,255,141,259,141,621,142,359,142,609,142,635,143,244,143,300,143,606,144,185,144,327,144,576,144,643,145,167,145,539,145,612,146,169,146,178,146,393,146,607,147,544,147,570,148,285,148,379,148,515,149,257,149,334,149,477,149,535,150,211,150,260,150,440,150,518,151,254,151,308,151,319,151,642,152,375,152,508,152,557,153,213,153,456,154,267,154,346,154,458,155,457,155,501,156,303,156,427,156,627,157,185,157,531,157,561,158,327,158,383,158,643,159,207,160,208,160,362,160,372,161,201,161,406,161,530,162,178,162,183,162,259,162,546,163,241,163,459,163,540,164,228,164,346,164,394,164,438,165,182,165,266,165,593,166,300,166,305,166,462,167,493,167,599,168,273,168,341,168,640,169,178,169,183,169,523,169,607,170,258,170,331,170,454,170,632,171,181,171,324,171,357,171,363,171,510,171,601,171,635,172,305,172,399,172,462,173,243,173,317,173,380,173,435,173,455,174,318,174,336,174,343,174,450,174,480,175,437,175,550,175,614,176,274,176,358,176,470,176,521,177,581,178,183,178,415,179,199,179,368,179,385,179,412,180,241,180,356,180,540,180,624,181,609,181,635,182,266,182,385,182,472,183,621,184,206,184,329,184,590,185,561,185,576,186,570,187,343,188,404,188,516,188,582,188,638,189,281,189,328,189,430,190,248,190,381,190,588,190,631,190,636,191,422,191,477,191,543,192,354,192,356,192,590,193,278,193,310,193,360,193,601,194,265,194,304,194,584,195,226,195,582,197,297,197,447,197,538,198,350,198,583,198,587,199,260,199,440,200,240,200,352,200,550,201,232,202,283,202,488,202,512,203,290,203,466,204,382,204,483,204,626,205,270,205,321,205,369,206,290,206,478,207,340,207,349,208,388,208,482,208,484,209,264,209,432,209,486,210,293,210,391,210,432,210,630,211,352,211,437,211,440,212,591,212,623,213,233,213,456,213,460,213,612,214,235,214,492,214,518,215,268,215,453,216,389,216,524,216,574,217,606,218,393,218,594,219,425,219,585,220,317,220,455,220,505,221,280,221,433,221,448,221,463,221,473,222,424,222,491,222,497,222,573,223,370,223,538,223,625,224,517,224,545,224,608,225,395,226,322,226,589,226,638,227,520,227,537,227,559,228,394,228,438,228,579,229,389,229,524,229,576,230,231,230,326,230,434,231,298,231,326,231,384,232,375,233,467,234,409,234,464,234,529,235,242,235,492,236,374,236,591,236,623,237,426,237,447,237,587,238,360,238,407,238,548,238,562,239,295,239,338,240,261,241,495,241,624,242,616,243,355,243,380,243,569,244,509,245,273,245,439,245,618,246,416,246,428,246,554,247,584,247,641,248,316,248,381,248,420,248,588,248,636,249,287,249,305,249,314,250,406,250,471,251,365,251,566,251,568,252,531,252,574,253,439,253,493,254,308,254,486,256,430,256,464,256,547,257,535,257,570,258,288,258,302,258,359,258,408,258,602,258,632,259,614,261,556,262,288,262,302,262,408,262,445,262,560,262,572,263,327,263,428,263,468,263,554,264,293,264,432,264,486,264,541,265,386,265,558,266,385,266,451,267,458,267,634,268,410,268,453,268,586,269,344,269,404,269,466,269,567,269,589,270,321,270,369,271,533,272,603,273,439,273,640,274,358,274,470,274,620,275,388,275,482,275,575,276,347,276,438,276,474,277,278,277,414,277,555,278,313,278,510,278,555,279,475,279,529,280,445,280,448,280,489,282,371,282,604,282,639,283,488,284,401,285,332,285,379,285,443,286,417,286,514,286,625,287,305,289,323,289,449,289,479,289,629,290,478,291,361,291,519,292,414,292,555,293,432,293,630,294,436,295,338,295,436,296,472,297,538,298,313,298,384,299,458,299,469,300,606,301,330,301,617,302,359,303,355,303,627,303,628,304,584,304,596,305,462,306,547,307,534,308,319,308,642,309,325,309,503,309,511,310,357,310,360,311,318,311,378,311,450,312,551,313,363,313,384,313,555,314,618,315,457,315,571,316,381,316,636,317,380,318,336,318,450,319,607,320,533,320,611,321,366,321,504,322,589,323,449,323,483,323,626,323,629,324,357,325,411,325,491,327,383,327,468,328,597,329,425,329,585,330,423,331,454,332,379,332,443,332,502,333,361,333,362,333,365,333,494,334,477,334,496,335,551,335,575,336,343,336,532,337,405,337,452,337,474,337,524,338,411,339,386,339,563,339,581,340,446,340,544,341,498,341,599,342,484,342,549,342,578,343,532,344,466,345,398,345,513,345,525,345,527,346,394,347,474,347,524,348,488,348,622,349,446,350,592,351,451,351,485,351,499,352,437,352,500,353,364,353,379,354,378,354,590,355,569,355,605,355,628,356,425,357,601,358,521,359,408,359,602,359,632,360,407,360,562,363,384,363,510,364,379,364,490,365,494,366,514,366,637,367,465,367,604,368,397,368,412,369,419,369,420,369,588,370,447,370,461,371,517,371,545,372,615,373,423,373,446,374,619,375,471,375,508,375,557,376,526,376,553,377,565,377,633,379,443,380,569,381,636,382,392,382,600,382,622,383,428,385,472,386,558,386,581,387,536,387,553,387,617,388,482,388,484,388,575,389,531,389,574,390,556,391,444,391,580,391,630,392,481,392,505,392,600,393,415,393,594,395,396,397,412,397,451,398,513,398,525,398,527,400,502,401,459,402,442,402,610,403,518,403,596,404,516,404,567,404,638,405,452,406,530,407,562,409,464,410,586,411,511,412,451,413,461,413,564,414,490,417,564,417,625,419,577,419,631,421,633,424,491,425,585,426,583,427,563,427,627,429,479,429,525,429,629,430,547,432,541,433,473,435,455,437,550,439,640,441,459,441,480,441,571,443,502,444,580,444,630,445,489,446,544,447,554,448,489,449,626,450,540,452,524,453,522,454,632,455,505,456,539,456,612,457,571,458,560,460,615,463,473,464,529,464,547,465,564,465,604,468,561,469,634,470,620,473,542,473,552,475,595,477,496,479,629,480,540,481,600,484,549,485,499,486,541,487,579,488,512,488,622,491,573,493,640,495,565,495,624,496,543,497,573,498,599,502,507,503,511,504,637,506,559,507,548,509,537,514,625,514,637,517,545,517,608,520,619,523,607,525,527,526,577,528,594,529,547,531,574,533,611,536,617,537,559,539,612,542,552,546,614,549,575,556,594,558,581,560,572,565,624,566,568,566,580,568,580,569,605,578,598,579,613,588,631,589,638,592,639,609,635,627,628,644,657,644,660,644,677,644,691,644,693,644,697,644,704,644,714,645,681,645,701,645,710,646,685,646,696,646,699,646,702,647,655,647,658,647,671,647,707,647,709,648,651,648,653,648,678,648,684,648,708,649,650,649,659,649,698,649,705,650,688,650,689,650,695,650,705,651,684,652,670,652,678,652,687,652,703,653,659,653,684,654,680,654,681,654,683,655,658,655,680,655,709,656,661,656,667,656,668,656,682,656,712,657,691,657,693,657,704,658,663,658,671,658,706,658,707,659,666,659,684,659,698,659,713,660,714,661,667,661,668,662,670,662,696,662,699,663,706,664,679,664,701,664,710,664,711,665,672,665,679,665,710,665,711,666,684,666,698,667,668,667,700,667,712,668,682,669,680,669,709,670,687,670,703,671,706,672,673,672,675,672,679,672,688,672,711,673,679,673,711,674,681,674,701,674,710,675,679,676,685,676,692,676,695,676,702,677,690,677,694,677,697,677,714,679,711,680,683,680,709,681,683,681,686,681,701,682,706,683,686,684,708,685,696,685,702,686,701,689,695,689,705,690,694,690,711,691,693,691,704,692,695,692,702,692,705,693,700,693,704,694,697,695,705,696,699,697,714,698,713,700,704,701,710,706,707,707,709,715,719,715,743,715,744,715,745,715,747,716,728,716,734,716,741,717,722,717,729,717,746,718,731,718,742,719,737,719,741,719,744,719,745,720,722,720,727,720,740,720,746,721,728,721,736,721,738,721,743,721,745,722,729,722,746,723,726,723,730,723,731,723,739,724,729,724,730,724,732,725,726,725,736,725,739,725,742,725,743,726,742,727,732,727,740,727,746,728,733,728,738,728,741,729,730,729,732,729,735,730,739,731,735,731,742,732,746,733,741,734,737,734,741,736,743,737,741,738,741,740,746,742,747,743,745,743,747],"l":[0,1,1,2,2,3,3,4,4,5,0,8,6,8,6,7,5,7,2,6,3,7,7,644,1,4],"h":[0,1,2,3,4,5,6,7,8,644]};
     const cv = $('.graph canvas')[0], c = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion:reduce)');
-    // 회색 그라데이션을 점 하나하나 계산하고 미세한 난수를 섞어 띠(계단)가 안 보이게 그린다. 크기가 바뀔 때 한 번만
-    const haze = document.createElement('canvas'); haze.className = 'haze'; haze.setAttribute('aria-hidden', 'true'); cv.after(haze);
-    const paintHaze = () => {
-      const W = haze.clientWidth, H = haze.clientHeight;
-      if (!W || (haze.width === W && haze.height === H)) return;
-      haze.width = W; haze.height = H;
-      const h = haze.getContext('2d'), img = h.createImageData(W, H), d = img.data;
-      const rx = Math.min(540, .58 * W), ry = .4 * H;
-      for (let y = 0, o = 0; y < H; y++) {
-        const t = (y / H - .5) * 2, band = .11 * Math.exp(-3.4 * t * t) * Math.max(0, 1 - t * t); // 가로 띠: 가운데 높이에서 위아래로
-        const dy = (y - H / 2) / ry;
-        for (let x = 0; x < W; x++, o += 4) {
-          const dx = (x - W / 2) / rx, r = Math.min(1, dx * dx + dy * dy);
-          const v = band * (1 - .92 * Math.pow(1 - r, 1.2)); // 뇌 중앙에서는 회색을 지운다
-          d[o] = d[o + 1] = 150; d[o + 2] = 160; d[o + 3] = v * 255 + Math.random();
-        }
-      }
-      h.putImageData(img, 0, 0);
-    };
-    new ResizeObserver(paintHaze).observe(haze);
     const count = G.n.length / 2, hub = new Set(G.h), all = G.e.concat(G.l);
     const X = new Float32Array(count), Y = new Float32Array(count), deg = new Uint8Array(count);
     all.forEach(i => deg[i]++);
-    // 빛이 오가는 길: 긴 연결 전부 + 이웃 점을 따라가는 짧은 길. 난수 씨앗을 고정해 늘 같은 길이다
     let seed = 7;
     const rnd = n => (seed = seed * 16807 % 2147483647) % n, next = Array.from({length: count}, () => []), flow = [];
     for (let i = 0; i < G.e.length; i += 2) { next[G.e[i]].push(G.e[i + 1]); next[G.e[i + 1]].push(G.e[i]); }
@@ -521,39 +761,36 @@ sup i{font-style:normal;font-size:.6875rem}
       for (let i = 0; i < count; i++) if (pick(i)) { const q = r(i); c.moveTo(X[i] + q, Y[i]); c.arc(X[i], Y[i], q, 0, 7); }
       c.fillStyle = color; c.fill();
     };
-    // 가볍게: 배경 그래프와 큰 점 모양은 크기가 바뀔 때 한 번만 그려 두고, 매 장에는 신호만 그린다
     const small = matchMedia('(max-width:800px),(pointer:coarse)').matches;
     const base = document.createElement('canvas');
     const sprite = (rgb, hot, a) => {
       const s = document.createElement('canvas'), x2 = s.getContext('2d'); s.width = s.height = 96;
       const g = x2.createRadialGradient(48, 48, 0, 48, 48, 48);
-      // 알맹이의 경계가 보이지 않게: 밝기가 가운데부터 끝까지 한 곡선으로 잦아든다
       for (let n = 0; n <= 24; n++) {
         const x = n / 24, al = a * (.9 * Math.exp(-Math.pow(x / .32, 1.6)) + .1 * Math.pow(1 - x, 2)) * (1 - x * x * x);
         g.addColorStop(x, `rgba(${x < .13 ? hot : rgb},${al.toFixed(4)})`);
       }
       x2.fillStyle = g; x2.fillRect(0, 0, 96, 96); return s;
     };
-    const white = sprite('214,228,244', '255,255,255', .9), lime = sprite('209,254,23', '248,255,214', 1);
+    const white = sprite('255,204,216', '255,255,255', .9), heart = sprite('236,59,99', '255,240,244', 1);
     const orb = (i, r, img) => c.drawImage(img, X[i] - r, Y[i] - r, 2 * r, 2 * r);
-    // 초록 점과 큰 점 8개를 잇는 가장 짧은 길(점과 선을 따라). 초록 신호가 이 길로 오간다
     const link = Array.from({length: count}, () => []);
     for (let i = 0; i < all.length; i += 2) { link[all[i]].push(all[i + 1]); link[all[i + 1]].push(all[i]); }
     const from = new Map([[core, core]]);
     for (const q of [core]) { const queue = [q]; while (queue.length) { const u = queue.shift(); for (const v of link[u]) if (!from.has(v)) { from.set(v, u); queue.push(v); } } }
-    const green = [...hub].filter(h => h !== core && from.has(h)).map((h, j) => {
+    const pulse = [...hub].filter(h => h !== core && from.has(h)).map((h, j) => {
       const way = [h]; while (way[0] !== core) way.unshift(from.get(way[0]));
       return {way, ms: 2400 + way.length * 450, off: j * .27};
     });
     let u = 1, dpr = 1;
-    const build = (W, H) => { // 움직이지 않는 부분
+    const build = (W, H) => {
       cv.width = W; cv.height = H; k = W / 840; u = Math.max(k, .62 * dpr);
       for (let i = 0; i < count; i++) { X[i] = (G.n[2 * i] - 85) * k; Y[i] = (G.n[2 * i + 1] - 38) * k; }
       c.clearRect(0, 0, W, H);
-      lines(G.e, 'rgba(140,168,204,.4)', .55 * dpr);
-      lines(G.l, 'rgba(176,196,222,.34)', .55 * dpr);
-      dots(i => !hub.has(i), 'rgba(146,180,222,.85)', i => (1.08 + .155 * Math.min(deg[i], 8)) * u);
-      dots(i => i % 9 === 4 && !hub.has(i), 'rgba(210,226,244,.85)', () => 1.9 * u);
+      lines(G.e, 'rgba(214,128,150,.4)', .55 * dpr);
+      lines(G.l, 'rgba(232,164,182,.34)', .55 * dpr);
+      dots(i => !hub.has(i), 'rgba(236,132,158,.85)', i => (1.08 + .155 * Math.min(deg[i], 8)) * u);
+      dots(i => i % 9 === 4 && !hub.has(i), 'rgba(255,214,224,.85)', () => 1.9 * u);
       for (let i = 0; i < count; i++) if (hub.has(i)) orb(i, 13 * u, white);
       base.width = W; base.height = H; base.getContext('2d').drawImage(cv, 0, 0);
     };
@@ -568,33 +805,31 @@ sup i{font-style:normal;font-size:.6875rem}
       if (base.width !== W || base.height !== H) build(W, H);
       c.clearRect(0, 0, W, H); c.drawImage(base, 0, 0);
       if (!still.matches) {
-        // 흰 신호: 휴대폰·태블릿에서는 절반만, 꼬리는 두 토막
         const n = small ? 2 : 4, list = small ? flow.filter((_, i) => i % 2 === 0) : flow;
         const pos = list.map(p => Array.from({length: n + 1}, (_, g) => at(p, t / p.ms + p.off - (n - g) * 70 * (4 / n) / p.ms)));
         c.lineCap = 'round';
         for (let g = 0; g < n; g++) {
           c.beginPath();
           pos.forEach(p => { c.moveTo(...p[g]); c.lineTo(...p[g + 1]); });
-          c.strokeStyle = `rgba(168,196,228,${.1 + .39 * (g + 1) / n})`; c.lineWidth = (.7 + .75 * (g + 1) / n) * u; c.stroke();
+          c.strokeStyle = `rgba(255,176,194,${.1 + .39 * (g + 1) / n})`; c.lineWidth = (.7 + .75 * (g + 1) / n) * u; c.stroke();
         }
-        for (const [q, color] of [[4.6, 'rgba(140,176,218,.16)'], [1.7, 'rgba(214,228,244,.85)']]) {
+        for (const [q, color] of [[4.6, 'rgba(236,120,148,.16)'], [1.7, 'rgba(255,214,224,.85)']]) {
           c.beginPath();
           pos.forEach(p => { c.moveTo(p[n][0] + q * u, p[n][1]); c.arc(p[n][0], p[n][1], q * u, 0, 7); });
           c.fillStyle = color; c.fill();
         }
-        // 초록 신호: 흰 신호(반지름 1.7)의 1.5배. 초록 점과 큰 점 사이를 주고받는다
-        for (const p of green) {
+        for (const p of pulse) {
           const g3 = [2, 1, 0].map(g => at(p, t / p.ms + p.off - g * 160 / p.ms));
           for (let g = 0; g < 2; g++) {
             c.beginPath(); c.moveTo(...g3[g]); c.lineTo(...g3[g + 1]);
-            c.strokeStyle = `rgba(209,254,23,${.18 + .3 * g})`; c.lineWidth = (1.3 + .8 * g) * u; c.stroke();
+            c.strokeStyle = `rgba(236,59,99,${.3 + .4 * g})`; c.lineWidth = (1.3 + .8 * g) * u; c.stroke();
           }
-          for (const [r, color] of [[6.9, 'rgba(209,254,23,.16)'], [2.55, 'rgba(226,255,110,.95)']]) {
+          for (const [r, color] of [[6.9, 'rgba(236,59,99,.22)'], [2.55, 'rgba(255,120,150,.95)']]) {
             c.beginPath(); c.arc(g3[2][0], g3[2][1], r * u, 0, 7); c.fillStyle = color; c.fill();
           }
         }
       }
-      orb(core, 34 * u, lime); // 가운데 초록 점
+      orb(core, 34 * u, heart);
     };
     const tick = t => { raf = 0; if (t - last > (small ? 40 : 30)) { last = t; draw(t); } if (seen && !still.matches) raf = requestAnimationFrame(tick); };
     const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
@@ -606,6 +841,505 @@ sup i{font-style:normal;font-size:.6875rem}
   let saved = null;
   try { saved = localStorage.getItem('lang'); } catch (e) {}
   setLang(new URLSearchParams(location.search).get('lang') || saved || 'ko');
+})();
+</script>
+<script>
+(() => {
+  const scene = document.querySelector('.scene'), hold = scene.querySelector('.hold'), cv = scene.querySelector('canvas'), label = scene.querySelector('h2');
+  const c = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion:reduce)');
+  if (!c || !c.roundRect || !('IntersectionObserver' in window)) return;
+  const clamp = v => Math.min(1, Math.max(0, v)), part = (v, a, b) => clamp((v - a) / (b - a)), mix = (a, b, t) => a + (b - a) * t;
+  const soft = t => t * t * (3 - 2 * t), zoom = (a, b, t) => a * (b / a) ** t;
+  const GAP = .04, PX = 9 / 16 + GAP, PY = 1 + GAP, RISE = .24, OUT = .52;
+  const COLS = 12, ROWS = 4, SHARP = .85, SOFT = 1.35;
+  const tongue = () => document.documentElement.lang === 'en' ? 'en' : 'ko', pics = {};
+  const canvas = (w, h) => { const e = document.createElement('canvas'); e.width = w; e.height = h; return e; };
+  let W = 0, H = 0, D = 1, near, far, cells = [], fog, wall, text, now = -1, raf = 0, last = 0, seen = false;
+  const round = (img, nx, ny) => {
+    const e1 = nx > 1 ? 1 : 0, w = img.naturalWidth / nx, h = img.naturalHeight / ny, e = canvas(img.naturalWidth, img.naturalHeight), k = e.getContext('2d');
+    k.beginPath();
+    for (let i = 0; i < nx * ny; i++) k.roundRect(i % nx * w + e1, (i / nx | 0) * h + e1, w - e1 * 2, h - e1 * 2, w * .08);
+    k.save(); k.clip(); k.drawImage(img, 0, 0); k.restore();
+    if (nx < 2) { k.lineWidth = w * .006; k.strokeStyle = 'rgba(255,255,255,.28)'; k.beginPath(); k.roundRect(k.lineWidth / 2, k.lineWidth / 2, w - k.lineWidth, h - k.lineWidth, w * .08); k.stroke(); }
+    return e;
+  };
+  const paint = (k, spots, haze) => {
+    const {hero, atlas, soft: blur} = pics[tongue()], others = spots.filter(a => a.i >= 0);
+    const put = (t, img, a, more) => {
+      const cw = img.width / COLS, ch = img.height / ROWS, h = a.h * more, w = a.h * 9 / 16 + h - a.h;
+      t.drawImage(img, a.i % COLS * cw + 1, (a.i / COLS | 0) * ch + 1, cw - 2, ch - 2, a.x - w / 2, a.y - h / 2, w, h);
+    };
+    for (const a of others) put(k, atlas, a, 1);
+    if (blur && haze > 0 && others.length) {
+      const q = fog.getContext('2d'), f = fog.width / W;
+      q.setTransform(f, 0, 0, f, 0, 0); q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, W, H);
+      for (const a of others) put(q, blur, a, 1.03);
+      q.translate(W / 2, H / 2); q.scale(W / 2, H / 2);
+      const g = q.createRadialGradient(0, 0, SHARP, 0, 0, SOFT); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${haze})`);
+      q.globalCompositeOperation = 'destination-in'; q.fillStyle = g; q.fillRect(-9, -9, 18, 18);
+      k.globalCompositeOperation = 'source-atop'; k.drawImage(fog, 0, 0, W, H); k.globalCompositeOperation = 'source-over';
+    }
+    for (const a of spots) if (a.i < 0 && hero) k.drawImage(hero, a.x - a.h * 9 / 32, a.y - a.h / 2, a.h * 9 / 16, a.h);
+  };
+  const back = (k, a) => { k.globalCompositeOperation = 'destination-over'; k.fillStyle = `rgba(38,38,43,${a})`; k.fillRect(0, 0, W, H); k.globalCompositeOperation = 'source-over'; };
+  const paintWall = () => {
+    if (!pics[tongue()]?.atlas || !W) return;
+    wall = canvas(cv.width, cv.height); const k = wall.getContext('2d');
+    k.scale(D, D); paint(k, cells.map(a => ({i: a.i, x: W / 2 + a.x * far, y: H / 2 + a.y * far, h: far})), 1); back(k, 1);
+  };
+  const layText = () => {
+    const css = getComputedStyle(label), size = parseFloat(css.fontSize), track = parseFloat(css.letterSpacing) / size || 0, lead = parseFloat(css.lineHeight), words = [...label.querySelectorAll('span')].map(e => e.textContent.trim()), short = [words[0], words.slice(1).join(' ')].filter(Boolean), k = canvas(1, 1).getContext('2d');
+    const face = (q, size) => { q.font = `${css.fontWeight} ${size}px ${css.fontFamily}`; if ('letterSpacing' in q) q.letterSpacing = track * size + 'px'; q.textAlign = 'center'; q.textBaseline = 'middle'; };
+    face(k, 100);
+    const wide = a => Math.max(...a.map(s => k.measureText(s).width));
+    const tall = tongue() === 'en' && words.length > 2 && wide(short) * size / 100 > W * .92, lines = tall ? words : short;
+    scene.classList.toggle('tall', tall);
+    const write = q => lines.forEach((s, i) => q.fillText(s, 0, (i - (lines.length - 1) / 2) * lead));
+    const w = Math.ceil(wide(lines) * size / 100) + 8, h = Math.ceil(lead * lines.length) + 8, e = canvas(w, h), q = e.getContext('2d', {willReadFrequently: true});
+    q.translate(w / 2, h / 2); face(q, size); write(q);
+    const d = q.getImageData(0, 0, w, h).data, sum = new Uint32Array((w + 1) * (h + 1));
+    for (let y = 0; y < h; y++) for (let x = 0, r = 0; x < w; x++) { r += d[(y * w + x) * 4 + 3] > 240 ? 1 : 0; sum[(y + 1) * (w + 1) + x + 1] = sum[y * (w + 1) + x + 1] + r; }
+    let spot = null;
+    for (let a = Math.ceil(size * .5); a > 0 && !spot; a--) {
+      const bw = W > H ? Math.max(1, Math.round(a * W / H)) : a, bh = W > H ? a : Math.max(1, Math.round(a * H / W)); let near = 1e9;
+      for (let y = 0; y + bh <= h; y++) for (let x = Math.floor(w * .15); x + bw <= w * .85; x++) {
+        const n = w + 1, full = sum[(y + bh) * n + x + bw] - sum[y * n + x + bw] - sum[(y + bh) * n + x] + sum[y * n + x];
+        if (full === bw * bh) { const gap = Math.abs(x + bw / 2 - w / 2) + Math.abs(y + bh / 2 - h / 2); if (gap < near) { near = gap; spot = {x: x + bw / 2 - w / 2, y: y + bh / 2 - h / 2, s: Math.max(W / bw, H / bh) * 1.12}; } }
+      }
+    }
+    text = {face, write, size, spot: spot || {x: 0, y: 0, s: 80}};
+  };
+  const layout = () => {
+    W = hold.clientWidth; H = hold.clientHeight; D = Math.min(devicePixelRatio || 1, 2, 2880 / W);
+    cv.width = Math.round(W * D); cv.height = Math.round(H * D);
+    fog = canvas(Math.ceil(W / 2), Math.ceil(H / 2));
+    near = Math.min(H * .74, W * .74 * 16 / 9) * (W < 700 ? 1 : .85); far = Math.min(H / 4.4, W / 4.4 * 16 / 9);
+    cells = [];
+    const nx = Math.ceil(W / 2 / (PX * far)) + 1, ny = Math.ceil(H / 2 / (PY * far)) + 1;
+    for (let x = -nx; x <= nx; x++) for (let y = -ny; y <= ny; y++)
+      if (x || y) cells.push({x: x * PX, y: (y + (x & 1 ? .5 : 0)) * PY, i: ((x + 6 + (y + 2) * COLS) % 48 + 96) % 48});
+    cells.push({x: 0, y: 0, i: -1});
+    layText(); paintWall();
+  };
+  const draw = p => {
+    c.setTransform(D, 0, 0, D, 0, 0); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.clearRect(0, 0, W, H);
+    if (!pics[tongue()]?.atlas) return;
+    if (p < OUT) {
+      scene.classList.remove('end');
+      const t = soft(part(p, RISE + .02, OUT)), below = (1 - part(p, .02, RISE)) ** 1.5 * (H + near + 8) / 2, h = zoom(near, far * 1.15, t);
+      const away = mix(Math.max((W / 2 + near * 9 / 16) / (PX * near), (H / 2 + near) / (PY * near), 1), 1, soft(clamp(t * 2.2)));
+      paint(c, cells.map(a => ({i: a.i, x: W / 2 + a.x * h * away, y: H / 2 + a.y * h * away + (a.i < 0 ? below : 0), h}))
+        .filter(a => Math.abs(a.x - W / 2) < (W + h) / 2 && Math.abs(a.y - H / 2) < (H + h) / 2 + below), t);
+      if (t > .9) back(c, (t - .9) * 10);
+      return;
+    }
+    const m = part(p, OUT, .94), k = 1 - (1 - m) ** 1.9, s = zoom(text.spot.s, 1, k), hang = k;
+    c.save(); c.translate(W / 2 + text.spot.x * (hang - s), H / 2 + text.spot.y * (hang - s)); c.scale(s, s);
+    text.face(c, text.size); c.fillStyle = '#fff'; text.write(c); c.restore(); scene.classList.toggle('end', p > .93);
+    const white = soft(part(p, .865, .94));
+    if (white < 1) {
+      const z = mix(1.15, 1, m);
+      c.globalCompositeOperation = 'source-in'; c.drawImage(wall, W / 2 - W * z / 2, H / 2 - H * z / 2, W * z, H * z);
+      c.globalCompositeOperation = 'source-atop'; c.globalAlpha = white; c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+    }
+  };
+  const goal = () => { const r = scene.getBoundingClientRect(); return clamp(-r.top / (r.height - H) / .92); };
+  const tick = time => {
+    const to = goal(), dt = Math.min(50, time - last || 16); last = time;
+    now = now < 0 || Math.abs(to - now) < .0004 ? to : now + (to - now) * (1 - Math.exp(-dt / 80));
+    draw(now); raf = seen && now !== to ? requestAnimationFrame(tick) : 0;
+  };
+  const wake = () => { if (!raf && seen && scene.classList.contains('on')) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const refit = () => { if (!scene.classList.contains('on')) return; layout(); now = goal(); draw(now); };
+  const load = () => {
+    const l = tongue(); if (pics[l]) return; const mine = pics[l] = {};
+    const get = (name, nx, ny) => { const i = new Image(); i.onload = () => { mine[name[1]] = round(i, nx, ny); if (l !== tongue()) return; paintWall(); if (now < 0) now = goal(); if (text) draw(now); }; i.src = `assets/${name[0]}-${l}.webp?v=6`; };
+    get(['wall-0', 'hero'], 1, 1); get(['wall', 'atlas'], COLS, ROWS); get(['wall-soft', 'soft'], COLS, ROWS);
+  };
+  const mode = () => { scene.classList.toggle('on', !still.matches); refit(); };
+  mode(); still.addEventListener('change', mode);
+  new ResizeObserver(() => { if (hold.clientWidth !== W || hold.clientHeight !== H) refit(); }).observe(hold);
+  new MutationObserver(() => { if (pics.ko || pics.en) load(); refit(); }).observe(document.documentElement, {attributeFilter: ['lang']});
+  new IntersectionObserver(es => { if (es[es.length - 1].isIntersecting && !still.matches) load(); }, {rootMargin: '150% 0px'}).observe(scene);
+  new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if (seen) wake(); else if (text) { now = goal(); draw(now); } }).observe(scene);
+  addEventListener('scroll', wake, {passive: true});
+})();
+</script>
+<script>
+(() => {
+  const scene = document.querySelector('.scene.cut'), hold = scene.querySelector('.hold'), cv = scene.querySelector('canvas'), label = scene.querySelector('h2'), note = scene.querySelector('.cap'), step = scene.querySelector('.step');
+  const c = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion:reduce)');
+  if (!c || !c.roundRect || !('IntersectionObserver' in window)) return;
+  const clamp = v => Math.min(1, Math.max(0, v)), part = (v, a, b) => clamp((v - a) / (b - a)), mix = (a, b, t) => a + (b - a) * t, soft = t => t * t * (3 - 2 * t);
+  const WAVE = 'bdfhedszwzhalghbbrnrpobtolf798rvnf9cb9a9a786886776854643332112jql3fnom5qmhk94bnn6mmlblmmccmic566877thk6oqpnimhga5pne4556kj6odoflnogielnnf85775568986adcddcheilouqommgfgghkjdccdfda99888ckvsqoonrmloiffghimjighdjkfdaaaabchifdb98kqrk6sk7lnsk8rj98esl76ohdpnfeiupgooog889a8acrermkq9lqok6uhhpgrngulgagqqpnjtqlg7ni766657nmoc98joioc78sp8qske777665nnpbboja568jqlhp9laionka676gnopkqdi644544465689aefjimqnvruwzzyzzxuzvurstqzuywrvwuzyttsstsqqxvtspqvnnmijjostxutrnvursytqpuvzxxvrvxuwonqvqpoywrqsuztsppromotzzwtsvwzvsootusyuxtsrpqrnkfdddjyvyirtfkshbbabbdcddhinnslmnrnlkopollmnopmlkqnpkoklhnmmnrnomoljmolkmoqlolpmsotpoppjmgfcba979drlqo887ikmfd97978888888988mkrsmrbq9mqrmfaa8jrqqkgri9pi7b7a99977pgqhoph796harqkoodcqgje9n9aqiomb9899jieqncpnamkfab9amqjljbbrkabfl9nok9bpdqb87klbqondmri8iqj', FROM = 16, TO = 112, IN = 64, OUT = 81, START = 46, STOP = 82.5, SHAPE = 720 / 302;
+  const TIMES = [16, 20, 24, 28, 32, 36, 40, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, ...Array.from({length: 18}, (_, i) => 64 + i), 84, 88, 92, 96, 100, 104, 108];
+  const at = t => { let i = 0; while (i < 41 && TIMES[i + 1] <= t + .01) i++; return i; };
+  const tongue = () => document.documentElement.lang === 'en' ? 'en' : 'ko', pics = {};
+  let W = 0, H = 0, D = 1, g, strip, now = -1, raf = 0, last = 0, seen = false, asked = false;
+  const cell = (k, i, x, y, w, h) => k.drawImage(pics.frames, i % 7 * 720 + 1, (i / 7 | 0) * 302 + 1, 718, 300, x, y, w, h);
+  const paintStrip = () => {
+    if (!pics.frames || !W) return;
+    strip = document.createElement('canvas'); strip.width = Math.ceil((TO - FROM) * g.pps * D); strip.height = Math.ceil(g.sh * D);
+    const k = strip.getContext('2d'), w = g.sh * SHAPE; k.scale(D, D);
+    for (let x = 0; x < (TO - FROM) * g.pps; x += w) cell(k, at(FROM + (x + w / 2) / g.pps), x, 0, w - 1, g.sh);
+  };
+  const layout = () => {
+    W = hold.clientWidth; H = hold.clientHeight; D = Math.min(devicePixelRatio || 1, 2, 2880 / W);
+    cv.width = Math.round(W * D); cv.height = Math.round(H * D);
+    const small = W < 700, fit = small ? 1 : .85, pw = Math.min(W * .88, H * .42 * SHAPE, 920) * fit, ph = pw / SHAPE, sh = small ? 44 : 51, wh = Math.min(H * .17, small ? 110 : 140) * fit, gap = small ? 28 : 36, top = Math.max(116, (H + 40 - ph - sh - wh - gap - 12) / 2);
+    g = {pw, ph, sh, wh, py: top, sy: top + ph + gap, wy: top + ph + gap + sh + 12, pps: small ? 15 : Math.max(24, W / 44), bar: small ? 4 : 5, card: Math.min(H * .74, H - 216, W * .74 * 16 / 9) * fit};
+    const box = step.parentNode; g.lift = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) - box.parentNode.offsetTop - box.offsetTop - step.offsetTop;
+    paintStrip();
+  };
+  const draw = (p, come) => {
+    c.setTransform(D, 0, 0, D, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, W, H);
+    const wipe = soft(part(p, .8, .925)), short = pics[tongue()];
+    label.style.setProperty('--cut', part(wipe * W, label.offsetLeft, label.offsetLeft + label.offsetWidth)); scene.classList.toggle('end', p > .93);
+    step.style.transform = `translateY(${g.lift * (1 - soft(part(p, .865, .93)))}px)`;
+    note.style.opacity = come * (1 - part(p, .78, .82));
+    if (!pics.frames || !pics.frame || !strip) return;
+    const mid = W / 2, enter = 1 - (1 - come) ** 3, play = part(p, 0, .4), t = mix(START, STOP, play), cut = soft(part(p, .42, .49)), rest = 1 - soft(part(p, .5, .6)), rise = soft(part(p, .52, .7));
+    const look = mix(t, (IN + OUT) / 2, soft(part(p, .4, .49))), X = s => mid + (s - look) * g.pps + (1 - enter) * W * .8, part1 = cut * (W < 700 ? 10 : 22);
+    const pieces = [[FROM, IN, -part1], [IN, OUT, 0], [OUT, TO, part1]];
+    if (rest > 0) {
+      c.save(); c.globalAlpha = enter * rest; const z = mix(.96, 1, enter); c.translate(mid, g.py + g.ph / 2); c.scale(z, z);
+      c.beginPath(); c.roundRect(-g.pw / 2, -g.ph / 2, g.pw, g.ph, 14); c.clip(); cell(c, at(Math.min(t, OUT)), -g.pw / 2, -g.ph / 2, g.pw, g.ph); c.restore();
+    }
+    pieces.forEach(([a, b, dx], n) => {
+      const hot = n === 1, fade = hot ? 1 : rest * mix(1, .45, cut); if (fade <= 0) return;
+      const x0 = Math.max(X(a) + dx, -40), x1 = Math.min(X(b) + dx, W + 40); if (x1 <= x0) return;
+      if (!hot || rise <= 0) {
+        c.save(); c.beginPath(); c.roundRect(X(a) + dx, g.sy, (b - a) * g.pps, g.sh, 8 * cut); c.clip();
+        const lay = (l, r, alpha) => { if (r <= l) return; c.globalAlpha = alpha * fade * enter; const s = (l - X(a) - dx + (a - FROM) * g.pps) * D; c.drawImage(strip, s, 0, (r - l) * D, strip.height, l, g.sy, r - l, g.sh); };
+        const head = hot ? Math.min(x1, Math.max(x0, X(t))) : x0; lay(x0, head, 1); lay(head, x1, .4); c.restore();
+      }
+      const every = g.bar / g.pps * 8, first = Math.floor((a - FROM) * 8 / every), end = Math.ceil((b - FROM) * 8 / every), gone = hot ? 1 - part(rise, 0, .35) : 1;
+      c.globalAlpha = fade * enter * gone; c.fillStyle = hot ? '#ec3b63' : '#6e6e76';
+      for (const lit of hot ? [0, 1] : [0]) {
+        if (hot) c.fillStyle = lit ? '#ec3b63' : '#6e6e76'; c.beginPath();
+        for (let i = first; i < end; i++) {
+          const s = FROM + (i + .5) * every / 8, x = X(s) + dx; if (s < a || s >= b || x < -9 || x > W + 9 || (hot && lit !== +(s <= t))) continue;
+          let v = 0; for (let j = Math.floor(i * every); j < Math.max(Math.floor(i * every) + 1, (i + 1) * every); j++) v = Math.max(v, parseInt(WAVE[j] || '0', 36) / 35);
+          const h = Math.max(2, g.wh * v ** 1.8 * mix(.3, 1, soft(clamp((t - s) / 1.6 + .5)))), w = g.bar * .55;
+          c.roundRect(x - w / 2, g.wy + (g.wh - h) / 2, w, h, w / 2);
+        }
+        c.fill();
+      }
+    });
+    const line = (x, y, h, a) => { if (a <= 0) return; c.globalAlpha = a; c.fillStyle = '#fff'; c.beginPath(); c.roundRect(x - 1.25, y, 2.5, h, 1.25); c.fill(); };
+    line(mid, g.sy - 12, g.sh + g.wh + 36, enter * (1 - part(p, .4, .43)));
+    for (const e of [IN, OUT]) line(X(e) + (e === IN ? -part1 : part1) / 2, g.sy - 12, g.sh + g.wh + 36, part(p, .41, .43) * (1 - part(p, .47, .5)));
+    if (rise > 0 && wipe < 1) {
+      c.save(); if (wipe > 0) { c.beginPath(); c.rect(wipe * W, 0, W, H); c.clip(); }
+      const up = soft(part(p, .52, .62)), fold = soft(part(p, .57, .7)), sw = (OUT - IN) * g.pps, ch = g.card, cw = ch * 9 / 16;
+      const w = mix(sw, cw, fold), h = mix(mix(g.sh, Math.min(sw / SHAPE, g.ph), up), ch, fold), y = mix(g.sy + g.sh / 2, H / 2, up) - h / 2, x = mid - w / 2, band = tongue() === 'ko' ? fold : 0, ty = y + h * 538 / 1920 * band, th = h * mix(1, 1134 / 1920, band);
+      c.beginPath(); c.roundRect(x, y, w, h, mix(8, cw * .08, fold)); c.save(); c.clip(); c.globalAlpha = 1; c.fillStyle = '#000'; c.fillRect(x, y, w, h);
+      const f = pics.frame, k = Math.max(w / f.naturalWidth, th / f.naturalHeight), iw = w / k, ih = th / k;
+      c.drawImage(f, (f.naturalWidth - iw) / 2, (f.naturalHeight - ih) / 2, iw, ih, x, ty, w, th);
+      if (up < .5) { c.globalAlpha = 1 - up * 2; c.drawImage(strip, (IN - FROM) * g.pps * D, 0, sw * D, strip.height, x, y, w, h); }
+      const name = part(p, .69, .73); if (name > 0 && short) { c.globalAlpha = name; c.drawImage(short, x, y, w, h); }
+      c.restore(); c.globalAlpha = fold; c.lineWidth = Math.max(1, cw * .006); c.strokeStyle = 'rgba(255,255,255,.28)'; c.beginPath(); c.roundRect(x, y, w, h, mix(8, cw * .08, fold)); c.stroke(); c.restore();
+    }
+    if (wipe > 0 && wipe < 1) line(wipe * W, H / 2 - g.card / 2 - 16, g.card + 32, 1);
+  };
+  const goal = () => { const r = scene.getBoundingClientRect(); return r.top > 0 ? -clamp(r.top / H) : clamp(-r.top / (r.height - H) / .92); };
+  const show = v => draw(Math.max(0, v), clamp((1 + Math.min(0, v)) * 1.5 - .5));
+  const tick = time => {
+    const to = goal(), dt = Math.min(50, time - last || 16); last = time;
+    now = Math.abs(to - now) < .0004 ? to : now + (to - now) * (1 - Math.exp(-dt / 80));
+    show(now); raf = seen && now !== to ? requestAnimationFrame(tick) : 0;
+  };
+  const wake = () => { if (!raf && seen && scene.classList.contains('on')) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const refit = () => { if (!scene.classList.contains('on')) { note.style.opacity = step.style.transform = ''; return; } layout(); now = goal(); show(now); };
+  const load = () => {
+    const get = (key, src) => { if (pics[key] !== undefined) return; pics[key] = null; const i = new Image(); i.onload = () => { pics[key] = i; if (key === 'frames') paintStrip(); if (g) { now = goal(); show(now); } }; i.src = `assets/${src}.webp?v=2`; };
+    asked = true; get('frames', 'cut-frames'); get('frame', 'cut-frame'); get(tongue(), 'cut-short-' + tongue());
+  };
+  const mode = () => { scene.classList.toggle('on', !still.matches); refit(); };
+  mode(); still.addEventListener('change', mode);
+  new ResizeObserver(() => { if (hold.clientWidth !== W || hold.clientHeight !== H) refit(); }).observe(hold);
+  new MutationObserver(() => { if (asked) load(); refit(); }).observe(document.documentElement, {attributeFilter: ['lang']});
+  new IntersectionObserver(es => { if (es[es.length - 1].isIntersecting && !still.matches) load(); }, {rootMargin: '150% 0px'}).observe(scene);
+  new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if (seen) wake(); else if (g) { now = goal(); show(now); } }).observe(scene);
+  addEventListener('scroll', wake, {passive: true});
+})();
+</script>
+<script>
+(() => {
+  const scene = document.querySelector('.scene.say'), hold = scene.querySelector('.hold'), cv = scene.querySelector('canvas'), label = scene.querySelector('h2'), words = [...label.querySelectorAll('span')], note = scene.querySelector('.cap'), step = scene.querySelector('.step');
+  const c = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion:reduce)');
+  if (!c || !c.roundRect || !('IntersectionObserver' in window)) return;
+  const clamp = v => Math.min(1, Math.max(0, v)), part = (v, a, b) => clamp((v - a) / (b - a)), mix = (a, b, t) => a + (b - a) * t, soft = t => t * t * (3 - 2 * t);
+  const N = 6, FIRST = .02, EACH = .1, SWIPE = .45, ROW = .62;
+  const tongue = () => document.documentElement.lang === 'en' ? 'en' : 'ko', pics = {ko: {}, en: {}};
+  let W = 0, H = 0, D = 1, g, now = -1, raf = 0, last = 0, seen = false, asked = false;
+  const cell = (img, i, x, y, w, h) => { const k = img.naturalWidth / N; c.drawImage(img, i * k + 1, 1, k - 2, img.naturalHeight - 2, x, y, w, h); };
+  const layout = () => {
+    W = hold.clientWidth; H = hold.clientHeight; D = Math.min(devicePixelRatio || 1, 2, 2880 / W);
+    cv.width = Math.round(W * D); cv.height = Math.round(H * D);
+    const fit = W < 700 ? 1 : .85, card = Math.min(H * .74, H - 216, W * .74 * 16 / 9) * fit, nx = W < 700 ? 3 : 6, ny = N / nx, gap = W < 700 ? 10 : 18;
+    const h = Math.min(((Math.min(W * .9, 1320) * fit + gap) / nx - gap) * 16 / 9, ((H - 216 + gap) / ny - gap)), w = h * 9 / 16;
+    g = {card, h, at: i => [W / 2 + (i % nx - (nx - 1) / 2) * (w + gap), H / 2 + 12 + ((i / nx | 0) - (ny - 1) / 2) * (h + gap)]};
+    const box = step.parentNode; g.lift = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) - box.parentNode.offsetTop - box.offsetTop - step.offsetTop;
+  };
+  const short = (i, x, y, h, pop) => {
+    const {pic, text} = pics[tongue()], w = h * 9 / 16, a = c.globalAlpha; cell(pic, i, x - w / 2, y - h / 2, w, h);
+    if (!text || pop <= 0) return;
+    const z = mix(1.18, 1, 1 - (1 - pop) ** 3); c.globalAlpha = a * clamp(pop * 2.5); cell(text, i, x - w * z / 2, y - h * z / 2, w * z, h * z); c.globalAlpha = a;
+  };
+  const bend = w => tongue() === 'ko' ? 0 : w * .08;
+  const rim = (x, y, h) => { const w = h * 9 / 16; c.lineWidth = Math.max(1, w * .006); c.strokeStyle = 'rgba(255,255,255,.28)'; c.beginPath(); c.roundRect(x - w / 2, y - h / 2, w, h, bend(w)); c.stroke(); };
+  const box = (x, y, h) => { const w = h * 9 / 16; c.beginPath(); c.roundRect(x - w / 2, y - h / 2, w, h, bend(w)); c.clip(); };
+  const draw = p => {
+    c.setTransform(D, 0, 0, D, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, W, H);
+    scene.classList.toggle('end', p > .93); step.style.transform = `translateY(${g.lift * (1 - soft(part(p, .865, .93)))}px)`;
+    words.forEach((e, i) => { const t = part(p, .835 + i * .05, .87 + i * .05); e.style.opacity = clamp(t * 2.5); e.style.transform = `scale(${mix(1.3, 1, 1 - (1 - t) ** 3)})`; });
+    const out = soft(part(p, .775, .83)); note.style.opacity = 1 - out;
+    if (!pics[tongue()].pic || out >= 1) return;
+    const spread = soft(part(p, ROW, .72)), at = Math.min(N - .01, Math.max(0, (p - FIRST) / EACH)), i = Math.floor(at), go = i < N - 1 ? soft(part(at - i, 1 - SWIPE, 1)) : 0;
+    c.globalAlpha = 1 - out;
+    if (spread <= 0) {
+      const h = g.card, y = H / 2; c.save(); box(W / 2, y, h); c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
+      short(i, W / 2, y - go * h, h, i ? part(at - i, -.02, .16) : 1);
+      if (go > 0) short(i + 1, W / 2, y + (1 - go) * h, h, 0);
+      c.restore(); rim(W / 2, y, h); return;
+    }
+    const h = mix(g.card, g.h, spread) * mix(1, .94, out);
+    for (let n = 0; n < N; n++) {
+      const [tx, ty] = g.at(n), x = mix(W / 2, tx, spread), y = mix(H / 2, ty, spread);
+      c.save(); box(x, y, h); c.fillStyle = '#000'; c.fillRect(0, 0, W, H); short(n, x, y, h, 1); c.restore(); rim(x, y, h);
+    }
+  };
+  const goal = () => { const r = scene.getBoundingClientRect(); return clamp(-r.top / (r.height - H) / .92); };
+  const tick = time => {
+    const to = goal(), dt = Math.min(50, time - last || 16); last = time;
+    now = now < 0 || Math.abs(to - now) < .0004 ? to : now + (to - now) * (1 - Math.exp(-dt / 80));
+    draw(now); raf = seen && now !== to ? requestAnimationFrame(tick) : 0;
+  };
+  const wake = () => { if (!raf && seen && scene.classList.contains('on')) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const refit = () => { if (!scene.classList.contains('on')) { note.style.opacity = step.style.transform = ''; for (const e of words) e.style.opacity = e.style.transform = ''; return; } layout(); now = goal(); draw(now); };
+  const load = () => {
+    const l = tongue(), mine = pics[l]; asked = true; if (mine.asked) return; mine.asked = true;
+    for (const key of ['pic', 'text']) { const i = new Image(); i.onload = () => { mine[key] = i; if (g && l === tongue()) { now = goal(); draw(now); } }; i.src = `assets/say-${key}-${l}.webp?v=3`; }
+  };
+  const mode = () => { scene.classList.toggle('on', !still.matches); refit(); };
+  mode(); still.addEventListener('change', mode);
+  new ResizeObserver(() => { if (hold.clientWidth !== W || hold.clientHeight !== H) refit(); }).observe(hold);
+  new MutationObserver(() => { if (asked) load(); refit(); }).observe(document.documentElement, {attributeFilter: ['lang']});
+  new IntersectionObserver(es => { if (es[es.length - 1].isIntersecting && !still.matches) load(); }, {rootMargin: '150% 0px'}).observe(scene);
+  new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if (seen) wake(); else if (g) { now = goal(); draw(now); } }).observe(scene);
+  addEventListener('scroll', wake, {passive: true});
+})();
+</script>
+<script>
+(() => {
+  const scene = document.querySelector('.scene.look'), hold = scene.querySelector('.hold'), cv = scene.querySelector('canvas'), label = scene.querySelector('h2'), note = scene.querySelector('.cap'), step = scene.querySelector('.step');
+  const c = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion:reduce)');
+  if (!c || !c.roundRect || !('IntersectionObserver' in window)) return;
+  const clamp = v => Math.min(1, Math.max(0, v)), part = (v, a, b) => clamp((v - a) / (b - a)), mix = (a, b, t) => a + (b - a) * t, soft = t => t * t * (3 - 2 * t);
+  const N = 6, ME = 2, WRONG = -.21, GAP = .24, START = .16;
+  const SAY = {
+    ko: {bugs: ['자막이 얼굴을 가림', '첫 장면이 늦게 시작'], ok: '고침', items: ['오탈자', '빠진 말', '이름·숫자 대조', '겹친 자막', '버튼에 가린 자막', '얼굴 잘림', '검은 화면', '그 밖에도 더']},
+    en: {bugs: ['Caption covers the faces', 'First shot starts late'], ok: 'Fixed', items: ['Typos', 'Missing words', 'Names and numbers', 'Doubled captions', 'Captions behind buttons', 'Cropped faces', 'Black frames', 'And more']}};
+  const tongue = () => document.documentElement.lang === 'en' ? 'en' : 'ko', pics = {ko: {}, en: {}}, family = getComputedStyle(document.body).fontFamily;
+  let W = 0, H = 0, D = 1, g, now = -1, raf = 0, last = 0, seen = false, asked = false;
+  const layout = () => {
+    W = hold.clientWidth; H = hold.clientHeight; D = Math.min(devicePixelRatio || 1, 2, 2880 / W);
+    cv.width = Math.round(W * D); cv.height = Math.round(H * D);
+    const small = W < 700, side = W >= 1000, fit = small ? 1 : .85, card = Math.min(H * .74, H - (side ? 216 : 280), W * .74 * 16 / 9) * fit;
+    const size = side ? 22 : small ? 14 : 18, pitch = side ? Math.min(54, card / 9) : 32, lh = side ? card : Math.min(card, H - 116 - pitch * 4 - 76), lw = lh * 9 / 16, wide = lw + 72 + 250;
+    g = {card, side, size, pitch, lh, lx: side ? W / 2 - wide / 2 + lw / 2 : W / 2, ly: side ? H / 2 : 116 + lh / 2};
+    const half = Math.min(W / 2 - 14, 210);
+    g.item = i => side ? [W / 2 - wide / 2 + lw + 72, H / 2 + (i - 3.5) * pitch] : [W / 2 + (i < 4 ? -half : small ? -4 : 20), 116 + lh + 36 + i % 4 * pitch];
+    const box = step.parentNode; g.lift = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) - box.parentNode.offsetTop - box.offsetTop - step.offsetTop;
+  };
+  const cell = (img, i, x, y, h, a = 0, b = 1, dy = 0) => { const k = img.naturalWidth / N, q = img.naturalHeight, w = h * 9 / 16; c.drawImage(img, i * k + 1, a * q + 1, k - 2, (b - a) * q - 2, x - w / 2, y + (a - .5 + dy) * h, w, (b - a) * h); };
+  const shape = (x, y, h) => { const w = h * 9 / 16; c.beginPath(); c.roundRect(x - w / 2, y - h / 2, w, h, tongue() === 'ko' ? 0 : w * .08); };
+  const rim = (x, y, h) => { c.lineWidth = Math.max(1, h * .0034); c.strokeStyle = 'rgba(255,255,255,.28)'; shape(x, y, h); c.stroke(); };
+  const write = (s, x, y, size, align = 'left', color = '#f6f6f8') => { c.font = `600 ${size}px ${family}`; c.textAlign = align; c.textBaseline = 'middle'; c.fillStyle = color; c.fillText(s, x, y); };
+  const check = (x, y, r, t) => {
+    c.lineWidth = 1.5; c.strokeStyle = '#55555c'; c.beginPath(); c.arc(x, y, r, 0, 7); c.stroke(); if (t <= 0) return;
+    const a = c.globalAlpha, z = r * mix(.5, 1, 1 - (1 - t) ** 3); c.globalAlpha = a * clamp(t * 2); c.fillStyle = '#ec3b63'; c.beginPath(); c.arc(x, y, z, 0, 7); c.fill();
+    c.lineWidth = r * .2; c.lineCap = c.lineJoin = 'round'; c.strokeStyle = '#000'; c.beginPath(); c.moveTo(x - z * .42, y + z * .03); c.lineTo(x - z * .1, y + z * .34); c.lineTo(x + z * .45, y - z * .32); c.stroke(); c.globalAlpha = a;
+  };
+  const BAND = .74, pads = [0, 1, 2, 3, 4].map(() => document.createElement('canvas').getContext('2d'));
+  const glass = (x, y, r, zoom, dark) => {
+    const R = Math.ceil(r * D) + 2, S = R * 2, [shot, ...rest] = pads, ready = r > 3;
+    if (ready) {
+      for (const k of pads) { if (k.canvas.width !== S) k.canvas.width = k.canvas.height = S; k.setTransform(1, 0, 0, 1, 0, 0); k.globalCompositeOperation = 'source-over'; }
+      shot.fillStyle = '#000'; shot.fillRect(0, 0, S, S); shot.drawImage(cv, Math.round(R - x * D), Math.round(R - y * D));
+    }
+    c.globalAlpha = 1; c.fillStyle = `rgba(0,0,0,${dark})`; c.fillRect(0, 0, W, H); if (!ready) return;
+    const rings = Math.max(8, Math.min(28, Math.round(r * (1 - BAND) / 1.6)));
+    [['#f00', 1.12], ['#0ff', .86]].forEach(([tint, bend], n) => {
+      const a = rest[n * 2], b = rest[n * 2 + 1];
+      a.drawImage(shot.canvas, 0, 0); a.globalCompositeOperation = 'multiply'; a.fillStyle = tint; a.fillRect(0, 0, S, S);
+      b.clearRect(0, 0, S, S); b.fillStyle = b.createPattern(a.canvas, 'repeat');
+      for (let i = rings; i >= 0; i--) {
+        const e = i / rings, at = BAND + (1 - BAND) * e, from = (at - .13 * bend * e * e) / zoom, m = at / from;
+        b.setTransform(m, 0, 0, m, R, R); b.translate(-R, -R); b.beginPath(); b.arc(R, R, r * D * from, 0, 7); b.fill();
+      }
+    });
+    const f = c.createRadialGradient(x, y + r * .1, r * .85, x, y + r * .1, r * 1.22); f.addColorStop(0, 'rgba(0,0,0,.6)'); f.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = f; c.beginPath(); c.arc(x, y + r * .1, r * 1.22, 0, 7); c.fill();
+    const w = S / D; c.drawImage(rest[1].canvas, x - w / 2, y - w / 2, w, w); c.globalCompositeOperation = 'lighter'; c.drawImage(rest[3].canvas, x - w / 2, y - w / 2, w, w); c.globalCompositeOperation = 'source-over';
+    const d = r * .72, sheen = (x0, y0, x1, y1, stops) => { const k = c.createLinearGradient(x + x0 * d, y + y0 * d, x + x1 * d, y + y1 * d); stops.forEach(([o, v]) => k.addColorStop(o, v)); return k; };
+    const rimshade = c.createRadialGradient(x, y, r * .86, x, y, r); rimshade.addColorStop(0, 'rgba(0,0,0,0)'); rimshade.addColorStop(1, 'rgba(0,0,0,.34)'); c.fillStyle = rimshade; c.beginPath(); c.arc(x, y, r + 1.5, 0, 7); c.fill();
+    c.save(); c.beginPath(); c.arc(x, y, r, 0, 7); c.clip();
+    c.fillStyle = sheen(-1, -1, 1, 1, [[0, 'rgba(255,255,255,.1)'], [.45, 'rgba(255,255,255,.015)'], [1, 'rgba(255,255,255,.05)']]); c.fillRect(x - r, y - r, r * 2, r * 2);
+    for (const side of [1, -1]) {
+      const u = x + side * r * .12, v = y + side * r * .12, k = c.createRadialGradient(u, v, r, u, v, r * 1.17); k.addColorStop(0, 'rgba(255,255,255,0)'); k.addColorStop(1, `rgba(255,255,255,${side > 0 ? .5 : .34})`); c.fillStyle = k; c.fillRect(x - r, y - r, r * 2, r * 2);
+    }
+    c.restore();
+    c.lineWidth = Math.max(2, r * .03); c.strokeStyle = sheen(1, -1, -1, 1, [[0, 'rgba(255,92,130,.34)'], [.3, 'rgba(255,92,130,0)'], [.7, 'rgba(255,140,90,0)'], [1, 'rgba(255,140,90,.26)']]); c.beginPath(); c.arc(x, y, r - c.lineWidth / 2, 0, 7); c.stroke();
+    c.lineWidth = 1.25; c.strokeStyle = sheen(-1, -1, 1, 1, [[0, 'rgba(255,255,255,.75)'], [.05, 'rgba(255,255,255,.3)'], [.12, 'rgba(255,255,255,0)'], [.88, 'rgba(255,255,255,0)'], [.95, 'rgba(255,255,255,.2)'], [1, 'rgba(255,255,255,.5)']]); c.beginPath(); c.arc(x, y, r - .7, 0, 7); c.stroke();
+  };
+  const draw = p => {
+    c.setTransform(D, 0, 0, D, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, W, H);
+    const l = tongue(), {pic, text} = pics[l], say = SAY[l], out = soft(part(p, .895, .925)), show = soft(part(p, .905, .95));
+    scene.classList.toggle('end', p > .945); step.style.transform = `translateY(${g.lift * (1 - soft(part(p, .89, .945)))}px)`;
+    label.style.setProperty('--light', show * (Math.hypot(label.offsetWidth, label.offsetHeight) / 2 + 20) + 'px'); note.style.opacity = 1 - out;
+    if (!pic || !text || out >= 1) return;
+    const all = 1 - out, list = soft(part(p, .73, .79));
+    const x = mix(W / 2, g.lx, list), y = mix(H / 2, g.ly, list), h = mix(g.card, g.lh, list), w = h * 9 / 16;
+    const move = WRONG * (1 - soft(part(p, .43, .48))), late = 1 - soft(part(p, .635, .69)), blank = soft(part(p, .53, .57)) * late;
+    c.save(); c.globalAlpha = all; shape(x, y, h); c.save(); c.clip(); c.fillStyle = '#000'; c.fillRect(x - w, y - h, w * 2, h * 2);
+    c.globalAlpha = all * (1 - blank); cell(pic, ME, x, y, h); cell(text, ME, x, y, h, .62, .85, move); c.globalAlpha = all; cell(text, ME, x, y, h, 0, .28); c.restore(); rim(x, y, h); c.restore();
+    const by = y + h / 2 + 20, strip = part(p, .5, .55) * (1 - part(p, .72, .75));
+    if (strip > 0) {
+      const cut = w * GAP * late; c.globalAlpha = strip; c.fillStyle = '#4a4a51'; c.beginPath(); c.roundRect(x - w / 2, by - 3, w, 6, 3); c.fill();
+      c.fillStyle = '#ec3b63'; c.beginPath(); c.roundRect(x - w / 2 + cut, by - 3, w - cut, 6, 3); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.roundRect(x - w / 2 - 1.5, by - 10, 3, 20, 1.5); c.fill();
+    }
+    const face = l === 'ko' ? .02 : -.05, bar = .5 + 20 / h, dark = part(p, .19, .25) * (1 - part(p, .71, .76)) * .8;
+    if (dark > 0) {
+      const way = [[.19, -.02, -.12, 0, 1], [.25, -.1, -.3, .17, 1.35], [.31, .11, -.18, .17, 1.35], [.36, 0, face, .27, 1.2], [.43, 0, face, .27, 1.2], [.48, 0, face + .09, .3, 1.12], [.53, 0, face + .09, .3, 1.12], [.58, g.side ? -.19 : -.165, bar, g.side ? .13 : .055, 1.4], [.71, g.side ? -.19 : -.165, bar, g.side ? .13 : .055, 1.4], [.76, g.side ? -.19 : -.165, bar, 0, 1]];
+      let i = 0; while (i < way.length - 2 && way[i + 1][0] <= p) i++;
+      const t = soft(part(p, way[i][0], way[i + 1][0])), [u, v, q, zoom] = [1, 2, 3, 4].map(n => mix(way[i][n], way[i + 1][n], t)), lx = x + u * h, ly = y + v * h, r = q * h;
+      glass(lx, ly, r, zoom, dark);
+      [[.36, .48, .53], [.585, .69, .73]].forEach(([from, fixed, to], n) => {
+        const a = part(p, from, from + .03) * (1 - part(p, to - .015, to + .005)), ok = part(p, fixed, fixed + .02); if (a <= 0) return;
+        c.globalAlpha = a;
+        if (g.side) {
+          const tx = x + w / 2 + 64; c.lineWidth = 1.5; c.strokeStyle = 'rgba(255,255,255,.6)'; const sx = n ? x + w / 2 + 10 : lx + r; c.beginPath(); c.moveTo(sx, ly); c.lineTo(mix(sx, tx - 14, a), ly); c.stroke();
+          write(say.bugs[n], tx, ly, 26); if (ok > 0) { c.globalAlpha = a * ok; check(tx + 11, ly + 40, 11, ok); write(say.ok, tx + 32, ly + 41, 20, 'left', '#ec3b63'); }
+        } else {
+          const ty = by + 38; write(say.bugs[n], W / 2, ty, 19, 'center');
+          if (ok > 0) { c.globalAlpha = a * ok; c.font = `600 16px ${family}`; const half = (c.measureText(say.ok).width + 24) / 2; check(W / 2 - half + 8, ty + 27, 8, ok); write(say.ok, W / 2 - half + 24, ty + 28, 16, 'left', '#ec3b63'); }
+        }
+      });
+    }
+    if (list > 0) say.items.forEach((s, i) => {
+      const [ix, iy] = g.item(i), t = part(p, .775 + i * .0125, .795 + i * .0125), r = g.size * .5; c.globalAlpha = list * all; check(ix + r, iy, r, t);
+      c.globalAlpha = list * all * mix(.4, 1, t); write(s, ix + r * 2 + g.size * .55, iy + 1, g.size);
+    });
+  };
+  const goal = () => { const r = scene.getBoundingClientRect(); return mix(START, 1, clamp(-r.top / (r.height - H) / .92)); };
+  const tick = time => {
+    const to = goal(), dt = Math.min(50, time - last || 16); last = time;
+    now = now < 0 || Math.abs(to - now) < .0004 ? to : now + (to - now) * (1 - Math.exp(-dt / 80));
+    draw(now); raf = seen && now !== to ? requestAnimationFrame(tick) : 0;
+  };
+  const wake = () => { if (!raf && seen && scene.classList.contains('on')) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const refit = () => { if (!scene.classList.contains('on')) { note.style.opacity = step.style.transform = ''; return; } layout(); now = goal(); draw(now); };
+  const load = () => {
+    const l = tongue(), mine = pics[l]; asked = true; if (mine.asked) return; mine.asked = true;
+    for (const key of ['pic', 'text']) { const i = new Image(); i.onload = () => { mine[key] = i; if (g && l === tongue()) { now = goal(); draw(now); } }; i.src = `assets/say-${key}-${l}.webp?v=3`; }
+  };
+  const mode = () => { scene.classList.toggle('on', !still.matches); refit(); };
+  mode(); still.addEventListener('change', mode);
+  new ResizeObserver(() => { if (hold.clientWidth !== W || hold.clientHeight !== H) refit(); }).observe(hold);
+  new MutationObserver(() => { if (asked) load(); refit(); }).observe(document.documentElement, {attributeFilter: ['lang']});
+  new IntersectionObserver(es => { if (es[es.length - 1].isIntersecting && !still.matches) load(); }, {rootMargin: '150% 0px'}).observe(scene);
+  new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if (seen) wake(); else if (g) { now = goal(); draw(now); } }).observe(scene);
+  addEventListener('scroll', wake, {passive: true});
+})();
+</script>
+<script>
+(() => {
+  const steps = [...document.querySelectorAll('.step')], scenes = steps.map(e => e.closest('.scene')), clamp = v => Math.min(1, Math.max(0, v));
+  if (steps.length !== 3 || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  let raf = 0, was = -1;
+  const paint = () => {
+    raf = 0; const H = innerHeight, y = e => e.getBoundingClientRect().top;
+    const leave = i => { const b = scenes[i].getBoundingClientRect(); return b.bottom - H - (b.height - H) * .06; };
+    const fill = (from, to) => clamp(-from / (to - from));
+    const p = +(fill(leave(0), y(scenes[1])) + fill(leave(1), y(scenes[2]))).toFixed(3);
+    if (p === was) return; was = p; const on = Math.floor(p + .001);
+    for (const s of steps) [...s.children].forEach((e, i) => { e.className = i < on ? 'past' : i === on ? 'now' : 'next'; if (i) e.style.setProperty('--fill', clamp(p - i + 1) * 100 + '%'); });
+  };
+  const wake = () => { raf ||= requestAnimationFrame(paint); };
+  addEventListener('scroll', wake, {passive: true}); addEventListener('resize', wake); addEventListener('load', wake); wake();
+})();
+</script>
+<script>
+document.querySelectorAll('.unfold').forEach(d => {
+  const box = d.querySelector('.in'); let play = null;
+  d.querySelector('summary').addEventListener('click', e => {
+    if (!box.animate || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    e.preventDefault(); const open = !d.open || d.classList.contains('shut'), from = d.open ? box.offsetHeight : 0, dim = d.open ? getComputedStyle(box).opacity : 0;
+    if (play) play.cancel(); d.open = true; d.classList.toggle('shut', !open); box.classList.add('go');
+    play = box.animate({height: [from + 'px', (open ? box.scrollHeight : 0) + 'px'], opacity: [dim, open ? 1 : 0]}, {duration: open ? 700 : 450, easing: 'cubic-bezier(.3,0,.1,1)'});
+    play.onfinish = () => { play = null; box.classList.remove('go'); if (!open) d.open = false; d.classList.remove('shut'); };
+  });
+});
+</script>
+<script>
+(() => {
+  const turn = document.querySelector('.turn'), still = matchMedia('(prefers-reduced-motion:reduce)'); if (!turn) return;
+  const one = q => turn.querySelector(q), all = q => [...turn.querySelectorAll(q)], stick = one('.stick'), plate = one('.plate'), score = one('.score'), book = one('.book'), sum = one('.sum86 b'), mark = one('.book .n');
+  const rows = all('.score li').map(e => { const n = e.querySelector('em').firstChild; return {n, max: +n.data, rail: e.querySelector('i'), bar: e.querySelector('i b')}; }), days = all('.days button'), sw = one('.sw'), texts = [...all('.score li>span,.score em'), one('.sum86>span')], news = all('.book .name,.book .sw,.book .of'), thumb = one('.thumb');
+  const clamp = v => Math.min(1, Math.max(0, v)), part = (v, a, b) => clamp((v - a) / (b - a)), soft = t => t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t;
+  const make = c => { const e = document.createElement('i'); e.className = c; e.setAttribute('aria-hidden', 'true'); stick.append(e); return e; }, bits = rows.map(() => make('bit')), num = make('num'); num.textContent = '100';
+  let g = null, now = 0, raf = 0;
+  let held = false, on = false, timer = 0;
+  const state = v => { held = true; on = v; turn.classList.toggle('off', !v); sw.setAttribute('aria-checked', v); days.forEach(e => e.disabled = !v); turn.style.setProperty('--lit', v ? 1 : 0); };
+  const press = v => { turn.classList.add('live'); clearTimeout(timer); timer = setTimeout(() => turn.classList.remove('live'), 300); state(v); };
+  sw.addEventListener('click', () => press(!on));
+  const pick = d => { days.forEach(e => { e.setAttribute('aria-checked', e === d); e.tabIndex = e === d ? 0 : -1; }); press(true); };
+  days.forEach((e, i) => { e.addEventListener('click', () => pick(e)); e.addEventListener('keydown', v => {
+    const n = {ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i + 4, ArrowUp: i + 4, Home: 0, End: 4}[v.key]; if (n === undefined || v.metaKey || v.ctrlKey || v.altKey) return;
+    v.preventDefault(); const d = days[n % 5]; pick(d); d.focus({preventScroll: true}); }); });
+  book.addEventListener('focusin', () => { if (g && now < 1.05) scrollTo({top: scrollY + turn.getBoundingClientRect().top + innerHeight * 1.3}); });
+  const fill = t => { let total = 0; rows.forEach((r, i) => { const v = 1 - (1 - part(t, i * .11, i * .11 + .56)) ** 3; total += r.max * v; r.n.data = Math.round(r.max * v); r.bar.style.width = v * 100 + '%'; }); sum.textContent = Math.round(total); };
+  const draw = d => {
+    fill(part(d, -.4, .3));
+    const m = part(d, .5, 1.05), lit = soft(part(d, 1.1, 1.25)), move = soft(part(m, .1, .8)), mid = m > 0 && m < 1;
+    plate.style.height = mix(g.h0, g.h1, move) + 'px';
+    texts.forEach(e => e.style.opacity = 1 - part(m, 0, .3)); rows.forEach(r => r.rail.style.opacity = m ? 0 : 1); sum.style.opacity = m ? 0 : 1; score.style.pointerEvents = m ? 'none' : '';
+    news.forEach(e => e.style.opacity = part(m, .65, 1)); thumb.style.opacity = part(m, .4, .8); thumb.style.transform = `scale(${mix(.9, 1, soft(part(m, .4, .9)))})`;
+    days.forEach(e => { e.style.background = m === 1 ? '' : 'none'; e.firstChild.style.opacity = part(m, .7, 1); }); mark.style.opacity = m === 1 ? 1 : 0;
+    bits.forEach((e, i) => { e.style.display = mid ? 'block' : 'none'; if (!mid) return; const t = soft(part(m, .08 + i * .05, .62 + i * .05)), [a, b] = g.bits[i], v = a.map((x, k) => mix(x, b[k], t)); e.style.cssText += `;left:${v[0]}px;top:${v[1]}px;width:${v[2]}px;height:${v[3]}px;border-radius:${mix(4, 12, t)}px;background:rgb(${mix(236, 28, t)},${mix(59, 28, t)},${mix(99, 31, t)})`; });
+    num.style.display = mid ? 'block' : 'none'; num.style.transform = `translate(${mix(g.n[0], g.n[2], move)}px,${mix(g.n[1], g.n[3], move)}px) scale(${mix(1, g.k, move)})`;
+    turn.style.setProperty('--show', part(m, .7, 1)); book.style.pointerEvents = m === 1 ? '' : 'none';
+    if (!held) { if (lit === 1) state(true); else turn.style.setProperty('--lit', lit); }
+  };
+  const place = () => -turn.getBoundingClientRect().top / innerHeight;
+  const tick = () => { raf = 0; if (!g) return; const to = Math.min(1.5, Math.max(-.6, place())), gap = to - now; now = Math.abs(gap) < .002 ? to : now + gap * .22; draw(now); if (now !== to) raf = requestAnimationFrame(tick); };
+  const wake = () => { if (g && !raf) raf = requestAnimationFrame(tick); };
+  const layout = () => {
+    const run = !still.matches && innerHeight >= 560; turn.classList.toggle('on', run); turn.parentNode.style.marginTop = '';
+    [score, book, sum, mark, thumb, ...texts, ...news, ...days, ...days.map(e => e.firstChild), ...rows.map(r => r.rail)].forEach(e => e.style.cssText = ''); fill(1); turn.style.removeProperty('--show'); g = null;
+    if (!run) { if (!held) state(true); return; }
+    if (!held) sw.setAttribute('aria-checked', false);
+    const o = stick.getBoundingClientRect(), box = e => { const r = e.getBoundingClientRect(); return [r.left - o.left, r.top - o.top, r.width, r.height]; }, a = box(sum), b = box(mark), big = parseFloat(getComputedStyle(sum).fontSize), k = parseFloat(getComputedStyle(mark).fontSize) / big;
+    g = {h0: score.offsetHeight, h1: book.offsetHeight, k, n: [a[0], a[1], b[0], b[1] + (b[3] - big * k) / 2], bits: rows.map((r, i) => [box(r.rail), box(days[i])])};
+    num.style.fontSize = big + 'px'; sum.style.minWidth = a[2] + 'px';
+    if (document.querySelector('.scene.look.on')) turn.parentNode.style.marginTop = -(innerHeight * .2 + box(score)[1]) + 'px';
+    now = Math.min(1.5, Math.max(-.6, place())); draw(now);
+  };
+  let wide = 0, tall = 0; const resize = () => { if (innerWidth === wide && Math.abs(innerHeight - tall) < 120) return; wide = innerWidth; tall = innerHeight; layout(); };
+  addEventListener('scroll', wake, {passive: true}); addEventListener('resize', resize); still.addEventListener('change', layout); addEventListener('load', layout);
+  new MutationObserver(() => requestAnimationFrame(layout)).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']}); document.fonts?.ready.then(layout); resize();
+})();
+</script>
+<script>
+(() => {
+  const rise = document.querySelector('.rise'), top = document.getElementById('top'), still = matchMedia('(prefers-reduced-motion:reduce)');
+  let raf = 0, was = -1, end = 1;
+  const fit = () => { rise.classList.toggle('go', !still.matches); rise.style.setProperty('--hang', Math.min(0, innerHeight - top.offsetHeight) + 'px'); end = Math.max(1, document.getElementById('course').offsetTop); was = -1; wake(); };
+  const set = () => { raf = 0; const k = still.matches ? 0 : Math.round(Math.min(1, Math.max(0, scrollY / end)) * 500) / 500; if (k !== was) { was = k; rise.style.setProperty('--k', k); rise.classList.toggle('over', k === 1); } };
+  const wake = () => { raf ||= requestAnimationFrame(set); };
+  addEventListener('scroll', wake, {passive: true}); addEventListener('resize', fit); addEventListener('load', fit); still.addEventListener('change', fit); fit();
 })();
 </script>
 </body>

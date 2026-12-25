@@ -1,6 +1,4 @@
 <!DOCTYPE html>
-<!-- 가격 안내. 요금표(스튜디오 세 가지)와 스튜디오·마스터 클래스 비교. 한국어는 태그 안, 영어는 같은 태그의 data-en 에 있다.
-     스튜디오 주 5편·마스터 클래스 가격을 바꾸면 how.html 의 #price 도 함께 고칠 것 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -12,8 +10,6 @@
 <meta name="darkreader-lock">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <script>
-/* 늘 맨 위에서 시작: 새로고침·뒤로 가기 때 브라우저가 예전 스크롤 위치를 되살리는 것을 막고, 주소에 남은 #… 을 지운다.
-   열린 뒤에는 되돌려, 각주를 보고 뒤로 가면 읽던 자리로 간다. 세 페이지(index·how·price) 함께 고칠 것 */
 (h => {
   h.scrollRestoration = 'manual';
   if (location.hash) try { h.replaceState(null, '', location.pathname + location.search); } catch (e) {}
@@ -23,11 +19,11 @@
 })(history);
 </script>
 <style>
-/* 강조 파랑은 #0A8FFF(--pop). 흰색과의 대비가 3.3:1 이라, 작은 흰 글씨를 얹는 면과 흰 바탕의 작은 글씨에는 같은 색조의 진한 파랑(--blue, 4.7:1)을 쓴다 */
 :root{--lime:#d1fe17;--blue:#0074d6;--pop:#0a8fff;--soft:#a3a3aa;--card:#1c1c1f;color-scheme:only light}
 @media(color-gamut:p3){:root{--lime:color(display-p3 .83 1 .05)}}
 *{box-sizing:border-box;margin:0}
-html{background:#000;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+html{background:#000;--bar:44px;scroll-padding-top:calc(var(--bar) + 16px);-webkit-text-size-adjust:100%}
+@media(max-width:639px){html{--bar:48px}}
 body{background:#000;color:#f6f6f8;font:400 1.1875rem/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Malgun Gothic",Roboto,"Noto Sans KR",sans-serif;letter-spacing:-.012em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
 :focus-visible{outline:3px solid var(--pop);outline-offset:4px;border-radius:6px}
 .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 24px}
@@ -42,76 +38,83 @@ h1,h2{font-size:clamp(2.25rem,9vw,4.25rem)}
 .btn{display:inline-block;background:var(--blue);color:#fff;font-weight:600;font-size:1.0625rem;text-decoration:none;padding:13px 26px;border-radius:99px;margin-top:32px}
 #top{padding:104px 0 72px}
 @media(min-width:800px){#top{padding:128px 0 96px}section{padding:96px 0}}
-@media(prefers-reduced-motion:no-preference){/* both 로 두면 끝난 뒤에도 header 에 투명도 애니메이션이 남아 메뉴 바의 흐림이 뒤 화면을 못 잡는다 */header,main{animation:in .7s .05s ease-out backwards}}
+@media(prefers-reduced-motion:no-preference){header,main{animation:in .7s .05s ease-out backwards}}
 @keyframes in{from{opacity:0}}
 .big{margin:16px auto 0;max-width:22em;font-size:clamp(1.5rem,5.8vw,2.5rem);line-height:1.25;font-weight:600;letter-spacing:-.03em;color:var(--soft);text-wrap:balance}
-/* 요금 세 칸: 이름·대상 → 가격 → 신청 버튼 → 편수 → 포함 목록. 넓은 화면은 subgrid 로 다섯 줄의 높이를 맞춘다.
-   플러스(.rec)는 파랑, 프로(.pro)는 라임이 위에서 번지고 스타터는 무채색. 테두리·배지·버튼은 칸 색(--c)을 따른다.
-   플러스·프로는 칸보다 밝은 테두리(--edge)가 늘 보이고, 고른 칸은 바깥에 고리가 하나 더 생긴다(그림자라 크기가 그대로). 편당 가격 비교는 반올림 전 값으로: 12,417 → 9,950(−20%) → 8,893(−28%) */
-.plans{list-style:none;padding:0;margin-top:48px;display:grid;gap:16px;text-align:left}
-.plan{--c:#d2d2d8;--on:#000;position:relative;display:grid;align-content:start;background:var(--card);border-radius:28px;padding:26px 22px 24px;box-shadow:inset 0 0 0 1px #2e2e33;cursor:pointer;transition:box-shadow .2s}
-.rec{--c:#5cb8ff;background:linear-gradient(180deg,#0b62b8 0,#0e4a88 16%,#143253 36%,rgba(28,28,31,0) 66%) var(--card)}
-.pro{--c:var(--lime);background:linear-gradient(180deg,rgba(209,254,23,.27) 0,rgba(209,254,23,.17) 16%,rgba(209,254,23,.07) 36%,rgba(209,254,23,0) 62%) var(--card)}
-.rec{--edge:#8fd0ff}.pro{--edge:#eeff7a}
-:is(.rec,.pro){box-shadow:inset 0 0 0 2px var(--edge)}
-.plan:has(input:checked){box-shadow:inset 0 0 0 2px var(--edge,var(--c))}
-.plan:has(input:focus-visible){outline:3px solid var(--pop);outline-offset:4px}
+.term{display:flex;align-items:center;gap:0 10px;width:fit-content;margin:48px 0 0 auto;padding:0 20px;background:#0c0c0e;border-radius:99px;box-shadow:inset 0 0 0 1px #202024;font-size:.875rem;font-weight:600;line-height:20px;color:var(--soft);white-space:nowrap}
+.term>span{padding:12px 0;cursor:pointer;transition:color .2s}
+.term:has([aria-checked=false])>[data-term=month],.term:has([aria-checked=true])>[data-term=year]{color:#f6f6f8}
+.term small{font-size:inherit;color:var(--lime)}
+.term button{position:relative;flex:none;width:36px;height:20px;padding:0;border:0;border-radius:99px;background:#4a4a50;cursor:pointer;transition:background-color .2s}
+.term button::before{content:"";position:absolute;inset:-12px -4px}
+.term button::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.term button[aria-checked=true]{background:var(--pop)}
+.term button[aria-checked=true]::after{transform:translateX(16px)}
+.term button:focus-visible{border-radius:99px}
+@media(prefers-reduced-motion:reduce){.term *,.term button::after{transition:none}}
+#top>.wrap{max-width:1248px}
+.plans{--f:36px;--t:14px;--pad:16px;list-style:none;padding:0;margin-top:28px;display:grid;gap:52px;text-align:left}
+.plan{--c:#e4e4e9;--sub:#a3a3ab;--line:#8a8a92;--bg:radial-gradient(90% 60% at 60% 108%,#3c3c44,transparent),linear-gradient(180deg,#26262a,#1d1d20);position:relative;display:grid;align-content:start;cursor:pointer}
+.rec{--c:#5cb8ff;--sub:#d4eaff;--line:#2f9bff;--fill:var(--blue);--on:#fff;--bg:radial-gradient(75% 85% at 68% -4%,#58b6ff 0,rgba(66,168,255,.72) 34%,transparent),linear-gradient(180deg,#1c80e4 0,#0c60ba 48%,#0a4c98 100%)}
+.pro{--c:var(--lime);--sub:#f0fbbd;--line:#b4dc14;--fill:var(--lime);--on:#000;--bg:radial-gradient(75% 85% at 74% -4%,#d6fb3c 0,rgba(196,236,40,.72) 34%,transparent),linear-gradient(180deg,#83a011 0,#5e760f 48%,#4f650d 100%)}
+.head{position:relative;isolation:isolate;display:flex;flex-direction:column;padding:calc(var(--f)*.5) var(--pad) 14px}
+.head::before,.head::after{content:"";position:absolute;z-index:-1;pointer-events:none}
+.head::before{inset:0;border-radius:28px;background:var(--bg);-webkit-mask:linear-gradient(#000 34%,transparent 78%);mask:linear-gradient(#000 34%,transparent 78%)}
+.head::after{z-index:-2;inset:-24px;padding:24px;border-radius:52px;background:var(--bg);background-origin:content-box;background-clip:content-box;filter:blur(6px);-webkit-mask:linear-gradient(transparent 14%,#000 40%);mask:linear-gradient(transparent 14%,#000 40%)}
+.plans .plan{border:1px solid rgba(255,255,255,.16);border-radius:36px;padding:8px 8px 20px}
+.plan:has(input:focus-visible) .head{outline:3px solid var(--pop);outline-offset:4px;border-radius:28px}
 .sr,.plan input{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.name{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.name label{font-size:1.75rem;font-weight:700;line-height:1.2;letter-spacing:-.035em;white-space:nowrap;cursor:pointer}
-.tag{flex:none;background:var(--c);color:var(--on);border-radius:99px;padding:3px 11px;font-size:.8125rem;font-weight:700;line-height:1.4}
-.week{margin-top:6px;font-size:1.125rem;font-weight:600;line-height:1.4}
-.who{margin-top:2px;font-size:1rem;line-height:1.4;color:var(--soft)}
-.cost{margin-top:24px;font-variant-numeric:tabular-nums}
-.cost p{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
-.cost b{font-size:2.375rem;line-height:1.15;letter-spacing:-.045em;white-space:nowrap}
-.cost s{font-size:1.0625rem;color:var(--soft);white-space:nowrap}
-.cost small{display:block;margin-top:6px;font-size:.875rem;color:var(--soft)}
-.rec :is(.who,.cost s,.cost small){color:#cfe0f3}
-.pro :is(.who,.cost s,.cost small){color:#dde3c6}
-.plans .apply{--tint:#3a3a3f;--tint-on:#46464c;--rim:.3;display:flex;align-items:center;justify-content:center;gap:6px 10px;margin-top:22px;padding:13px 12px;min-height:56px;border-radius:18px;line-height:1.3;white-space:nowrap}
-.plans .rec .apply{--tint:var(--blue);--tint-on:#0a7de0;--rim:.72}
-.plans .pro .apply{--tint:var(--lime);--tint-on:var(--lime);color:#000}
-.pro .apply::before{display:none}
-.off{position:relative;z-index:1;display:inline-flex;align-items:center;background:#fff;color:#0b0b0c;border-radius:99px;padding:3px 9px;font-size:.75rem;font-weight:700;letter-spacing:-.02em;line-height:1.35}
-.off i{width:1px;height:10px;margin:0 6px;background:currentColor;opacity:.4}
-.pro .off{background:#000;color:var(--lime)}
-.count,.has{margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.13)}
-.count>b{display:block;font-size:1.1875rem;line-height:1.35}
+.name{display:flex;align-items:center;gap:10px}
+.name label{font-size:var(--f);font-weight:600;line-height:1.15;letter-spacing:.01em;white-space:nowrap;cursor:pointer}
+.tag{flex:none;background:rgba(0,0,0,.24);color:#fff;border-radius:99px;padding:.3em .85em;font-size:calc(var(--t)*.86);font-weight:600;line-height:1.4}
+.week{margin-top:6px;font-size:var(--t);font-weight:500;line-height:1.4;color:var(--sub)}
+.cost{display:flex;align-items:baseline;gap:0 calc(var(--f)*.15);margin:calc(var(--f)*.62) 0 calc(var(--f)*.3);white-space:nowrap}
+.cost :is(b,s){font-size:var(--f);font-weight:600;line-height:1.15;letter-spacing:-.01em}
+.cost s{color:var(--sub);opacity:.6;text-decoration-thickness:.07em}.cost s:empty{display:none}
+.cost span{font-size:var(--t);font-weight:500;letter-spacing:-.01em;color:var(--sub)}
+.plans .plan .apply{display:flex;align-items:center;justify-content:center;gap:.6em;margin-top:auto;padding:0 8px;min-height:3.14em;border-radius:.9em;background:#fff;box-shadow:inset 0 -7px 8px -5px rgba(0,0,0,.2);color:#0b0b0d;font-size:var(--t);line-height:1.4;white-space:nowrap;-webkit-backdrop-filter:none;backdrop-filter:none}
+.plans .apply::before{display:none}
+.save{display:flex;align-items:center;background:var(--fill);color:var(--on);border-radius:99px;padding:.2em .7em;font-size:.857em;letter-spacing:-.02em}.save:has(:empty){display:none}
+.save b{font-weight:inherit}.save b::after{content:"";display:inline-block;width:1px;height:.7em;margin:0 .5em;background:currentColor;opacity:.5}
+.total{margin-top:9px;font-size:.8125rem;line-height:18px;color:var(--sub);text-align:center}
+.count,.has{padding:20px var(--pad) 0}
+.count{padding-top:24px}
+.has{margin-top:24px;border-top:1px solid #242428}
 .plan ul{list-style:none;padding:0}
-.count li{position:relative;margin-left:5px;padding:7px 0 0 22px;font-size:1rem;line-height:1.4;color:#c9c9cf}
-.count li::before{content:"";position:absolute;left:0;top:0;width:13px;height:18px;border:solid #63636b;border-width:0 0 1.5px 1.5px;border-bottom-left-radius:6px}
-.count li:not(:last-child)::after{content:"";position:absolute;left:0;top:0;bottom:0;width:1.5px;background:#63636b}
-.per b{display:block;font-size:1.1875rem;line-height:1.3;color:#f6f6f8}
-.per em{display:block;margin-top:2px;font-style:normal;font-size:.9375rem;font-weight:600;color:var(--c)}
-.has h3{font-size:.875rem;font-weight:600;line-height:1.4;color:var(--soft)}
-.has ul+h3{margin-top:20px}
-.has li{display:flex;gap:10px;margin-top:10px;font-size:1rem;line-height:1.4}
+.count>b{display:block;font-size:calc(var(--t) + 2px);line-height:1.4;color:var(--c)}
+.count li{position:relative;margin-left:5px;padding:10px 0 0 22px;font-size:var(--t);line-height:1.5;color:#b4b4bb}
+.count li::before{content:"";position:absolute;left:0;top:0;width:13px;height:22px;border:solid var(--line);border-width:0 0 1.5px 1.5px;border-bottom-left-radius:6px}
+.count li:not(:last-child)::after{content:"";position:absolute;left:0;top:0;bottom:0;width:1.5px;background:var(--line)}
+.per b{display:block;font-size:var(--t);line-height:1.5;color:#f6f6f8}
+.per em{display:block;font-style:normal;font-size:var(--t);font-weight:600;line-height:1.5;color:var(--c)}
+.has h3{font-size:var(--t);font-weight:500;line-height:1.4;color:#8f8f97}
+.has ul+h3{margin:24px calc(var(--pad)*-1) 0;padding:20px var(--pad) 0;border-top:1px solid #242428}
+.has li{display:flex;gap:12px;margin-top:12px;font-size:var(--t);line-height:1.5}
 .has li i{flex:none;width:18px;height:18px;margin-top:2px;background:var(--c);-webkit-mask:var(--m) center/18px no-repeat;mask:var(--m) center/18px no-repeat;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 9.5l3.7 3.7 7.3-8'/%3E%3C/svg%3E")}
 .has .no{color:#929299}
 .has .no i{background:#7d7d85;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 5l8 8M13 5l-8 8'/%3E%3C/svg%3E")}
 #top .btn[data-mail=sample]{margin-top:36px}
 @media(min-width:800px){
- .plans{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px;margin-top:56px}
- .plan{grid-row:span 5;grid-template-rows:subgrid;padding:30px 28px 32px}
+ .plans{--f:clamp(25px,3.2vw,40px);--t:clamp(14px,1.28vw,16px);--pad:clamp(14px,1.6vw,20px);grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(16px,2.4vw,32px)}
+ .plan{grid-row:span 3;grid-template-rows:subgrid}
 }
-@media(min-width:800px) and (max-width:1119px){
- .plans{column-gap:14px}.plan{padding:26px 20px}
- .cost b{font-size:2rem}
- .name label{font-size:1.5rem}.name{gap:6px}.tag{padding:3px 8px;font-size:.75rem}
- .plans .apply{flex-direction:column}
+@media(min-width:800px) and (max-width:1100px){.cost span{font-size:.8125rem}}
+@media(min-width:800px) and (max-width:959px){
+ .cost{flex-wrap:wrap}.plans .plan .apply{flex-direction:column;gap:2px;padding:7px 6px}
 }
-@media(max-width:374px){.plan{padding:24px 18px}.cost b{font-size:2.125rem}.plans .apply{flex-direction:column}}
-/* 나에게 맞는 쪽: 두 칸은 같은 폭·같은 크기. 행마다 유리한 칸(.edge)만 흰 글자에 파란 점과 짧은 말(.why)을 붙이고 다른 칸(.dim)은 회색. 항목 이름은 두 칸 위 가운데에 놓여 휴대폰에서도 나란히 비교된다 */
-/* 각주: 본문 위첨자와 번호로 이어진다. 가장 작은 글자지만 13px, 검정 위 대비 6:1 이상 */
+.plan{grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px) and (max-width:1247px){.plans{--f:clamp(25px,2.7vw,34px);--t:14px;--pad:14px}.cost{flex-wrap:wrap}.cost span{font-size:.75rem}.plans .plan .apply{gap:.4em;padding:0 4px}.save{padding:.2em .5em}}
+@media(min-width:1248px){.plans{--f:36px}.cost span{font-size:.875rem}}
+@media(max-width:429px){.plans{--f:31px;--pad:14px}.cost{flex-wrap:wrap}.cost span{font-size:.8125rem}.plans .plan .apply{gap:.4em;padding:0 6px}.save{padding:.2em .5em;font-size:.75rem}}
+@media(max-width:374px){.term{gap:0 7px;padding:0 12px;font-size:.75rem}.plans{--f:29px;--pad:14px}.cost span{font-size:.75rem}.plans .plan .apply{gap:5px;padding:0 4px}.save{padding:.2em .5em;font-size:.6875rem}}
 sup{position:relative;top:-.6em;margin-left:.1em;font-size:.6em;font-weight:400;letter-spacing:0;line-height:0;vertical-align:baseline;white-space:nowrap}
 :is(h1,h2) sup{top:-1.45em;font-size:.32em;font-weight:500}
 sup a{color:inherit;text-decoration:none}
 sup a:hover{text-decoration:underline}
-/* 환불·해지 안내 */
 #refund{padding-top:24px;text-align:left}
 #refund .wrap{max-width:968px}
 #refund h2{font-size:1.5rem;letter-spacing:-.025em;line-height:1.25}
+#refund .first{margin-top:10px;font-size:.9375rem;color:var(--soft)}
 .terms{display:grid;gap:32px;margin-top:24px}
 .terms h3{padding-bottom:12px;font-size:1rem;line-height:1.4;font-weight:600}
 .terms ul{list-style:none;padding:0}
@@ -139,7 +142,6 @@ sup a:hover{text-decoration:underline}
 .fit .dim{color:var(--soft)}
 .fit .why{display:block;margin-top:6px;font-size:.9375rem;font-weight:600;color:var(--pop)}
 .fit .why::before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:currentColor;vertical-align:.1em}
-/* 받는 양: 타일 1개 = 영상 1편. 스튜디오는 주 5편×52주=260개를 빠짐없이 깐다(가로 26×세로 10, 휴대폰 20×13). 마스터 클래스 칸은 비워 둔다. 칸 크기(--w,--h)와 개수를 곱한 폭·높이라 잘리는 타일이 없다 */
 .fit .got td{padding-bottom:10px}
 .fit .tiles td{padding-top:4px}
 .fit .key{font-size:.8125rem}
@@ -150,7 +152,6 @@ sup a:hover{text-decoration:underline}
 .fit tfoot td{padding-top:14px}
 .fit .btn{margin-top:0;padding:13px 16px;white-space:nowrap}
 @media(min-width:800px){.fit{margin-top:72px}.fit .btn{padding:13px 26px}}
-/* 파란 리퀴드 글라스 버튼(플랫): 비치는 파랑 한 겹, 뒤는 흐리게, 가장자리 바로 안쪽만 빛이 꺾인 듯 밝다. 세 페이지(index·how·price) 함께 고칠 것 */
 .btn{--tint:rgba(0,98,186,.88);--tint-on:rgba(0,90,172,.88);--rim:.72;position:relative;line-height:26px;background:var(--tint);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
  -webkit-tap-highlight-color:transparent;transition:transform .5s cubic-bezier(.25,1.35,.45,1),background-color .25s}
 body .btn{--tint:rgba(8,128,236,.88);--tint-on:rgba(10,132,242,.88)}
@@ -160,34 +161,32 @@ body .btn{--tint:rgba(8,128,236,.88);--tint-on:rgba(10,132,242,.88)}
 .btn:active{transform:scale(.965);transition-duration:.12s}
 @media(prefers-reduced-transparency:reduce){.btn{background:var(--blue);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){.btn{transition:none}.btn:active{transform:none}}
-/* 맨 위 메뉴 바: 어디서나 비치는 회색 유리 + 흰 글씨. .night 는 어두운 구간 위에 있을 때(밝은 구간에서는 흰 글씨가 읽히게 유리를 조금 더 짙게). 흐림은 ::before 에 둔다(header 에 직접 걸면 전체 화면 메뉴가 바 안에 갇힌다). 세 페이지(index·how·price) 함께 고칠 것 */
-.bar{--ink:#fff;--dim:rgba(255,255,255,.82);--glass:rgba(30,30,32,.8);--solid:#1e1e20;--tile:#2c2c2f;--tile-on:#38383c;--line:rgba(255,255,255,.2);position:fixed;left:0;right:0;top:0;z-index:50;height:56px;color:var(--ink);transition:color .25s}
+.bar{--ink:#fff;--dim:rgba(255,255,255,.82);--glass:rgba(30,30,32,.8);--solid:#161616;--tile:#2c2c2f;--tile-on:#38383c;--line:rgba(255,255,255,.2);position:fixed;left:0;right:0;top:0;z-index:50;height:var(--bar);color:var(--ink);transition:color .25s}
 .bar.night{--glass:rgba(30,30,32,.72)}
 .bar::before{content:"";position:absolute;inset:0;background:var(--glass);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);transition:background-color .25s,border-color .25s}
-.bar .wrap{position:relative;display:flex;align-items:center;height:56px}
+.bar .wrap{position:relative;display:flex;align-items:center;height:var(--bar)}
 .bar .brand{flex:none;display:flex;align-items:center;gap:9px;height:44px;margin-left:-8px;padding:0 8px;font-size:1.3125rem;font-weight:700;letter-spacing:-.025em;color:var(--ink);text-decoration:none;white-space:nowrap}
-.bar .brand img{display:block;width:30px;height:30px}
+.bar .brand img{display:block;width:24px;height:24px}
 .menu{display:flex;align-items:center;flex:1;margin-left:20px}
 .menu ul{display:flex;gap:28px;list-style:none;padding:0}
-.menu li a{display:block;padding:10px 0;font-size:.8125rem;font-weight:400;line-height:24px;color:var(--dim);text-decoration:none;white-space:nowrap}
+.menu li a{display:block;padding:10px 0;font-size:.75rem;letter-spacing:-.01em;font-weight:400;line-height:24px;color:var(--dim);text-decoration:none;white-space:nowrap}
 .menu li a:hover,.menu li a[aria-current]{color:var(--ink)}
 .menu li a[aria-current]{font-weight:500}
 .menu .lang{margin:0 12px 0 auto}
-.menu .lang button{color:var(--dim);font-size:.8125rem;white-space:nowrap}
+.menu .lang button{color:var(--dim);font-size:.75rem;letter-spacing:-.01em;white-space:nowrap}
 .menu .lang button[aria-pressed=true]{color:var(--ink);font-weight:500}
-.bar .btn{--tint:rgba(8,128,236,.88);--tint-on:rgba(10,132,242,.88);flex:none;margin:0;padding:4px 13px;font-size:.8125rem;line-height:20px;white-space:nowrap}
-.bar .btn::after{content:"";position:absolute;inset:-8px 0}
+.bar .btn{--tint:#0074d6;--tint-on:#0068c2;-webkit-backdrop-filter:none;backdrop-filter:none;flex:none;margin:0;padding:2px 11px;font-size:.75rem;line-height:20px;white-space:nowrap}
+.bar .btn::after{content:"";position:absolute;inset:-10px 0}
 .bar :focus-visible{outline-color:#fff}
 .burger{display:none;position:relative;width:44px;height:44px;margin:0 -10px 0 8px;padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .burger i{position:absolute;left:12px;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s}
 .burger i:nth-child(1){top:17px}.burger i:nth-child(2){top:25px}
 .open .burger i:nth-child(1){transform:translateY(4px) rotate(45deg)}
 .open .burger i:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
-@media(max-width:799px){
+@media(max-width:639px){
  .burger{display:block}
  .bar .btn{margin-left:auto}
- .menu{position:fixed;left:0;right:0;top:56px;bottom:0;margin:0;padding:20px 24px 32px;flex-direction:column;align-items:stretch;background:var(--solid);overflow-y:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
- /* 보임은 곧바로: 늦으면 첫 항목에 포커스가 가지 않는다 */
+ .menu{position:fixed;left:0;right:0;top:var(--bar);bottom:0;margin:0;padding:20px 24px 32px;flex-direction:column;align-items:stretch;background:var(--solid);overflow-y:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
  .open .menu{visibility:visible;opacity:1;transition:opacity .2s}
  .open.bar::before{background:var(--solid)}
  .menu ul{display:block}
@@ -200,21 +199,38 @@ body .btn{--tint:rgba(8,128,236,.88);--tint-on:rgba(10,132,242,.88)}
 }
 @media(prefers-reduced-transparency:reduce){.bar::before{background:var(--solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){.bar,.bar::before,.menu,.burger i{transition:none}}
-/* '상품' 펼침: 넓은 화면은 바(.bar::before)가 그대로 아래로 늘어나고, '상품' 글자 아래에 두 항목이 세로로 나온다. 휴대폰은 전체 화면 메뉴 안에 바로 늘어놓는다 */
-.drop{font:inherit;font-size:.8125rem;line-height:24px;display:block;padding:10px 0;border:0;background:none;color:var(--dim);white-space:nowrap;cursor:pointer}
+.drop{font:inherit;font-size:.75rem;letter-spacing:-.01em;line-height:24px;display:block;padding:10px 0;border:0;background:none;color:var(--dim);white-space:nowrap;cursor:pointer}
 .drop:hover,.drop.on,.drop[aria-expanded=true]{color:var(--ink)}
 .drop.on{font-weight:500}
 .group{display:none}
-@media(min-width:800px){
- .prod{position:relative}
- .bar::before{transition:bottom .28s cubic-bezier(.3,0,.2,1),background-color .25s,border-color .25s}
- .bar:has(.drop[aria-expanded=true])::before{bottom:-112px;background:var(--solid)}
- .pair{position:absolute;left:0;top:50px;z-index:1;visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .16s,transform .28s,visibility .16s}
- .drop[aria-expanded=true]~.pair{visibility:visible;opacity:1;transform:none;transition:opacity .24s .06s,transform .28s cubic-bezier(.3,0,.2,1)}
- /* 늘어난 바 전체에서 마우스가 머물 수 있게 하는 투명한 자리 */
- .prod:has(.drop[aria-expanded=true])::after{content:"";position:fixed;left:0;right:0;top:50px;height:118px}
+.bar::before{left:-2px;right:-2px}
+@media(min-width:640px){
+ .bar::before{transition:bottom .32s cubic-bezier(.4,0,.6,1) .09s,background-color .25s,border-color .25s}
+ .bar:has(.drop[aria-expanded=true])::before{bottom:-198px;background:var(--solid);border-color:transparent;transition:bottom .4s cubic-bezier(.4,0,.6,1),background-color .2s,border-color .1s}
+ .bar::after{content:"";position:fixed;inset:-2px;z-index:-1;visibility:hidden;opacity:0;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);transition:opacity .32s cubic-bezier(.4,0,.6,1) .09s,visibility 0s .41s}
+ .bar:not(.night)::after{background:rgba(232,232,237,.4)}
+ .bar:has(.drop[aria-expanded=true])::after{visibility:visible;opacity:1;transition:opacity .4s cubic-bezier(.4,0,.6,1)}
+ .bar .group,.pair{position:absolute;left:24px;z-index:1;visibility:hidden;transition:visibility 0s .14s}
+ .bar .group{display:block;top:calc(var(--bar) + 34px);font-size:.75rem;line-height:16px;color:#86868b}
+ .bar:not(.night) .group{color:#6e6e73}
+ .pair{top:calc(var(--bar) + 58px)}
+ .bar .menu .pair a{padding:4px 0;font-size:1.5rem;line-height:29px;font-weight:600;letter-spacing:-.02em;color:#e8e8ed}
+ .bar:not(.night) .menu .pair a{color:#333336}
+ .bar .menu .pair a:hover{color:#fff}.bar:not(.night) .menu .pair a:hover{color:#000}
+ .bar .group,.pair a{opacity:0;transform:translateY(-8px)}
+ .pair a{transition:opacity .14s,transform .14s,color .2s}
+ .bar .group{transition:opacity .14s,transform .14s,visibility 0s .14s}
+ .drop[aria-expanded=true]~.pair{visibility:visible;transition:none}
+ .bar .drop[aria-expanded=true]~.group{visibility:visible;opacity:1;transform:none;transition:opacity .32s cubic-bezier(.4,0,.6,1) .12s,transform .32s cubic-bezier(.4,0,.6,1) .12s}
+ .drop[aria-expanded=true]~.pair a{opacity:1;transform:none;transition:opacity .32s cubic-bezier(.4,0,.6,1) .18s,transform .32s cubic-bezier(.4,0,.6,1) .18s,color .2s}
+ .drop[aria-expanded=true]~.pair a+a{transition-delay:.21s,.21s,0s}
+ .prod:has(.drop[aria-expanded=true])::after{content:"";position:fixed;left:0;right:0;top:calc(var(--bar) - 6px);height:204px}
 }
-@media(max-width:799px){
+@media(min-width:640px) and (prefers-reduced-motion:reduce){.bar::before,.bar::after,.bar .group,.pair,.pair a{transition:none!important}.bar .group,.pair a{transform:none}}
+@media(prefers-reduced-transparency:reduce){.bar::after{-webkit-backdrop-filter:none;backdrop-filter:none}}
+.bar:not(.night){--solid:#fafafc}
+.bar:not(.night) :focus-visible{outline-color:var(--blue)}
+@media(max-width:639px){
  .drop{display:none}
  .group{display:block;padding:16px 0 8px;font-size:.9375rem;color:var(--dim)}
  .menu .pair a{padding:10px 0}
@@ -226,20 +242,128 @@ sup a{font-size:.6875rem}
 sup i{font-style:normal;font-size:.6875rem}
 :is(h1,h2,.rest,.ai) sup{font-size:1em;top:-.66em}
 :is(h1,h2,.rest,.ai) sup a{font-size:.75rem}
-/* 초록 10% 이하: 상단 버튼과 작은 표시만. 파랑은 원래 분량 */
-/* 상단 버튼은 유리 효과 없이 평평한 라임. 세 페이지 함께 고칠 것 */
-.bar .btn,.bar .btn:hover{background:var(--lime);color:#000;font-weight:700;-webkit-backdrop-filter:none;backdrop-filter:none}
-.bar .btn::before{display:none}
-/* 넓은 화면: 메뉴바의 글자와 버튼을 회색 바의 아래쪽에 맞춘다 */
-@media(min-width:800px){
- .bar .wrap{align-items:flex-end}
- .bar .wrap>*{margin-bottom:6px}
- .bar .menu{align-items:flex-end}
- .bar .brand{height:30px;line-height:30px}
- .bar .menu li a,.bar .drop{padding:6px 0 0;line-height:30px}
- .bar .lang button{min-height:30px;padding:0 10px;line-height:30px}
- .bar .btn{margin-bottom:7px}
+.bar .brand span{display:none}
+@media(max-width:799px){
+ :root{--t1:calc(.9375rem + 3vw);--t2:calc(.875rem + 2.8vw);--tx:calc(.8125rem + .7vw)}
+ body{font-size:calc(.875rem + .45vw)}
+ h1{font-size:var(--t1)}h2,:lang(en) #price h2{font-size:var(--t2)}
+ .lead{margin-top:10px;font-size:var(--tx)}
+ .btn{padding:7px 16px;font-size:.9375rem;line-height:22px}
+ .fold>summary{min-height:48px;padding:11px 4px;font-size:1rem}
+ .fold>.in{padding-bottom:20px}
+ .folds{margin-top:36px}
+ section{padding:56px 0}#top{padding:88px 0 56px}
+ .big{margin-top:8px;font-size:calc(.8125rem + 1vw)}
+ .btn{margin-top:20px}#top .btn[data-mail=sample]{margin-top:24px}
+ .term{margin-top:24px;font-size:.8125rem}
+ .plans{margin-top:18px}
+ .fit{margin-top:32px;font-size:.9375rem}
+ .fit :is(th,td){padding-left:6px;padding-right:6px}
+ .fit thead th{padding-bottom:22px}.fit thead b{margin-top:4px;font-size:calc(.75rem + 1.7vw)}
+ .fit .k th{padding-top:14px;font-size:.9375rem}.fit .v td{padding-top:4px;padding-bottom:15px}
+ .fit .btn{margin-top:0;padding:7px 12px}
+ #refund h2{font-size:1.125rem}.terms{gap:24px;margin-top:16px}.terms h3{padding-bottom:9px;font-size:.9375rem}.terms li{padding:9px 0}
+ sup a,sup i{font-size:.75rem}
 }
+@media(max-width:639px){
+ .bar .btn{padding:2px 10px;font-size:.75rem;line-height:20px}
+ .bar .btn::after{inset:-10px 0}
+ .bar.open:not(.night){--ink:#333336;--dim:rgba(17,17,19,.72)}
+ .open.bar::before{border-color:transparent}
+ .open .brand,.open.bar .btn{visibility:hidden}
+ .menu{padding:4px 7.9vw max(12px,env(safe-area-inset-bottom))}
+ .menu .group{display:none}
+ .menu li+li{border-top:0}
+ .menu .pair{padding:0}
+ .menu li a,.menu .pair a,.menu li a[aria-current]{display:flex;align-items:center;min-height:max(36px,7.5vw);padding:0;font-size:clamp(1.0625rem,4.5vw,1.75rem);line-height:1.2;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+ .menu .lang{margin:auto 0 0 -10px;padding-top:24px}
+ .menu .lang button{font-size:.8125rem}
+}
+.bar .wrap{max-width:1024px}
+:root{--red:#ec3b63}
+.buy{--g:24px;margin-top:56px;text-align:left}
+.side{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+.side h2{font-size:1.375rem;font-weight:600;letter-spacing:-.025em;line-height:1.3}
+.buy .term{margin:0;padding:0 14px;font-size:.75rem;gap:0 8px}
+.buy .plans,.mbox{--f:18px;--n:30px;--t:13px;--pad:14px;margin-top:16px}
+.buy .plans{gap:20px}
+.buy .plan,.mbox{border:1px solid rgba(255,255,255,.16);border-radius:26px;padding:6px 6px 20px}
+.mbox{--sub:#fff4f3;--c:var(--red);--bg:radial-gradient(75% 85% at 78% -4%,#d81f55 0,rgba(184,12,62,.72) 34%,transparent),linear-gradient(180deg,#9a0430 0,#8b0029 48%,#700021 100%)}
+.buy .head{padding:16px var(--pad) 12px}
+.buy .head::before{border-radius:20px}.buy .head::after{inset:-16px;padding:16px;border-radius:36px;filter:blur(4px)}
+.buy .plan:has(input:focus-visible) .head{border-radius:20px}
+.buy .name{min-height:24px;gap:8px}.buy .name :is(label,b){font-size:var(--f);font-weight:600;line-height:24px;letter-spacing:-.015em}
+.buy .tag{padding:0 8px;font-size:.75rem;line-height:20px}
+.buy .week{margin-top:2px;line-height:20px}
+.buy .cost{flex-wrap:wrap;gap:0 8px;margin:18px 0 16px}
+.buy .cost>b{font-size:var(--n);line-height:36px;letter-spacing:-.04em}
+.buy .cost>s{order:1;font-size:.8125rem;font-weight:500;line-height:20px;opacity:1}
+.buy .cost>span{order:2;flex-basis:100%;font-size:.75rem;line-height:18px}
+.plans .plan .apply,.mbox .apply{min-height:40px;margin-top:0;padding:0 6px;border-radius:12px;font-size:var(--t)}
+.buy .total,.buy .save{margin-top:0;font-size:.75rem;line-height:18px;text-align:center}.buy .total{margin-top:10px}
+.buy .save{display:block;padding:0;background:none;color:#fff;font-weight:600;letter-spacing:0;white-space:nowrap}.buy .save:has(:empty){display:none}
+.buy .count{padding-top:16px}.buy .has{margin-top:18px;padding-top:16px}.buy .has ul+h3{margin-top:18px;padding-top:16px}
+.buy .count>b{font-size:.875rem;line-height:20px}
+.buy .count li{margin-left:4px;padding:8px 0 0 18px}.buy .count li::before{width:11px;height:18px}
+.buy .has li{gap:8px;margin-top:10px}.buy .has li i{width:15px;height:15px;-webkit-mask-size:15px;mask-size:15px}
+#top .studio>.btn{display:block;width:fit-content;margin:32px auto 0}
+.mc{margin-top:48px;padding-top:36px;border-top:1px solid rgba(255,255,255,.8)}
+.mbox .apply{display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:inset 0 -7px 8px -5px rgba(0,0,0,.2);color:#0b0b0d;line-height:1.4;-webkit-backdrop-filter:none;backdrop-filter:none}
+.mbox .apply::before{display:none}
+.buy .cost>.apart{order:1;flex-basis:auto;font-size:.8125rem;line-height:20px}.buy .apart :is(span,s){font-size:inherit;font-weight:500;opacity:1}
+.mbox .cost .life{color:#fff;font-weight:600}.mbox .cost .life span{font-size:inherit;font-weight:inherit;color:inherit}
+.each{display:flex;flex-direction:column;padding:16px var(--pad) 0}
+.each h3{font-size:.875rem;font-weight:600;line-height:20px;color:var(--c)}
+.each ul{list-style:none;padding:0;margin-top:8px}
+.each li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #242428;font-size:var(--t);line-height:1.5}
+.each li:first-child{border-top:0}
+.each li:not(.sumup){align-items:center;min-height:52px}
+.each li>div{min-width:0}.each li>div :is(span,b){display:block}
+.each .btn{flex:none;margin:0;padding:0 13px;background:rgba(255,255,255,.13);box-shadow:none;font-size:.75rem;line-height:30px;white-space:nowrap;-webkit-backdrop-filter:none;backdrop-filter:none}
+.each .btn::before{display:none}.each .btn::after{content:"";position:absolute;inset:-7px 0}
+@media(hover:hover){.each .btn:hover{background:rgba(255,255,255,.22)}}
+.each li b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.each .sumup,.each .sumup b{color:var(--soft)}
+.each p{margin-top:auto;padding-top:14px;font-size:.75rem;line-height:18px;color:var(--soft)}
+.buy sup,.buy sup a{font-size:.75rem}.buy sup{top:-.35em}
+@media(max-width:959px){.buy{margin-top:28px}.mbox,.mc .side{max-width:480px;margin-inline:auto}}
+@media(max-width:429px){.side{gap:6px}.side h2{font-size:1.25rem}.buy .term{padding:0 11px;gap:0 6px;letter-spacing:-.01em}}
+@media(max-width:799px){.buy .plans,.studio .side{max-width:480px;margin-inline:auto}.buy .plans,.mbox{--f:20px;--n:34px;--t:14px;--pad:16px}.buy .cost>b{line-height:40px}.plans .plan .apply,.mbox .apply{min-height:44px}}
+@media(min-width:800px){.buy .plans{gap:0 clamp(10px,1.4vw,18px)}.buy .total{min-height:18px}.buy .plans .head,.buy .mbox .head{padding-bottom:12px}}
+@media(min-width:960px){
+ .buy{--g:clamp(16px,2.2vw,32px);display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:repeat(5,auto)}
+ .studio{grid-row:1/span 5;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;padding-right:var(--g)}
+ .buy .plans{grid-row:span 3;grid-template-rows:subgrid}
+ .mc{grid-row:1/span 4;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;margin:0;padding:0 0 0 var(--g);border-top:0;border-left:1px solid rgba(255,255,255,.8)}
+ .mbox{grid-row:span 3;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid}.each{grid-row:span 2}.each ul{flex:1;display:flex;flex-direction:column}.each li{flex:1;align-items:center}.each p{margin-top:0;border-top:1px solid #242428}
+}
+@media(min-width:960px) and (max-width:1199px){.buy .plans,.mbox{--n:25px;--t:12px;--pad:10px}.buy .cost{gap:0 5px}.buy .cost>s{font-size:.75rem}.buy .name{gap:6px}.buy .tag{padding:0 6px}}
+.mbox .bonus{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.3);color:#fff;font-size:.8125rem;line-height:1.5;text-align:center}.bonus>*{display:block}.bonus b{font-size:.9375rem;font-weight:600}.bonus i{display:inline-block;margin-right:.3em;padding:0 8px;border-radius:99px;background:#fff;color:#8b0029;font-size:.75rem;font-style:normal;line-height:1.6;vertical-align:.08em}
+.fit .inf{color:#f6f6f8;vertical-align:middle}.inf .glow{position:relative;display:block;width:min(100%,212px);margin:0 auto 14px;color:var(--red)}.inf svg{display:block;width:100%;overflow:visible}
+.inf .halo{position:absolute;inset:0;pointer-events:none;filter:blur(7px);opacity:.85}.inf .halo.far{filter:blur(24px);opacity:.8;animation:breathe 5.6s ease-in-out infinite alternate;will-change:opacity}.inf .glow svg:last-child{position:relative}
+@keyframes breathe{from{opacity:.5}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.inf .halo.far{animation:none}}.inf b{font-size:1.1em;font-weight:600}
+.mbox .name sup{margin-left:-5px}
+.buy .plans,.mbox{margin-top:12px}.buy .plan,.mbox{padding-bottom:14px}
+.buy .plans .head,.buy .mbox .head{padding:12px var(--pad) 10px}
+.buy .name{min-height:22px}.buy .name :is(label,b){line-height:22px}.buy .week{margin-top:0;line-height:18px}
+.buy .cost{margin:8px 0 10px}.buy .cost>b{line-height:34px}.buy .cost>span{line-height:16px}
+.buy .total,.buy .save{line-height:16px}.buy .total{margin-top:7px;min-height:16px}
+.plans .save{margin:5px -8px 0;padding:3px 4px;border-radius:99px;background:rgba(0,0,0,.34);color:#a9d7ff;letter-spacing:-.02em}.pro .save{color:var(--lime)}
+.buy .count{display:flex;flex-wrap:wrap;align-items:baseline;align-content:start;gap:0 8px;padding-top:12px}.buy .count>b{line-height:20px}
+.buy .count ul{display:contents}.buy .count li{margin:0;padding:0;font-size:.75rem;line-height:18px}.buy .count li::before,.buy .count li::after{display:none!important}
+.buy .count .per{flex-basis:100%;margin-top:2px}.buy .per :is(b,em){font-size:var(--t);line-height:18px}
+.buy .has,.buy .has ul+h3{margin-top:12px;padding-top:11px}.buy .has h3{font-size:.75rem;line-height:16px}
+.buy .has li{margin-top:5px;line-height:18px}.buy .has li i{margin-top:1px}
+.each{padding-top:12px}.each h3{font-size:.8125rem;line-height:18px}.each ul{margin-top:2px}
+.each .bonus{margin:0 0 11px;padding:0 0 11px;border:0;border-bottom:1px solid #242428;color:var(--soft);font-size:.75rem;line-height:16px;text-align:left}.each .bonus b{margin-bottom:3px;color:#f6f6f8;font-size:var(--t);line-height:18px}
+.each li,.each li:not(.sumup){align-items:center;min-height:44px;padding:0;gap:10px;line-height:18px}.each li.sumup{min-height:34px}
+.each li>div{flex:1;display:flex;justify-content:space-between;gap:0 8px}
+.each .btn{padding:0 11px;line-height:26px}.each .btn::after{inset:-9px 0}
+.each p:last-child{padding-top:8px;line-height:16px}
+@media(max-width:799px){.buy .cost>b{line-height:38px}}
+@media(min-width:960px) and (pointer:fine){.each li:not(.sumup){min-height:34px}.each .btn::after{inset:-4px 0}.each li.sumup{min-height:30px}}
+@media(min-width:800px) and (max-width:1339px){.buy:has(.term [aria-checked=false]) .plans .save{border-radius:12px}.buy:has(.term [aria-checked=false]) .save b{display:block}.buy:has(.term [aria-checked=false]) .save b::after{display:none}}
 </style>
 </head>
 <body>
@@ -251,7 +375,7 @@ sup i{font-style:normal;font-size:.6875rem}
         <button class="drop" type="button" aria-expanded="false" aria-controls="products" data-en="Product">상품</button>
         <span class="group" data-en="Product">상품</span>
         <div class="pair" id="products">
-          <a data-page="index.html" href="index.html" data-en="Studio">스튜디오</a>
+          <a data-page="studio.html" href="studio.html" data-en="Studio">스튜디오</a>
           <a data-page="how.html" href="how.html" data-en="Masterclass">마스터 클래스</a>
         </div>
       </li>
@@ -267,22 +391,28 @@ sup i{font-style:normal;font-size:.6875rem}
 </div></header>
 <main>
 <section id="top"><div class="wrap">
-  <h1 data-en="Dynamic price range.">맞춤 요금.</h1>
+  <h1 data-en="Plans that fit.">맞춤 요금.</h1>
   <p class="big" data-en="Exactly as much as you need.">필요한 만큼, 딱&nbsp;맞게.</p>
-  <p class="lead" data-en="Launch pricing. Start&nbsp;after you see your free sample.">지금은 런칭 특가. 시작은&nbsp;무료&nbsp;샘플을 보신 뒤에.</p>
-  <div><ul class="plans" aria-label="요금제 선택" data-en-label="Choose a plan">
+  <p class="lead" data-en="Launch pricing. Start&nbsp;after you see your free sample.">지금은 출시 가격. 시작은&nbsp;무료&nbsp;샘플을 보신 뒤에.</p>
+  <div class="buy">
+  <div class="studio">
+  <div class="side"><h2 data-en="Studio">스튜디오</h2>
+  <div class="term"><span data-term="month" data-en="Monthly">월간</span>
+    <button type="button" role="switch" aria-checked="true" aria-label="연간 결제, 최대 25% 절약" data-en-label="Yearly billing, save up to 25%"></button>
+    <span data-term="year"><span data-en="Yearly">연간</span></span>
+    <small data-en="Save up to 25%">최대 25% 절약</small></div></div>
+  <ul class="plans" aria-label="요금제 선택" data-en-label="Choose a plan">
     <li class="plan">
-      <div><input type="radio" name="plan" id="p3" value="3" autocomplete="off">
+      <div class="head"><input type="radio" name="plan" id="p3" value="3" autocomplete="off">
         <div class="name"><label for="p3" data-en="Starter">스타터</label></div>
         <p class="week" data-en="3 Shorts a week">주 3편</p>
-        <p class="who" data-en="When three a week is enough">일주일에 세 번이면 충분할 때</p></div>
-      <div class="cost"><p><b data-en="$149">14만 9천원</b><s><span class="sr" data-en="Regular price ">정가 </span><span data-en="$229">22만 9천원</span></s></p>
-        <small data-en="per month · ₩149,000">월 요금 · 런칭 특가 · $149</small></div>
-      <a class="btn apply" data-mail="plan" data-n="3" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%20%EC%8B%A0%EC%B2%AD%20-%20%EC%8A%A4%ED%83%80%ED%84%B0%28%EC%A3%BC%203%ED%8E%B8%29&amp;body=%EC%98%81%EC%83%81%20%EB%A7%81%ED%81%AC%3A%20%0D%0A%EC%93%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B5%AC%EA%B0%84%28%EB%A7%A1%EA%B8%B0%EC%8B%9C%EB%A0%A4%EB%A9%B4%20%EB%B9%84%EC%9B%8C%20%EB%91%90%EC%84%B8%EC%9A%94%29%3A%20%0D%0A%0D%0A%EC%9B%90%ED%95%98%EB%8A%94%20%EC%9A%94%EA%B8%88%EC%A0%9C%3A%20%EC%8A%A4%ED%83%80%ED%84%B0%28%EC%A3%BC%203%ED%8E%B8%29"><span data-en="Get Starter">스타터 신청하기</span><span class="off">−35%<i></i><span data-en="Save $80/mo">월 8만원 절약</span></span></a>
+        <p class="cost"><b data-en="$249" data-year-en="$249" data-year-ko="24.9만 원">24.9만 원</b><span data-en="/mo" data-year-en="/mo, billed yearly" data-year-ko="월 요금, 연간 결제">월 요금</span></p>
+        <a class="btn apply" data-mail="plan" data-n="3" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%20%EC%8B%A0%EC%B2%AD%20-%20%EC%8A%A4%ED%83%80%ED%84%B0%28%EC%A3%BC%203%ED%8E%B8%29&amp;body=%EC%98%81%EC%83%81%20%EB%A7%81%ED%81%AC%3A%20%0D%0A%EC%93%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B5%AC%EA%B0%84%28%EB%A7%A1%EA%B8%B0%EC%8B%9C%EB%A0%A4%EB%A9%B4%20%EB%B9%84%EC%9B%8C%20%EB%91%90%EC%84%B8%EC%9A%94%29%3A%20%0D%0A%0D%0A%EC%9B%90%ED%95%98%EB%8A%94%20%EC%9A%94%EA%B8%88%EC%A0%9C%3A%20%EC%8A%A4%ED%83%80%ED%84%B0%28%EC%A3%BC%203%ED%8E%B8%29"><span data-en="Get Starter">스타터 신청하기</span></a>
+        <p class="total" data-en="Launch price" data-year-en="$2,988 a year" data-year-ko="연 298만 8천 원">출시 가격</p></div>
       <div class="count"><b data-en="12 Shorts a month">월 12편</b>
         <ul>
           <li data-en="3 a week × 4 weeks">주 3편 × 4주 기준</li>
-          <li class="per"><b data-en="About $12 per Short">편당 약 1만 2천원</b></li>
+          <li class="per"><b data-en="About $21 per Short" data-year-en="About $21 per Short" data-year-ko="편당 약 2만 1천원">편당 약 2만 1천원</b></li>
         </ul></div>
       <div class="has"><h3 data-en="How often">받는 주기</h3>
         <ul>
@@ -298,17 +428,17 @@ sup i{font-style:normal;font-size:.6875rem}
         </ul></div>
     </li>
     <li class="plan rec">
-      <div><input type="radio" name="plan" id="p5" value="5" autocomplete="off" checked>
+      <div class="head"><input type="radio" name="plan" id="p5" value="5" autocomplete="off" checked>
         <div class="name"><label for="p5" data-en="Plus">플러스</label><span class="tag" data-en="Recommended">추천</span></div>
         <p class="week" data-en="5 Shorts a week">주 5편</p>
-        <p class="who" data-en="When you want every weekday covered">평일을 빠짐없이 채우고 싶을 때</p></div>
-      <div class="cost"><p><b data-en="$199">19만 9천원</b><s><span class="sr" data-en="Regular price ">정가 </span><span data-en="$309">30만 9천원</span></s></p>
-        <small data-en="per month · ₩199,000">월 요금 · 런칭 특가 · $199</small></div>
-      <a class="btn apply" data-mail="plan" data-n="5" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%20%EC%8B%A0%EC%B2%AD%20-%20%ED%94%8C%EB%9F%AC%EC%8A%A4%28%EC%A3%BC%205%ED%8E%B8%29&amp;body=%EC%98%81%EC%83%81%20%EB%A7%81%ED%81%AC%3A%20%0D%0A%EC%93%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B5%AC%EA%B0%84%28%EB%A7%A1%EA%B8%B0%EC%8B%9C%EB%A0%A4%EB%A9%B4%20%EB%B9%84%EC%9B%8C%20%EB%91%90%EC%84%B8%EC%9A%94%29%3A%20%0D%0A%0D%0A%EC%9B%90%ED%95%98%EB%8A%94%20%EC%9A%94%EA%B8%88%EC%A0%9C%3A%20%ED%94%8C%EB%9F%AC%EC%8A%A4%28%EC%A3%BC%205%ED%8E%B8%29"><span data-en="Get Plus">플러스 신청하기</span><span class="off">−35%<i></i><span data-en="Save $110/mo">월 11만원 절약</span></span></a>
+        <p class="cost"><s data-en="" data-year-en="$349" data-year-ko="34.9만"></s><b data-en="$349" data-year-en="$291" data-year-ko="29.1만 원">34.9만 원</b><span data-en="/mo" data-year-en="/mo, billed yearly" data-year-ko="월 요금, 연간 결제">월 요금</span></p>
+        <a class="btn apply" data-mail="plan" data-n="5" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%20%EC%8B%A0%EC%B2%AD%20-%20%ED%94%8C%EB%9F%AC%EC%8A%A4%28%EC%A3%BC%205%ED%8E%B8%29&amp;body=%EC%98%81%EC%83%81%20%EB%A7%81%ED%81%AC%3A%20%0D%0A%EC%93%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B5%AC%EA%B0%84%28%EB%A7%A1%EA%B8%B0%EC%8B%9C%EB%A0%A4%EB%A9%B4%20%EB%B9%84%EC%9B%8C%20%EB%91%90%EC%84%B8%EC%9A%94%29%3A%20%0D%0A%0D%0A%EC%9B%90%ED%95%98%EB%8A%94%20%EC%9A%94%EA%B8%88%EC%A0%9C%3A%20%ED%94%8C%EB%9F%AC%EC%8A%A4%28%EC%A3%BC%205%ED%8E%B8%29"><span data-en="Get Plus">플러스 신청하기</span></a>
+        <p class="total" data-en="Launch price" data-year-en="$3,490 a year" data-year-ko="연 349만 원">출시 가격</p>
+        <p class="save"><b data-en="Yearly: $291/mo" data-year-en="-17%" data-year-ko="-17%">연간이면 월 29.1만 원</b><span data-en="save $698" data-year-en="Save $698" data-year-ko="69만 8천 원 절약">69만 8천 원 절약</span></p></div>
       <div class="count"><b data-en="20 Shorts a month">월 20편</b>
         <ul>
           <li data-en="5 a week × 4 weeks">주 5편 × 4주 기준</li>
-          <li class="per"><b data-en="About $10 per Short">편당 약 1만원</b><em data-en="About 20% less than Starter">스타터보다 약 20% 저렴</em></li>
+          <li class="per"><b data-en="About $17 per Short" data-year-en="About $15 per Short" data-year-ko="편당 약 1만 5천원">편당 약 1만 7천원</b><em data-en="About 16% less than Starter" data-year-en="About 30% less than Starter" data-year-ko="스타터보다 약 30% 저렴">스타터보다 약 16% 저렴</em></li>
         </ul></div>
       <div class="has"><h3 data-en="How often">받는 주기</h3>
         <ul>
@@ -324,17 +454,17 @@ sup i{font-style:normal;font-size:.6875rem}
         </ul></div>
     </li>
     <li class="plan pro">
-      <div><input type="radio" name="plan" id="p7" value="7" autocomplete="off">
+      <div class="head"><input type="radio" name="plan" id="p7" value="7" autocomplete="off">
         <div class="name"><label for="p7" data-en="Pro">프로</label><span class="tag" data-en="Best value">편당 최저가</span></div>
         <p class="week" data-en="7 Shorts a week">주 7편</p>
-        <p class="who" data-en="When you want to post every day">주말까지 매일 올리고 싶을 때</p></div>
-      <div class="cost"><p><b data-en="$249">24만 9천원</b><s><span class="sr" data-en="Regular price ">정가 </span><span data-en="$389">38만 9천원</span></s></p>
-        <small data-en="per month · ₩249,000">월 요금 · 런칭 특가 · $249</small></div>
-      <a class="btn apply" data-mail="plan" data-n="7" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%20%EC%8B%A0%EC%B2%AD%20-%20%ED%94%84%EB%A1%9C%28%EC%A3%BC%207%ED%8E%B8%29&amp;body=%EC%98%81%EC%83%81%20%EB%A7%81%ED%81%AC%3A%20%0D%0A%EC%93%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B5%AC%EA%B0%84%28%EB%A7%A1%EA%B8%B0%EC%8B%9C%EB%A0%A4%EB%A9%B4%20%EB%B9%84%EC%9B%8C%20%EB%91%90%EC%84%B8%EC%9A%94%29%3A%20%0D%0A%0D%0A%EC%9B%90%ED%95%98%EB%8A%94%20%EC%9A%94%EA%B8%88%EC%A0%9C%3A%20%ED%94%84%EB%A1%9C%28%EC%A3%BC%207%ED%8E%B8%29"><span data-en="Get Pro">프로 신청하기</span><span class="off">−35%<i></i><span data-en="Save $140/mo">월 14만원 절약</span></span></a>
+        <p class="cost"><s data-en="" data-year-en="$449" data-year-ko="44.9만"></s><b data-en="$449" data-year-en="$337" data-year-ko="33.7만 원">44.9만 원</b><span data-en="/mo" data-year-en="/mo, billed yearly" data-year-ko="월 요금, 연간 결제">월 요금</span></p>
+        <a class="btn apply" data-mail="plan" data-n="7" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%20%EC%8B%A0%EC%B2%AD%20-%20%ED%94%84%EB%A1%9C%28%EC%A3%BC%207%ED%8E%B8%29&amp;body=%EC%98%81%EC%83%81%20%EB%A7%81%ED%81%AC%3A%20%0D%0A%EC%93%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B5%AC%EA%B0%84%28%EB%A7%A1%EA%B8%B0%EC%8B%9C%EB%A0%A4%EB%A9%B4%20%EB%B9%84%EC%9B%8C%20%EB%91%90%EC%84%B8%EC%9A%94%29%3A%20%0D%0A%0D%0A%EC%9B%90%ED%95%98%EB%8A%94%20%EC%9A%94%EA%B8%88%EC%A0%9C%3A%20%ED%94%84%EB%A1%9C%28%EC%A3%BC%207%ED%8E%B8%29"><span data-en="Get Pro">프로 신청하기</span></a>
+        <p class="total" data-en="Launch price" data-year-en="$4,041 a year" data-year-ko="연 404만 1천 원">출시 가격</p>
+        <p class="save"><b data-en="Yearly: $337/mo" data-year-en="-25%" data-year-ko="-25%">연간이면 월 33.7만 원</b><span data-en="save $1,347" data-year-en="Save $1,347" data-year-ko="134만 7천 원 절약">134만 7천 원 절약</span></p></div>
       <div class="count"><b data-en="28 Shorts a month">월 28편</b>
         <ul>
           <li data-en="7 a week × 4 weeks">주 7편 × 4주 기준</li>
-          <li class="per"><b data-en="About $9 per Short">편당 약 9천원</b><em data-en="About 28% less than Starter">스타터보다 약 28% 저렴</em></li>
+          <li class="per"><b data-en="About $16 per Short" data-year-en="About $12 per Short" data-year-ko="편당 약 1만 2천원">편당 약 1만 6천원</b><em data-en="About 23% less than Starter" data-year-en="About 42% less than Starter" data-year-ko="스타터보다 약 42% 저렴">스타터보다 약 23% 저렴</em></li>
         </ul></div>
       <div class="has"><h3 data-en="How often">받는 주기</h3>
         <ul>
@@ -350,10 +480,33 @@ sup i{font-style:normal;font-size:.6875rem}
         </ul></div>
     </li>
   </ul>
-  <a class="btn" data-mail="sample" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EB%AC%B4%EB%A3%8C%20%EC%83%98%ED%94%8C%20%EB%AC%B8%EC%9D%98&amp;body=%EC%98%81%EC%83%81%20%EB%A7%81%ED%81%AC%3A%20%0D%0A%EC%93%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B5%AC%EA%B0%84%28%EB%A7%A1%EA%B8%B0%EC%8B%9C%EB%A0%A4%EB%A9%B4%20%EB%B9%84%EC%9B%8C%20%EB%91%90%EC%84%B8%EC%9A%94%29%3A%20%0D%0A%0D%0A" data-en="Ask for a free sample">무료 샘플 문의하기</a></div>
+  <a class="btn" data-mail="sample" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EB%AC%B4%EB%A3%8C%20%EC%83%98%ED%94%8C%20%EB%AC%B8%EC%9D%98&amp;body=%EC%98%81%EC%83%81%20%EB%A7%81%ED%81%AC%3A%20%0D%0A%EC%93%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B5%AC%EA%B0%84%28%EB%A7%A1%EA%B8%B0%EC%8B%9C%EB%A0%A4%EB%A9%B4%20%EB%B9%84%EC%9B%8C%20%EB%91%90%EC%84%B8%EC%9A%94%29%3A%20%0D%0A%0D%0A" data-en="Ask for a free sample">무료 샘플 문의하기</a>
+  </div>
+  <div class="mc">
+    <div class="side"><h2 data-en="Masterclass">마스터 클래스</h2></div>
+    <div class="mbox">
+      <div class="head">
+        <div class="name"><b data-en="Full set">전체 묶음</b><span class="tag"><span data-en="∞ No per&#8209;video limit">∞ 편수 제한 없음</span></span><sup><a href="#fn1">&#8288;1</a></sup></div>
+        <p class="week" data-en="5 lessons and 3 skill files">5강과 스킬 파일 3개</p>
+        <p class="cost"><b data-en="$449">59만 원</b><span class="apart"><span data-en="Separately">따로 사면</span> <s data-en="$1,106">145만 원</s><sup><a href="#fn2">&#8288;2</a></sup></span><span class="life"><span data-en="lifetime">평생</span><sup><a href="#fn3">&#8288;3</a></sup></span></p>
+        <a class="btn apply" data-mail="course" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EB%A7%88%EC%8A%A4%ED%84%B0%20%ED%81%B4%EB%9E%98%EC%8A%A4%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" data-en="Sign up early">사전 신청하기</a>
+        <p class="total"><span data-en="Only early sign-up is open now, with no payment.">지금은 사전 신청만 받으며 결제하지 않습니다.</span><sup><a href="#fn4">&#8288;4</a></sup></p>
+        <p class="save"><span data-en="Save $657 (about 59% less)">86만 원 절약 (약 59% 저렴)</span></p></div>
+      <div class="each"><p class="bonus"><b><i data-en="Bonus">보너스</i> <span data-en="Build a second&nbsp;brain">세컨드 브레인&nbsp;구축</span></b><span data-en="Included free with the full&nbsp;set. Not&nbsp;sold&nbsp;separately.">전체&nbsp;묶음에 무료로&nbsp;포함. 따로&nbsp;판매하지&nbsp;않습니다.</span></p><h3 data-en="Each on its own">하나씩 따로 하면</h3>
+        <ul>
+          <li><div><span data-en="Masterclass, 5 lessons">마스터 클래스 5강</span><b data-en="$379">50만 원</b></div><a class="btn" data-mail="solo1" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EB%A7%88%EC%8A%A4%ED%84%B0%20%ED%81%B4%EB%9E%98%EC%8A%A4%205%EA%B0%95%2850%EB%A7%8C%20%EC%9B%90%29%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" aria-label="마스터 클래스 5강 사전 신청하기" data-en-label="Sign up early: Masterclass, 5 lessons" data-en="Sign up early">사전 신청</a></li>
+          <li><div><span data-en="Editing skill file">편집 스킬 파일</span><b data-en="$379">50만 원</b></div><a class="btn" data-mail="solo2" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%ED%8E%B8%EC%A7%91%20%EC%8A%A4%ED%82%AC%20%ED%8C%8C%EC%9D%BC%2850%EB%A7%8C%20%EC%9B%90%29%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" aria-label="편집 스킬 파일 사전 신청하기" data-en-label="Sign up early: Editing skill file" data-en="Sign up early">사전 신청</a></li>
+          <li><div><span data-en="Review skill file">검수 스킬 파일</span><b data-en="$229">30만 원</b></div><a class="btn" data-mail="solo3" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EA%B2%80%EC%88%98%20%EC%8A%A4%ED%82%AC%20%ED%8C%8C%EC%9D%BC%2830%EB%A7%8C%20%EC%9B%90%29%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" aria-label="검수 스킬 파일 사전 신청하기" data-en-label="Sign up early: Review skill file" data-en="Sign up early">사전 신청</a></li>
+          <li><div><span data-en="Setup skill file">셋업 스킬 파일</span><b data-en="$119">15만 원</b></div><a class="btn" data-mail="solo4" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EC%85%8B%EC%97%85%20%EC%8A%A4%ED%82%AC%20%ED%8C%8C%EC%9D%BC%2815%EB%A7%8C%20%EC%9B%90%29%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" aria-label="셋업 스킬 파일 사전 신청하기" data-en-label="Sign up early: Setup skill file" data-en="Sign up early">사전 신청</a></li>
+          <li class="sumup"><span data-en="Total">합계</span><b><span data-en="$1,106">145만 원</span><sup><a href="#fn2">&#8288;2</a></sup></b></li>
+        </ul>
+        <p><span data-en="AI tool subscriptions not&nbsp;included">AI 도구 구독료&nbsp;별도</span><sup><a href="#fn5">&#8288;5</a></sup></p></div>
+    </div>
+  </div>
+  </div>
 </div></section>
 <section id="fit"><div class="wrap">
-  <h2><span data-en="Which one fits&nbsp;you?">나에게 맞는&nbsp;쪽?</span><sup><a href="#fn1">&#8288;1</a></sup></h2>
+  <h2><span data-en="Which one fits&nbsp;you?">나에게 맞는&nbsp;쪽?</span><sup><a href="#fn6">&#8288;6</a></sup></h2>
   <table class="fit">
     <thead><tr>
       <th scope="col"><span data-en="If you want it off your&nbsp;mind">신경&nbsp;쓰지&nbsp;않고 끝내고&nbsp;싶다면</span><b data-en="Studio">스튜디오</b></th>
@@ -361,20 +514,21 @@ sup i{font-style:normal;font-size:.6875rem}
     </tr></thead>
     <tbody>
       <tr class="k"><th colspan="2" data-en="What you do">내가 할 일</th></tr>
-      <tr class="v"><td class="edge"><span data-en="Send a link or a&nbsp;file">영상 링크나 파일&nbsp;보내기</span><span class="why" data-en="Just send it.&nbsp;Done.">보내기만 하면&nbsp;끝</span></td><td class="dim" data-en="Add your video, final check, schedule uploads">영상 넣기, 마지막&nbsp;확인, 업로드&nbsp;예약</td></tr>
+      <tr class="v"><td class="edge"><span data-en="Send a link or a&nbsp;file">영상 링크나 파일&nbsp;보내기</span><span class="why" data-en="Just send it.&nbsp;Done.">보내기만 하면&nbsp;끝</span></td><td class="dim" data-en="Just the final&nbsp;check">마지막&nbsp;확인만</td></tr>
       <tr class="k"><th colspan="2" data-en="What you get">받는 것</th></tr>
-      <tr class="v got"><td class="edge"><span data-en="5 finished Shorts a&nbsp;week (Plus)">완성된 쇼츠 주&nbsp;5편 (플러스)</span><span class="why"><span data-en="About 20 finished a&nbsp;month">월 약 20편&nbsp;완성</span><sup><a href="#fn2">&#8288;2</a></sup></span><small data-en="One revision per&nbsp;Short">편당 수정 1회</small></td><td class="dim"><span data-en="5 video lessons, about&nbsp;an&nbsp;hour">마스터&nbsp;클래스 5강, 약&nbsp;1시간</span><sup><a href="#fn3">&#8288;3</a></sup><small data-en="Editing and review skill&nbsp;files">편집·검수 스킬&nbsp;파일</small><small data-en="Bonus: build a second&nbsp;brain">보너스: 세컨드&nbsp;브레인 구축</small></td></tr>
-      <tr class="v tiles"><td><span class="many" aria-hidden="true"></span><small data-en="260 a&nbsp;year (5&nbsp;×&nbsp;52&nbsp;weeks)">1년 260편 (주&nbsp;5편&nbsp;×&nbsp;52주)</small><small class="key" data-en="1&nbsp;tile = 1&nbsp;video">타일 1개 = 영상 1편</small></td><td></td></tr>
+      <tr class="v got"><td class="edge"><span data-en="5 finished Shorts a&nbsp;week (Plus)">완성된 쇼츠 주&nbsp;5편 (플러스)</span><span class="why"><span data-en="About 20 finished a&nbsp;month">월 약 20편&nbsp;완성</span><sup><a href="#fn7">&#8288;7</a></sup></span><small data-en="One revision per&nbsp;Short">편당 수정 1회</small></td><td class="dim"><span data-en="5 video lessons, about&nbsp;an&nbsp;hour">마스터&nbsp;클래스 5강, 약&nbsp;1시간</span><sup><a href="#fn8">&#8288;8</a></sup><small data-en="Editing, review and setup skill&nbsp;files">편집·검수·셋업 스킬&nbsp;파일</small><small data-en="Bonus: build a second&nbsp;brain, included&nbsp;free">보너스: 세컨드&nbsp;브레인 구축 무료&nbsp;포함</small></td></tr>
+      <tr class="k"><th colspan="2" data-en="How many Shorts">편수</th></tr>
+      <tr class="v tiles"><td><span class="many" aria-hidden="true"></span><small data-en="260 a&nbsp;year (5&nbsp;×&nbsp;52&nbsp;weeks)">1년 260편 (주&nbsp;5편&nbsp;×&nbsp;52주)</small><small class="key" data-en="1&nbsp;tile = 1&nbsp;video">타일 1개 = 영상 1편</small></td><td class="inf"><span class="glow"><svg class="halo far" viewBox="0 0 120 60" aria-hidden="true"><path d="M60 30C48 12 38 6 28 6a24 24 0 0 0 0 48c10 0 20-6 32-24S82 6 92 6a24 24 0 0 1 0 48C82 54 72 48 60 30Z" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/></svg><svg class="halo" viewBox="0 0 120 60" aria-hidden="true"><path d="M60 30C48 12 38 6 28 6a24 24 0 0 0 0 48c10 0 20-6 32-24S82 6 92 6a24 24 0 0 1 0 48C82 54 72 48 60 30Z" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/></svg><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M60 30C48 12 38 6 28 6a24 24 0 0 0 0 48c10 0 20-6 32-24S82 6 92 6a24 24 0 0 1 0 48C82 54 72 48 60 30Z" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/></svg></span><b data-en="No per&#8209;video limit">편수 제한 없음</b><sup><a href="#fn1">&#8288;1</a></sup></td></tr>
       <tr class="k"><th colspan="2" data-en="Do I need to learn it?">배워야 하나</th></tr>
       <tr class="v"><td class="edge"><span data-en="Nothing to&nbsp;learn">배울 것&nbsp;없음</span><span class="why" data-en="0&nbsp;hours of learning">배우는 시간 0시간</span></td><td class="dim"><span data-en="Take the Masterclass, then make your&nbsp;own">마스터 클래스로 배운 뒤 직접&nbsp;제작</span></td></tr>
       <tr class="k"><th colspan="2" data-en="AI subscriptions and setup">AI 구독·설치</th></tr>
-      <tr class="v"><td class="edge"><span data-en="None&nbsp;needed">따로&nbsp;없음</span><span class="why" data-en="$0&nbsp;in&nbsp;extra subscriptions">추가 구독료 0원</span></td><td class="dim"><span data-en="Install the tools&nbsp;yourself">도구를 직접&nbsp;설치</span><small><span data-en="AI tool subscriptions not&nbsp;included">AI 도구 구독료&nbsp;별도</span><sup><a href="#fn4">&#8288;4</a></sup></small></td></tr>
+      <tr class="v"><td class="edge"><span data-en="None&nbsp;needed">따로&nbsp;없음</span><span class="why" data-en="$0&nbsp;in&nbsp;extra subscriptions">추가 구독료 0원</span></td><td class="dim"><span data-en="Install the tools&nbsp;yourself">도구를 직접&nbsp;설치</span><small><span data-en="AI tool subscriptions not&nbsp;included">AI 도구 구독료&nbsp;별도</span><sup><a href="#fn5">&#8288;5</a></sup></small></td></tr>
       <tr class="k"><th colspan="2" data-en="Who catches mistakes?">실수 확인은 누가</th></tr>
       <tr class="v"><td class="edge"><span data-en="We do the final&nbsp;check">저희가 최종&nbsp;검수</span><span class="why" data-en="Down to the final check, it’s on&nbsp;us">마지막&nbsp;검수까지 저희가</span></td><td class="dim"><span data-en="You do the final check, after the AI&nbsp;check">AI 점검 뒤 직접&nbsp;확인</span></td></tr>
       <tr class="k"><th colspan="2" data-en="Cost">비용</th></tr>
-      <tr class="v"><td class="dim"><span data-en="Plus, $199 a&nbsp;month">플러스 월 19만&nbsp;9천&nbsp;원</span><sup><a href="#fn2">&#8288;2</a></sup></td><td class="dim"><span data-en="$449">59만&nbsp;원</span>, <span style="color:var(--pop)" data-en="lifetime">평생</span><sup><a href="#fn5">&#8288;5</a></sup></td></tr>
+      <tr class="v"><td class="dim"><span data-en="Plus, $349 a&nbsp;month">플러스 월 34만&nbsp;9천&nbsp;원</span><sup><a href="#fn7">&#8288;7</a></sup><small data-en="Billed monthly">월간 결제 기준</small></td><td class="dim"><span data-en="$449">59만&nbsp;원</span>, <span style="color:var(--red)" data-en="lifetime">평생</span><sup><a href="#fn3">&#8288;3</a></sup></td></tr>
       <tr class="k"><th colspan="2" data-en="Getting started">시작</th></tr>
-      <tr class="v"><td class="edge"><span data-en="After you see a free&nbsp;sample">무료 샘플을 보신&nbsp;뒤</span><span class="why" data-en="Available&nbsp;now">지금 시작&nbsp;가능</span></td><td class="dim"><span data-en="Early sign&#8209;up only for&nbsp;now">지금은 사전&nbsp;신청만</span><sup><a href="#fn6">&#8288;6</a></sup></td></tr>
+      <tr class="v"><td class="edge"><span data-en="After you see a free&nbsp;sample">무료 샘플을 보신&nbsp;뒤</span><span class="why" data-en="Available&nbsp;now">지금 시작&nbsp;가능</span></td><td class="dim"><span data-en="Early sign&#8209;up only for&nbsp;now">지금은 사전&nbsp;신청만</span><sup><a href="#fn4">&#8288;4</a></sup></td></tr>
     </tbody>
     <tfoot><tr>
       <td><a class="btn" data-mail="service" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%20%EB%AC%B8%EC%9D%98" data-en="Studio inquiry">스튜디오 문의</a></td>
@@ -382,15 +536,16 @@ sup i{font-style:normal;font-size:.6875rem}
     </tr></tfoot>
   </table>
 </div></section>
-<!-- 환불·해지 안내: 초안. 공개 전에 민성이 확정한다 -->
 <section id="refund"><div class="wrap">
   <h2 data-en="Refunds and cancellation">환불·해지 안내</h2>
+  <p class="first" data-en="We’ll walk you through the final terms before you sign&nbsp;up.">신청 전에 최종 조건을 안내해&nbsp;드립니다.</p>
   <div class="terms">
     <div><h3 data-en="Studio">스튜디오</h3><ul>
       <li data-en="The sample is free. Pay only after you&nbsp;see it.">샘플은 무료. 결제는 확인하신&nbsp;뒤에.</li>
       <li data-en="Before we start production, you get a full refund.">제작을 시작하기 전에는 전액 환불합니다.</li>
-      <li data-en="After we start, we refund the rest, minus the Shorts already delivered.">시작한 뒤에는 전달해 드린 편수만큼을 빼고 환불합니다.</li>
+      <li data-en="On monthly plans, after we start, we refund the rest, minus the Shorts already delivered.">월 결제는, 시작한 뒤에는 전달해 드린 편수만큼을 빼고 환불합니다.</li>
       <li data-en="To cancel, email us before your next billing date and you won’t be charged again.">해지는 다음 결제일 전에 메일로 알려 주시면 추가 청구가 없습니다.</li>
+      <li data-en="If you cancel a yearly plan early, the months used are charged at the monthly price and the rest is refunded.">연간 결제를 중간에 해지하면, 쓴 달은 월 요금으로 계산하고 나머지를 환불합니다.</li>
       <li data-en="One revision per Short.">수정은 편당 1회입니다.</li>
     </ul></div>
     <div><h3 data-en="Masterclass">마스터 클래스</h3><ul>
@@ -402,20 +557,25 @@ sup i{font-style:normal;font-size:.6875rem}
   <p class="ask"><span data-en="Questions">문의</span> <a href="mailto:jisenmov@gmail.com">jisenmov@gmail.com</a></p>
 </div></section>
 <footer class="wrap"><ol class="fn">
-  <li id="fn1" data-en="Neither Studio nor Masterclass guarantees views, income, or channel growth.">스튜디오와 마스터 클래스 모두 조회수, 수익, 채널 성장을 보장하지 않습니다.</li>
-  <li id="fn2" data-en="The Studio price is based on Plus (5 Shorts a week). About 20 a month counts 4 weeks. Please confirm the scope and price when you contact us.">스튜디오 요금은 플러스(주 5편) 기준입니다. 월 약 20편은 4주로 계산한 수입니다. 작업 범위와 요금은 상담할 때 확인해 주세요.</li>
-  <li id="fn3" data-en="About an hour, and 10–15 minutes per lesson, refer to video length only. Setup and practice time is not included and varies with your environment.">약 1시간과 강의별 10~15분은 영상 길이 기준입니다. 설치와 실습에 걸리는 시간은 포함되지 않으며, 사용 환경에 따라 다릅니다.</li>
-  <li id="fn4" data-en="AI tool subscriptions for the Masterclass are not included. Third-party AI services may change their prices, features, and policies, and methods shown in the Masterclass may stop working as shown.">마스터 클래스에 필요한 AI 도구 구독료는 별도입니다. 외부 AI 서비스의 요금, 기능, 정책은 바뀔 수 있으며, 그에 따라 마스터 클래스에서 다루는 방법이 그대로 작동하지 않을 수 있습니다.</li>
-  <li id="fn5" data-en="Lifetime means you pay once and use it with no time limit. If the service shuts down, it may become hard to use.">‘평생’은 한 번 결제하고 기간 제한 없이 이용한다는 뜻입니다. 서비스가 종료되면 이용이 어려울 수 있습니다.</li>
-  <li id="fn6" data-en="The Masterclass is in production. Its structure, content, price, and release date may change, and the release may be canceled. Early sign-up is not a payment or a contract.">마스터 클래스는 제작 중이며 구성, 내용, 가격, 출시 시기가 바뀌거나 출시가 취소될 수 있습니다. 사전 신청은 결제나 계약이 아닙니다.</li>
+  <li id="fn1" data-en="This means the seller sets no limit on the number of videos. How many you can actually make depends on your computer, your time, and the prices and usage limits of the AI services you use.">판매하는 쪽에서 편수를 제한하지 않는다는 뜻입니다. 실제로 만들 수 있는 편수는 컴퓨터 성능, 시간, 이용하는 AI 서비스의 요금과 사용 한도에 따라 달라집니다.</li>
+  <li id="fn2" data-en="Item prices are the planned prices for each item on its own, and the total is their sum. Nothing has been sold yet, and the total is not a previous selling price. The bonus, building a second brain, is included free with the full set. It is not sold separately and is not counted in the total.">항목별 금액은 하나씩 따로 구매할 때의 예정 가격이고, 합계는 이를 더한 금액입니다. 아직 판매한 적이 없으며, 합계는 이전 판매가를 뜻하지 않습니다. 보너스인 세컨드 브레인 구축은 전체 묶음에 무료로 포함되며, 따로 판매하지 않고 합계에도 넣지 않았습니다.</li>
+  <li id="fn3" data-en="Lifetime means you pay once and use it with no time limit. If the service shuts down, it may become hard to use.">‘평생’은 한 번 결제하고 기간 제한 없이 이용한다는 뜻입니다. 서비스가 종료되면 이용이 어려울 수 있습니다.</li>
+  <li id="fn4" data-en="The Masterclass, including the items offered separately, is in production. Its structure, content, price, and release date may change, and the release may be canceled. Early sign-up is not a payment or a contract.">마스터 클래스는 따로 신청하는 구성품을 포함해 제작 중이며 구성, 내용, 가격, 출시 시기가 바뀌거나 출시가 취소될 수 있습니다. 사전 신청은 결제나 계약이 아닙니다.</li>
+  <li id="fn5" data-en="AI tool subscriptions for the Masterclass and the skill files are not included. Third-party AI services may change their prices, features, and policies, and methods shown in the Masterclass may stop working as shown.">마스터 클래스와 스킬 파일에 필요한 AI 도구 구독료는 별도입니다. 외부 AI 서비스의 요금, 기능, 정책은 바뀔 수 있으며, 그에 따라 마스터 클래스에서 다루는 방법이 그대로 작동하지 않을 수 있습니다.</li>
+  <li id="fn6" data-en="Neither Studio nor Masterclass guarantees views, income, or channel growth.">스튜디오와 마스터 클래스 모두 조회수, 수익, 채널 성장을 보장하지 않습니다.</li>
+  <li id="fn7" data-en="The Studio price is based on Plus (5 Shorts a week). About 20 a month counts 4 weeks. Please confirm the scope and price when you contact us.">스튜디오 요금은 플러스(주 5편) 기준입니다. 월 약 20편은 4주로 계산한 수입니다. 작업 범위와 요금은 상담할 때 확인해 주세요.</li>
+  <li id="fn8" data-en="About an hour, and 10–15 minutes per lesson, refer to video length only. Setup and practice time is not included and varies with your environment.">약 1시간과 강의별 10~15분은 영상 길이 기준입니다. 설치와 실습에 걸리는 시간은 포함되지 않으며, 사용 환경에 따라 다릅니다.</li>
 </ol><p class="mark" data-en="Rimlight">림라이트</p></footer>
 </main>
 <script>
 (() => {
   const $ = s => [...document.querySelectorAll(s)], texts = $('[data-en]');
-  const TITLE = {ko: document.title, en: 'Dynamic price range. | Rimlight'};
-  // [제목, 본문]. sample 은 index.html 의 문의 메일과 같고, 요금제를 직접 고르면 한 줄 붙는다. 스튜디오 본문은 플러스(주 5편)를 고른 문의 메일과 같다
+  const TITLE = {ko: document.title, en: 'Plans that fit. | Rimlight'};
   const MAIL = {
+    solo1: {ko: ['[림라이트] 마스터 클래스 5강(50만 원) 사전 신청'], en: ['[Rimlight] Masterclass, 5 lessons ($379) early sign-up']},
+    solo2: {ko: ['[림라이트] 편집 스킬 파일(50만 원) 사전 신청'], en: ['[Rimlight] Editing skill file ($379) early sign-up']},
+    solo3: {ko: ['[림라이트] 검수 스킬 파일(30만 원) 사전 신청'], en: ['[Rimlight] Review skill file ($229) early sign-up']},
+    solo4: {ko: ['[림라이트] 셋업 스킬 파일(15만 원) 사전 신청'], en: ['[Rimlight] Setup skill file ($119) early sign-up']},
     course: {ko: ['[림라이트] 마스터 클래스 사전 신청'], en: ['[Rimlight] Masterclass early sign-up']},
     sample: {
       ko: ['[림라이트] 무료 샘플 문의', '영상 링크: \r\n쓰고 싶은 구간(맡기시려면 비워 두세요): \r\n\r\n'],
@@ -430,19 +590,23 @@ sup i{font-style:normal;font-size:.6875rem}
   texts.forEach(e => e.dataset.ko = e.textContent);
   labelled.forEach(e => e.dataset.koLabel = e.getAttribute('aria-label'));
   let lang = 'ko';
-  let plan = '';   // 칸을 직접 고른 뒤에만 무료 샘플 메일에 적는다
+  let yearly = true;
+  const write = () => texts.forEach(e => e.textContent = (yearly && e.dataset[lang === 'ko' ? 'yearKo' : 'yearEn']) || e.dataset[lang]);
+  const flip = $('.term button')[0];
+  const setTerm = y => { yearly = y; flip.setAttribute('aria-checked', y); write(); mails(); };
+  flip.onclick = () => setTerm(!yearly);
+  $('.term>span').forEach(e => e.onclick = () => setTerm(e.dataset.term === 'year'));
+  let plan = '';
   const NAME = {3: {ko: '스타터', en: 'Starter'}, 5: {ko: '플러스', en: 'Plus'}, 7: {ko: '프로', en: 'Pro'}};
-  const planName = n => lang === 'ko' ? `${NAME[n].ko}(주 ${n}편)` : `${NAME[n].en} (${n} Shorts a week)`;
+  const planName = n => (lang === 'ko' ? `${NAME[n].ko}(주 ${n}편)` : `${NAME[n].en} (${n} Shorts a week)`) + (yearly ? (lang === 'ko' ? ', 연간' : ', yearly') : '');
   const planLine = n => (lang === 'ko' ? '원하는 요금제: ' : 'Plan: ') + planName(n);
   const mails = () => $('.btn').forEach(a => {
     const kind = a.dataset.mail || 'course', n = a.dataset.n;
-    // 요금 칸의 신청 버튼은 제목에 요금제 이름을 넣는다
     const [subject, body = ''] = kind !== 'plan' ? MAIL[kind][lang]
       : [lang === 'ko' ? `[림라이트] 스튜디오 신청 - ${planName(n)}` : `[Rimlight] Studio sign-up - ${planName(n)}`, MAIL.sample[lang][1] + planLine(n)];
     const more = kind === 'sample' && plan ? planLine(plan) : '';
     a.href = a.href.split('?')[0] + '?subject=' + encodeURIComponent(subject) + (body ? '&body=' + encodeURIComponent(body + more) : '');
   });
-  // 칸 어디를 눌러도 그 요금제가 골라진다. 화살표 키는 라디오 버튼 기본 동작
   $('.plan').forEach(li => {
     const input = li.querySelector('input'), pick = () => { input.checked = true; plan = input.value; mails(); };
     li.addEventListener('click', pick); input.addEventListener('change', pick);
@@ -450,14 +614,13 @@ sup i{font-style:normal;font-size:.6875rem}
   const setLang = l => {
     lang = l === 'en' ? 'en' : 'ko';
     document.documentElement.lang = lang; document.title = TITLE[lang];
-    texts.forEach(e => e.textContent = e.dataset[lang]);
+    write();
     mails();
     labelled.forEach(e => e.setAttribute('aria-label', e.dataset[lang + 'Label']));
     $('[data-page]').forEach(a => a.href = a.dataset.page + '?lang=' + lang);
     $('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   };
   $('.lang button').forEach(b => b.onclick = () => { setLang(b.dataset.lang); try { localStorage.setItem('lang', b.dataset.lang); } catch (e) {} });
-  // 휴대폰 메뉴: ≡ 로 열고, Esc·항목 선택·화면 넓힘으로 닫는다. 열려 있는 동안 본문은 눌리지 않는다. 세 페이지(index·how·price) 함께 고칠 것
   const bar = $('.bar')[0], burger = $('.burger')[0], page = $('main')[0];
   const openMenu = (open, back) => {
     if (open === bar.classList.contains('open')) return;
@@ -467,14 +630,13 @@ sup i{font-style:normal;font-size:.6875rem}
   burger.onclick = () => openMenu(!bar.classList.contains('open'), true);
   addEventListener('keydown', e => { if (e.key === 'Escape') openMenu(false, true); });
   $('.bar a').forEach(a => a.addEventListener('click', () => openMenu(false)));
-  matchMedia('(min-width:800px)').addEventListener('change', e => { if (e.matches) openMenu(false); });
-  // '상품' 펼침: 마우스는 올리면, 터치·키보드는 누르면 열린다. Esc·바깥 누름·포커스가 나가면 닫힌다. 눌러서 연 것은 마우스가 나가도 남는다
+  matchMedia('(min-width:640px)').addEventListener('change', e => { if (e.matches) openMenu(false); });
   const prod = $('.prod')[0], drop = $('.drop')[0];
   let pinned = false, leave = 0;
   const unfold = (open, pin) => { clearTimeout(leave); pinned = open && !!pin; drop.setAttribute('aria-expanded', open); };
   const unfolded = () => drop.getAttribute('aria-expanded') === 'true';
   prod.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { clearTimeout(leave); if (!unfolded()) unfold(true); } });
-  prod.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !pinned) leave = setTimeout(() => unfold(false), 180); });
+  prod.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !pinned) leave = setTimeout(() => unfold(false), 320); });
   drop.onclick = () => unfold(!(unfolded() && pinned), true);
   drop.onkeydown = e => { if (e.key === 'ArrowDown') { e.preventDefault(); unfold(true, true); $('.pair a')[0].focus(); } };
   prod.addEventListener('focusout', e => { if (e.relatedTarget && !prod.contains(e.relatedTarget)) unfold(false); });
