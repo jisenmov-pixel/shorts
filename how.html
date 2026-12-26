@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>혼자서도, 계속. | 림라이트</title>
+<meta name="description" content="쇼츠를 직접 만드는 법, 3강 약 40분. 지금은 사전 신청만 받습니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="림라이트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="혼자서도, 계속.">
+<meta property="og:description" content="쇼츠를 직접 만드는 법, 3강 약 40분. 지금은 사전 신청만 받습니다.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="only light">
@@ -373,10 +379,10 @@ sup i{font-style:normal;font-size:.6875rem}
 @media(min-width:800px){.two>div{grid-row:span 6}.two .off{grid-row:5}.two .btn{grid-row:6}}
 @media(max-width:799px){.fall .off{margin-top:6px;font-size:.9375rem}}
 :root{--deep:radial-gradient(75% 85% at 78% -4%,#d81f55 0,rgba(184,12,62,.72) 34%,transparent),linear-gradient(180deg,#9a0430 0,#8b0029 48%,#700021 100%)}
-:is(#top,.fall) .btn{--tint:#fff;--tint-on:#ffe3ea;--rim:0;color:#8b0029;-webkit-backdrop-filter:none;backdrop-filter:none}
-:is(#top,.fall) .btn:focus-visible{outline-color:#fff}
+:is(.buy,.fall) .btn{--tint:#fff;--tint-on:#ffe3ea;--rim:0;color:#8b0029;-webkit-backdrop-filter:none;backdrop-filter:none}
+:is(.buy,.fall) .btn:focus-visible{outline-color:#fff}
 .rise{--s:max(170px,12vw);--w:max(2400px,240vw);--k:0;position:relative;isolation:isolate}
-#top{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:min(100vh,940px);min-height:min(100svh,940px);padding:calc(var(--bar) + 56px) 0 calc(var(--s) + 70px);background:linear-gradient(180deg,#000 0,#1c0009 42%,#5a001b 100%)}
+#top{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:100vh;min-height:100svh;padding:calc(var(--bar) + 32px) 0 calc(var(--s) + 32px);background:linear-gradient(180deg,#000 0,#0b0003 45%,#5a001b 100%)}
 #top::before{content:"";position:absolute;z-index:-1;left:50%;bottom:-60px;width:min(1500px,190vw);height:460px;transform:translate(-50%,calc(var(--k)*-46vh)) scale(calc(1 + var(--k)*.5));pointer-events:none;background:radial-gradient(closest-side,rgba(214,22,78,.75),rgba(139,0,41,.45) 45%,transparent)}
 .rise.go #top{position:sticky;top:var(--hang,0px);z-index:0}
 .rise.go #top .wrap{transform:translateY(calc(var(--k)*-7vh)) scale(calc(1 - var(--k)*.08));opacity:calc(1 - var(--k)*var(--k)*1.1)}
@@ -384,10 +390,14 @@ sup i{font-style:normal;font-size:.6875rem}
 #course{position:relative;z-index:1;margin-top:calc(var(--s)*-1);background:linear-gradient(#000,#000) 0 var(--s) no-repeat}
 .arc{position:absolute;left:0;right:0;top:-140px;height:calc(140px + var(--s));overflow:hidden;pointer-events:none}
 .arc i{position:absolute;left:50%;top:140px;width:calc(var(--w)*(1 + var(--k)*var(--k)*2.4));aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#000;box-shadow:0 -1px 0 1px #ffc2d0,0 -3px 14px 2px #f2436c,0 -10px 60px 8px rgba(216,31,85,.8),inset 0 26px 60px -20px rgba(139,0,41,.7)}
-#top .sub{margin-top:28px;font-size:clamp(1.375rem,2.9vw,2rem);font-weight:600;letter-spacing:-.028em;line-height:1.3;text-wrap:balance}
-#top .lead{margin-top:12px;color:#e3c9d0}
-#top .btn{margin-top:36px}
-#top .cap{color:#d9bcc4}
+#top .wrap{max-width:none}
+#top .sub{max-width:none;margin:0 auto;color:#f6f6f8;font-size:max(1.0625rem,1.5vw);font-weight:600;letter-spacing:-.025em;line-height:1.3}
+#top h1{max-width:none;margin-top:.1em;font-size:max(2.75rem,4vw);letter-spacing:-.04em;line-height:1.15;text-shadow:0 0 .3em rgba(255,255,255,.42)}
+#top h1 span{white-space:nowrap}
+@media(max-width:639px){#top h1{margin-top:.16em;font-size:13vw}:lang(en) #top h1{font-size:11.4vw}#top h1 span{display:block}}
+.buy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:var(--s);margin-top:calc(var(--s)*-1);padding:0 24px 28px;text-align:center}
+.buy .btn{margin:0;padding:15px 40px;font-size:1.1875rem}
+.buy .cap{margin-top:12px;color:#b9b9c0}
 #course{padding-top:calc(var(--s) + 56px)}
 .course{max-width:880px}
 .course li{align-items:center;gap:28px;padding:26px 0}
@@ -437,9 +447,9 @@ sup i{font-style:normal;font-size:.6875rem}
 #apply .lead{margin-top:0;color:#fff}
 @media(min-width:800px){.two>div,.two>div+div{padding:44px 36px;border-left:1px solid #2c2c30}#apply{padding:64px 0 112px}}
 @media(max-width:799px){
- #top{min-height:min(88vh,720px);min-height:min(88svh,720px);padding:calc(var(--bar) + 40px) 0 170px}
- .rise{--s:110px;--w:max(1100px,240vw)}#top::before{height:320px;bottom:-40px}
- #top .sub{margin-top:14px;font-size:calc(1rem + 1.1vw)}#top .lead{margin-top:8px}#top .btn{margin-top:24px}
+ .rise{--s:140px;--w:max(1100px,240vw)}#top::before{height:320px;bottom:-40px}
+ :lang(en) #top .sub{font-size:.9375rem}
+ .buy{padding-bottom:22px}.buy .btn{padding:11px 30px;font-size:1.0625rem}.buy .cap{margin-top:10px}
  #course{padding-top:calc(var(--s) + 32px)}
  .course li{gap:14px;padding:17px 0}.course b{font-size:1.875rem}
  .book{padding:20px 20px 22px}.book,.turn.on .plate{border-radius:22px}.book .row{gap:16px}.thumb{width:72px}.book .name{font-size:1.1875rem}.book .got{font-size:.9375rem}.days{gap:6px;margin-top:18px}.book .days button{height:48px}
@@ -448,6 +458,9 @@ sup i{font-style:normal;font-size:.6875rem}
  .two{gap:12px}.two>div,.two>div+div{padding:32px 18px;border-radius:22px}
  #apply .in{padding:44px 20px;border-radius:24px}
 }
+[data-contact]:not([href]){pointer-events:none}
+.soon{margin-top:14px;font-size:.8125rem;line-height:1.5;color:var(--soft);text-align:center}
+:is([data-contact-on],[data-contact-note])[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -470,26 +483,25 @@ sup i{font-style:normal;font-size:.6875rem}
       <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
     </div>
   </nav>
-  <a class="btn" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EB%A7%88%EC%8A%A4%ED%84%B0%20%ED%81%B4%EB%9E%98%EC%8A%A4%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" data-en="Sign up early">사전 신청</a>
+  <a class="btn" data-contact role="link" aria-disabled="true" data-en="Sign up early">사전 신청</a>
   <button class="burger" type="button" aria-label="메뉴" data-en-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </div></header>
 <main>
 <div class="rise">
 <section id="top"><div class="wrap">
-  <h1 data-en="Your computer. Your&nbsp;own&nbsp;editor.">내 컴퓨터에, 내&nbsp;편집자.</h1>
-  <p class="sub"><span data-en="150+ hours of trial and error,">150시간 넘는 시행착오를,</span><sup><a href="#fn1">&#8288;1</a></sup> <span data-en="in&nbsp;about an&nbsp;hour.">약&nbsp;1시간에.</span><sup><a href="#fn2">&#8288;2</a></sup></p>
-  <p class="lead"><span data-en="A five-lesson Masterclass on automating your Shorts.">쇼츠 자동화 마스터&nbsp;클래스, 5강.</span><sup><a href="#fn3">&#8288;3</a></sup></p>
-  <a class="btn" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EB%A7%88%EC%8A%A4%ED%84%B0%20%ED%81%B4%EB%9E%98%EC%8A%A4%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" data-en="Sign up early">사전 신청하기</a>
-  <p class="cap"><span data-en="AI subscription required separately.">AI 구독은 따로 필요합니다.</span><sup><a href="#fn4">&#8288;4</a></sup></p>
+  <p class="sub"><span data-en="150+ hours of trial and error,">150시간 넘는 시행착오를,</span><sup><a href="#fn1">&#8288;1</a></sup> <span data-en="in&nbsp;about 40&nbsp;minutes.">약&nbsp;40분에.</span><sup><a href="#fn2">&#8288;2</a></sup></p>
+  <h1><span data-en="Your computer.">내 컴퓨터에,</span> <span data-en="Your own editor.">내 편집자.</span></h1>
 </div></section>
+<div class="buy">
+  <a class="btn" data-contact role="link" aria-disabled="true" data-en="Sign up early">사전 신청하기</a>
+  <p class="cap"><span data-en="AI subscription required separately.">AI 구독은 따로 필요합니다.</span><sup><a href="#fn4">&#8288;4</a></sup><span data-contact-note data-en=" · Contact email coming soon"> · 문의 메일 준비 중</span></p>
+</div>
 <section id="course"><div class="arc" aria-hidden="true"><i></i></div><div class="wrap">
-  <h2><span data-en="From setup to scheduling.">설치부터 예약까지.</span><sup><a href="#fn2">&#8288;2</a></sup></h2>
+  <h2><span data-en="From setup to upload.">셋업부터 업로드까지.</span><sup><a href="#fn2">&#8288;2</a></sup></h2>
   <ol class="course">
-    <li><b aria-hidden="true">1</b><div><h3 data-en="Set up the tools">준비물 설치</h3></div><span class="min" data-en="10–15 min">약 10~15분</span></li>
-    <li><b aria-hidden="true">2</b><div><h3 data-en="Pick the part&nbsp;with&nbsp;AI">AI로 구간 고르기</h3></div><span class="min" data-en="10–15 min">약 10~15분</span></li>
-    <li><b aria-hidden="true">3</b><div><h3 data-en="Automate vertical edits and captions">세로 편집·자막 자동화</h3></div><span class="min" data-en="10–15 min">약 10~15분</span></li>
-    <li><b aria-hidden="true">4</b><div><h3 data-en="AI check and your final look">AI 점검과 마지막&nbsp;확인</h3><p data-en="Captions, music">자막·음악</p></div><span class="min" data-en="10–15 min">약 10~15분</span></li>
-    <li><b aria-hidden="true">5</b><div><h3 data-en="Schedule uploads">업로드 예약</h3></div><span class="min" data-en="10–15 min">약 10~15분</span></li>
+    <li><b aria-hidden="true">1</b><div><h3 data-en="Setup">셋업</h3><p data-en="Install the tools, then just say “Start&nbsp;setup.”">준비물을 설치하고, “셋업&nbsp;시작해줘” 한마디.</p></div><span class="min" data-en="about 10&nbsp;min">약 10분</span></li>
+    <li><b aria-hidden="true">2</b><div><h3 data-en="Make your first&nbsp;Short">첫 쇼츠 만들기</h3><p data-en="Add a video. Picking, editing, and review run through to a finished&nbsp;Short.">영상을 넣으면 구간 고르기·편집·검수가 이어서. 완성본까지.</p></div><span class="min" data-en="about 15&nbsp;min">약 15분</span></li>
+    <li><b aria-hidden="true">3</b><div><h3 data-en="Make it your&nbsp;style">내 스타일로 고치기</h3><p data-en="Ask for fixes and it remembers your taste. Check it yourself, then&nbsp;post.">말로 고치면 취향을 기억합니다. 직접 확인하고 올리기까지.</p></div><span class="min" data-en="about 15&nbsp;min">약 15분</span></li>
   </ol>
 </div></section>
 </div>
@@ -499,10 +511,10 @@ sup i{font-style:normal;font-size:.6875rem}
     <article class="big">
       <img class="pack ko" src="assets/pack-course-ko-black.webp" width="1200" height="1760" loading="lazy" decoding="async" alt="마스터 클래스 제품 상자. 검정 앞면에 크림슨색으로 RIMLIGHT라고 적힌 검은 영화 슬레이트가 크게 그려져 있다.">
       <img class="pack en" src="assets/pack-course-en-black.webp" width="1200" height="1760" loading="lazy" decoding="async" alt="Masterclass product box in black, with a large black film clapperboard reading RIMLIGHT in crimson on the front.">
-      <h3><span data-en="Masterclass, 5 lessons">마스터 클래스 5강</span></h3>
-      <p class="val" data-en="$379">50만 원</p>
-      <p data-en="From setup to scheduling&nbsp;uploads.">설치부터 업로드&nbsp;예약까지.</p>
-      <a class="btn" data-mail="solo1" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EB%A7%88%EC%8A%A4%ED%84%B0%20%ED%81%B4%EB%9E%98%EC%8A%A4%205%EA%B0%95%2850%EB%A7%8C%20%EC%9B%90%29%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" aria-label="마스터 클래스 5강 사전 신청하기" data-en-label="Sign up early: Masterclass, 5 lessons" data-en="Sign up early">사전 신청하기</a>
+      <h3><span data-en="Masterclass, 3 lessons">마스터 클래스 3강</span></h3>
+      <p class="val" data-en="$339">45만 원</p>
+      <p data-en="From setup to your&nbsp;own&nbsp;style.">셋업부터 내&nbsp;스타일까지.</p>
+      <a class="btn" data-mail="solo1" data-contact role="link" aria-disabled="true" aria-label="마스터 클래스 3강 사전 신청하기" data-en-label="Sign up early: Masterclass, 3 lessons" data-en="Sign up early">사전 신청하기</a>
     </article>
     <article>
       <img class="pack ko" src="assets/pack-edit-ko-black.webp" width="880" height="1760" loading="lazy" decoding="async" alt="‘편집 스킬’이라고 적힌 검정 제품 상자. ‘스킬’은 크림슨색이고, 앞면에 가운데가 잘린 필름이 있다.">
@@ -510,7 +522,7 @@ sup i{font-style:normal;font-size:.6875rem}
       <h3><span data-en="Editing skill file">편집 스킬 파일</span></h3>
       <p class="val" data-en="$379">50만 원</p>
       <p data-en="For editing Shorts, 34&nbsp;items.">쇼츠를 편집하는 34개&nbsp;항목.</p>
-      <a class="btn" data-mail="solo2" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%ED%8E%B8%EC%A7%91%20%EC%8A%A4%ED%82%AC%20%ED%8C%8C%EC%9D%BC%2850%EB%A7%8C%20%EC%9B%90%29%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" aria-label="편집 스킬 파일 사전 신청하기" data-en-label="Sign up early: Editing skill file" data-en="Sign up early">사전 신청하기</a>
+      <a class="btn" data-mail="solo2" data-contact role="link" aria-disabled="true" aria-label="편집 스킬 파일 사전 신청하기" data-en-label="Sign up early: Editing skill file" data-en="Sign up early">사전 신청하기</a>
     </article>
     <article>
       <img class="pack ko" src="assets/pack-review-ko-black.webp" width="880" height="1760" loading="lazy" decoding="async" alt="‘검수 스킬’이라고 적힌 검정 제품 상자. 앞면에 큰 크림슨색 교정 부호가 있다.">
@@ -518,15 +530,15 @@ sup i{font-style:normal;font-size:.6875rem}
       <h3><span data-en="Review skill file">검수 스킬 파일</span></h3>
       <p class="val" data-en="$229">30만 원</p>
       <p data-en="For reviewing Shorts, 21&nbsp;items.">쇼츠를 검수하는 21개&nbsp;항목.</p>
-      <a class="btn" data-mail="solo3" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EA%B2%80%EC%88%98%20%EC%8A%A4%ED%82%AC%20%ED%8C%8C%EC%9D%BC%2830%EB%A7%8C%20%EC%9B%90%29%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" aria-label="검수 스킬 파일 사전 신청하기" data-en-label="Sign up early: Review skill file" data-en="Sign up early">사전 신청하기</a>
+      <a class="btn" data-mail="solo3" data-contact role="link" aria-disabled="true" aria-label="검수 스킬 파일 사전 신청하기" data-en-label="Sign up early: Review skill file" data-en="Sign up early">사전 신청하기</a>
     </article>
     <article class="extra">
       <img class="pack ko" src="assets/pack-setup-ko-black.webp" width="880" height="1760" loading="lazy" decoding="async" alt="‘셋업 스킬’이라고 적힌 검정 제품 상자. ‘스킬’은 크림슨색이고, 앞면에 렌즈·마이크·드라이버·케이블이 제자리에 꽂힌 검은 장비 케이스가 있다.">
       <img class="pack en" src="assets/pack-setup-en-black.webp" width="880" height="1760" loading="lazy" decoding="async" alt="Black product box titled Setup Skill, with “Skill” in crimson and a black equipment case holding a lens, microphone, screwdriver, and cable, each in its own slot.">
       <h3><span data-en="Setup skill file">셋업 스킬 파일</span></h3>
-      <p class="val" data-en="$119">15만 원</p>
+      <p class="val" data-en="$159">20만 원</p>
       <p><span data-en="All&nbsp;the&nbsp;fiddly&nbsp;stuff, in&nbsp;one&nbsp;line.">귀찮은&nbsp;건&nbsp;전부, 한마디에.</span><sup><a href="#fn5">&#8288;5</a></sup></p>
-      <a class="btn" data-mail="solo4" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EC%85%8B%EC%97%85%20%EC%8A%A4%ED%82%AC%20%ED%8C%8C%EC%9D%BC%2815%EB%A7%8C%20%EC%9B%90%29%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" aria-label="셋업 스킬 파일 사전 신청하기" data-en-label="Sign up early: Setup skill file" data-en="Sign up early">사전 신청하기</a>
+      <a class="btn" data-mail="solo4" data-contact role="link" aria-disabled="true" aria-label="셋업 스킬 파일 사전 신청하기" data-en-label="Sign up early: Setup skill file" data-en="Sign up early">사전 신청하기</a>
     </article>
   </div>
   <p class="each"><span data-en="You can sign up for each one separately. We are only taking early sign&#8209;ups, with no payment&nbsp;now.">하나씩 따로 신청할 수 있습니다. 사전&nbsp;신청만 받고 지금은 결제하지&nbsp;않습니다.</span><sup><a href="#fn3">&#8288;3</a><i>, </i><a href="#fn4">&#8288;4</a><i>, </i><a href="#fn9">&#8288;9</a></sup></p>
@@ -538,12 +550,12 @@ sup i{font-style:normal;font-size:.6875rem}
   <div class="skills">
     <div>
       <h3 data-en="Editing Skill, 34 items">편집 스킬 34개 항목</h3>
-      <ol class="toc"><li><span data-en="Picking the part">구간 고르기</span></li><li><span data-en="Opening hook">첫 2초 훅</span></li><li><span data-en="Start and end points">시작·끝 잡기</span></li><li><span class="veil" style="--k:0.144" data-en="Skipping intros">인사말 빼기</span></li><li><span class="veil" style="--k:0.379" aria-hidden="true" data-en="Ajfnuvek oswawpu">룐듕 챙븐</span></li><li><span class="veil" style="--k:0.668" aria-hidden="true" data-en="Udoapzn fodsuke">젹묑 흄묑젹겅</span></li><li><span class="veil" style="--k:1" aria-hidden="true" data-en="Getoahaoawd">솝켤 켤켤</span></li></ol>
+      <ol class="toc"><li><span data-en="Picking the part">구간 고르기</span></li><li><span data-en="Opening hook">첫 2초 훅</span></li><li><span data-en="Start and end points">시작·끝 잡기</span></li><li><span class="veil" style="--k:0.144" data-en="Skipping intros">인사말 빼기</span></li><li><span class="veil" style="--k:0.379" data-en="Trimming silence">무음 정리</span></li><li><span class="veil" style="--k:0.668" data-en="Cutting repeats">반복 덜어내기</span></li><li><span class="veil" style="--k:1" data-en="Transitions">장면 전환</span></li></ol>
       <p class="more"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span data-en="And more">그 밖에도 더</span></p>
     </div>
     <div>
       <h3 data-en="Review Skill, 21 items">검수 스킬 21개 항목</h3>
-      <ol class="toc"><li><span data-en="Typos">오탈자</span></li><li><span data-en="Missing words">빠진 말</span></li><li><span class="veil" style="--k:0.105" data-en="Names and numbers">이름·숫자 대조</span></li><li><span class="veil" style="--k:0.277" aria-hidden="true" data-en="Uauovuu woeskdwt">흄겅 멥읍</span></li><li><span class="veil" style="--k:0.489" aria-hidden="true" data-en="Fauueora wunuar ugeaouh">윰챙숭 묑눕 헝춥</span></li><li><span class="veil" style="--k:0.732" aria-hidden="true" data-en="Gjatpzu zumta">숭텀 픗솝</span></li><li><span class="veil" style="--k:1" aria-hidden="true" data-en="Ruaoo puvbgo">갸픗 펑겅</span></li></ol>
+      <ol class="toc"><li><span data-en="Typos">오탈자</span></li><li><span data-en="Missing words">빠진 말</span></li><li><span class="veil" style="--k:0.105" data-en="Names and numbers">이름·숫자 대조</span></li><li><span class="veil" style="--k:0.277" data-en="Doubled captions">겹친 자막</span></li><li><span class="veil" style="--k:0.489" data-en="Captions behind buttons">버튼에 가린 자막</span></li><li><span class="veil" style="--k:0.732" data-en="Cropped faces">얼굴 잘림</span></li><li><span class="veil" style="--k:1" data-en="Black frames">검은 화면</span></li></ol>
       <p class="more"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span data-en="And more">그 밖에도 더</span></p>
     </div>
   </div>
@@ -580,8 +592,8 @@ sup i{font-style:normal;font-size:.6875rem}
       <li><span data-en="Everything else">나머지</span><i aria-hidden="true"><b style="width:100%"></b></i><em>46<small>/46</small></em></li>
     </ul>
   </div>
-  <div class="book" role="group" aria-label="예시 화면. 점수 100을 받은 쇼츠의 업로드 예약. 눌러 볼 수 있지만 실제로 예약되지는 않습니다." data-en-label="Example. Upload schedule for a Short that scored 100. You can try the controls, but nothing is actually scheduled.">
-    <div class="row"><span class="thumb"></span><div><p class="name" data-en="Schedule upload">업로드 예약</p><p class="got"><b class="n">100</b> <span class="of" data-en="out of 100">100점 만점</span></p></div><button type="button" class="sw" role="switch" aria-checked="true" aria-label="업로드 예약" data-en-label="Schedule upload"><span><i></i></span></button></div>
+  <div class="book" role="group" aria-label="예시 화면. 점수 100을 받은 쇼츠를 올릴 날 정하기. 눌러 볼 수 있지만 실제로 예약되거나 올라가지는 않습니다." data-en-label="Example. Picking a posting day for a Short that scored 100. You can try the controls, but nothing is actually scheduled or posted.">
+    <div class="row"><span class="thumb"></span><div><p class="name" data-en="Pick a posting day">올릴 날 정하기</p><p class="got"><b class="n">100</b> <span class="of" data-en="out of 100">100점 만점</span></p></div><button type="button" class="sw" role="switch" aria-checked="true" aria-label="올릴 날 정하기" data-en-label="Pick a posting day"><span><i></i></span></button></div>
     <div class="days" role="radiogroup" aria-label="올릴 요일" data-en-label="Upload day"><button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="월요일" data-en-label="Monday"><b data-en="Mon">월</b></button><button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="화요일" data-en-label="Tuesday"><b data-en="Tue">화</b></button><button type="button" role="radio" aria-checked="true" tabindex="0" aria-label="수요일" data-en-label="Wednesday"><b data-en="Wed">수</b></button><button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="목요일" data-en-label="Thursday"><b data-en="Thu">목</b></button><button type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="금요일" data-en-label="Friday"><b data-en="Fri">금</b></button></div>
   </div>
   <p class="cap" data-en="Example view.">예시 화면.</p>
@@ -622,21 +634,21 @@ sup i{font-style:normal;font-size:.6875rem}
         <li><span data-en="Revisions">수정</span><b data-en="One per Short">편당 1회</b></li>
       </ul></div>
       <p class="cost"><span data-en="">월 </span><b data-en="$349">34만 9천 원</b><span data-en=" a month"></span><sup><a href="#fn10">&#8288;10</a></sup></p>
-      <a class="btn" data-mail="service" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%20%EB%AC%B8%EC%9D%98" data-en="Ask about Studio">스튜디오 문의</a>
+      <a class="btn" data-mail="service" data-contact role="link" aria-disabled="true" data-en="Ask about Studio">스튜디오 문의</a>
     </div>
     <div class="fall">
       <h3 data-en="Masterclass">마스터 클래스</h3>
       <p><span data-en="Take the Masterclass. Make your own.">마스터 클래스로 배워 직접 만듭니다.</span><span class="add"><i class="gift" data-en="Bonus">보너스</i> <span data-en="Build a second&nbsp;brain">세컨드 브레인&nbsp;구축</span><small class="only" data-en="Included free with the full&nbsp;set. Not&nbsp;sold&nbsp;separately.">전체&nbsp;묶음에 무료로&nbsp;포함. 따로&nbsp;판매하지&nbsp;않습니다.</small></span></p>
       <div class="worth"><ul class="sum">
-        <li><span data-en="Masterclass, 5 lessons">마스터 클래스 5강</span><b data-en="$379">50만 원</b></li>
+        <li><span data-en="Masterclass, 3 lessons">마스터 클래스 3강</span><b data-en="$339">45만 원</b></li>
         <li><span data-en="Editing skill file">편집 스킬 파일</span><b data-en="$379">50만 원</b></li>
         <li><span data-en="Review skill file">검수 스킬 파일</span><b data-en="$229">30만 원</b></li>
-        <li><span data-en="Setup skill file">셋업 스킬 파일</span><b data-en="$119">15만 원</b></li>
+        <li><span data-en="Setup skill file">셋업 스킬 파일</span><b data-en="$159">20만 원</b></li>
         <li class="was"><span data-en="Total">합계</span><b><s data-en="$1,106">145만 원</s><sup><a href="#fn9">&#8288;9</a></sup></b></li>
       </ul></div>
       <p class="cost"><b data-en="$449">59만 원</b><span>, <bdi style="color:var(--red)" data-en="lifetime">평생</bdi><sup><a href="#fn4">&#8288;4</a><i>, </i><a href="#fn11">&#8288;11</a></sup></span></p>
       <p class="off"><span data-en="Save $657 (about 59% less than buying separately)">따로 살 때보다 86만 원 절약 (약 59% 저렴)</span><sup><a href="#fn9">&#8288;9</a></sup></p>
-      <a class="btn" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EB%A7%88%EC%8A%A4%ED%84%B0%20%ED%81%B4%EB%9E%98%EC%8A%A4%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" data-en="Sign up early">사전 신청하기</a>
+      <a class="btn" data-contact role="link" aria-disabled="true" data-en="Sign up early">사전 신청하기</a>
     </div>
   </div>
   <p class="you" data-en="You: just the final&nbsp;check.">당신은 마지막&nbsp;확인만.</p>
@@ -646,23 +658,23 @@ sup i{font-style:normal;font-size:.6875rem}
     <li data-en="Opening hook">첫 2초 훅</li>
     <li data-en="Typos">오탈자</li>
   </ul>
-  <ul class="ai flow f1"><li data-en="Adding the video">영상 넣기</li><li data-en="Start and end points">시작·끝 잡기</li><li data-en="Skipping intros">인사말 빼기</li><li data-en="Vertical framing">세로 화면</li><li data-en="Scheduling uploads">업로드 예약</li><li class="veil" style="--k:0.025" data-en="Trimming silence">무음 정리</li><li class="veil" style="--k:0.037" data-en="Captions">자막</li><li class="veil" style="--k:0.049" data-en="Cutting repeats">반복 덜어내기</li><li class="veil" style="--k:0.062" data-en="Zooms">확대</li><li class="veil" style="--k:0.076" data-en="Transitions">장면 전환</li><li class="veil" style="--k:0.09" data-en="B-roll">보조 화면</li><li class="veil" style="--k:0.105" data-en="Arrows">화살표 표시</li><li class="veil" style="--k:0.12" data-en="Sound effects">효과음</li><li class="veil" style="--k:0.136" data-en="Color correction">색 보정</li><li class="veil" style="--k:0.152" data-en="Matching brightness">밝기 맞추기</li></ul>
-  <ul class="ai flow f2"><li class="veil" style="--k:0.169" data-en="Sharpness">선명도</li><li class="veil" style="--k:0.186" data-en="Transcribing">받아쓰기</li><li class="veil" style="--k:0.204" aria-hidden="true" data-en="Tdajbrw rsro">븐벙 숭튼</li><li class="veil" style="--k:0.222" aria-hidden="true" data-en="Oees prueoe">벙룐 챙흄룐</li><li class="veil" style="--k:0.24" aria-hidden="true" data-en="Mabgbwo jvmabsra">뎡븐 솝헝</li><li class="veil" style="--k:0.258" aria-hidden="true" data-en="Embeude uoua">겅챙 읍텀</li><li class="veil" style="--k:0.277" aria-hidden="true" data-en="Juvan">켤듕</li><li class="veil" style="--k:0.296" aria-hidden="true" data-en="Fajt uweoboot">콥듕 멥텀냔</li><li class="veil" style="--k:0.316" aria-hidden="true" data-en="Esdeaok bmsasewuuz">튼듕챙 펑롬</li><li class="veil" style="--k:0.335" aria-hidden="true" data-en="Suwgojf japoa">갸묑 텀</li><li class="veil" style="--k:0.355" aria-hidden="true" data-en="Boogo det vbkovuo">솝헝·콥겅 븐흄</li><li class="veil" style="--k:0.375" aria-hidden="true" data-en="Agoaewe wndkbomz">쟌룐 펑룐</li><li class="veil" style="--k:0.396" aria-hidden="true" data-en="Egdvp zjhuafhaz">콥흄눕 벙솝픗</li><li class="veil" style="--k:0.417" aria-hidden="true" data-en="Szozjf rnjtjmau">묑튼 흄뎡쟌</li><li class="veil" style="--k:0.437" aria-hidden="true" data-en="Njmov emhr etoot">펑읍챙·텀춥 룐듕</li><li class="veil" style="--k:0.459" aria-hidden="true" data-en="Dzvsaj odvuhu">젹쟌윰 읍튼춥</li><li class="veil" style="--k:0.48" aria-hidden="true" data-en="Eajdz turau">읍윰 튼룐헝</li></ul>
-  <ul class="ai flow f3"><li class="veil" style="--k:0.502" aria-hidden="true" data-en="Oumsm dhjhtu">텀뎡 픗윰</li><li class="veil" style="--k:0.524" aria-hidden="true" data-en="Jvfwt phwr">겅 쟌 숭튼롬</li><li class="veil" style="--k:0.546" aria-hidden="true" data-en="Unaasnm noeem">룐멥 룐멥</li><li class="veil" style="--k:0.568" aria-hidden="true" data-en="Ohjafdtu beogfu ebentzt">벙븐멥 겅숭 멥숭</li><li class="veil" style="--k:0.59" aria-hidden="true" data-en="Jkepf-beps fbusv">묑눕뎡 듕솝룐 펑숭</li><li class="veil" style="--k:0.613" aria-hidden="true" data-en="Wahnr-eav zfzze">읍냔 냔윰 윰펑</li><li class="veil" style="--k:0.636" aria-hidden="true" data-en="Sprbjze augzb">챙젹 헝눕</li><li class="veil" style="--k:0.659" aria-hidden="true" data-en="Oao-heo nbbbufhhe">룐젹 펑픗</li><li class="veil" style="--k:0.682" aria-hidden="true" data-en="Ajdr enavodu obuog">듕·펑뎡 콥뎡</li><li class="veil" style="--k:0.706" aria-hidden="true" data-en="Uutdjz budee">쟌뎡 헝쟌</li><li class="veil" style="--k:0.729" aria-hidden="true" data-en="Uakav aefjav">흄묑 묑븐</li><li class="veil" style="--k:0.753" aria-hidden="true" data-en="Uvuraubu">켤벙 윰픗</li><li class="veil" style="--k:0.777" aria-hidden="true" data-en="Opejr dgkn">헝켤 멥</li><li class="veil" style="--k:0.801" aria-hidden="true" data-en="Eurveu nauso">룐룐펑</li><li class="veil" style="--k:0.825" aria-hidden="true" data-en="Uorume">챙윰</li><li class="veil" style="--k:0.85" aria-hidden="true" data-en="Heodduevst">냔멥쟌</li><li class="veil" style="--k:0.874" aria-hidden="true" data-en="Fwaufkeju huwsh">뎡벙펑 펑챙</li><li class="veil" style="--k:0.899" aria-hidden="true" data-en="Gwaptpejj wgek">흄솝윰 눕눕</li><li class="veil" style="--k:0.924" aria-hidden="true" data-en="Jhmtt fgd whooutoomor owojgf">갸읍·멥윰 롬헝</li><li class="veil" style="--k:0.949" aria-hidden="true" data-en="Ned astvp">켤춥윰 룐븐</li><li class="veil" style="--k:0.975" aria-hidden="true" data-en="Amuapng dampu uvewn">펑롬 윰 픗펑갸</li><li class="veil" style="--k:1" aria-hidden="true" data-en="Mzppa onwbf">헝콥 챙춥</li></ul>
+  <ul class="ai flow f1"><li data-en="Adding the video">영상 넣기</li><li data-en="Start and end points">시작·끝 잡기</li><li data-en="Skipping intros">인사말 빼기</li><li data-en="Vertical framing">세로 화면</li><li data-en="Saving the file">완성본 저장</li><li class="veil" style="--k:0.025" data-en="Trimming silence">무음 정리</li><li class="veil" style="--k:0.037" data-en="Captions">자막</li><li class="veil" style="--k:0.049" data-en="Cutting repeats">반복 덜어내기</li><li class="veil" style="--k:0.062" data-en="Zooms">확대</li><li class="veil" style="--k:0.076" data-en="Transitions">장면 전환</li><li class="veil" style="--k:0.09" data-en="B-roll">보조 화면</li><li class="veil" style="--k:0.105" data-en="Arrows">화살표 표시</li><li class="veil" style="--k:0.12" data-en="Sound effects">효과음</li><li class="veil" style="--k:0.136" data-en="Color correction">색 보정</li><li class="veil" style="--k:0.152" data-en="Matching brightness">밝기 맞추기</li></ul>
+  <ul class="ai flow f2"><li class="veil" style="--k:0.169" data-en="Sharpness">선명도</li><li class="veil" style="--k:0.186" data-en="Transcribing">받아쓰기</li><li class="veil" style="--k:0.204" data-en="Caption sync">자막 싱크</li><li class="veil" style="--k:0.222" data-en="Line breaks">자막 줄바꿈</li><li class="veil" style="--k:0.24" data-en="Caption position">자막 위치</li><li class="veil" style="--k:0.258" data-en="Caption size">자막 크기</li><li class="veil" style="--k:0.277" data-en="Fonts">글꼴</li><li class="veil" style="--k:0.296" data-en="Text outlines">글자 외곽선</li><li class="veil" style="--k:0.316" data-en="Keyword highlights">핵심어 강조</li><li class="veil" style="--k:0.335" data-en="Missing words">빠진 말</li><li class="veil" style="--k:0.355" data-en="Names and numbers">이름·숫자 대조</li><li class="veil" style="--k:0.375" data-en="Doubled captions">겹친 자막</li><li class="veil" style="--k:0.396" data-en="Noise reduction">노이즈 줄이기</li><li class="veil" style="--k:0.417" data-en="Volume leveling">음량 맞추기</li><li class="veil" style="--k:0.437" data-en="Voice over music">목소리·음악 균형</li><li class="veil" style="--k:0.459" data-en="Effect timing">효과음 타이밍</li><li class="veil" style="--k:0.48" data-en="Audio fades">소리 페이드</li></ul>
+  <ul class="ai flow f3"><li class="veil" style="--k:0.502" data-en="Split screen">화면 분할</li><li class="veil" style="--k:0.524" data-en="Empty bars">빈 띠 없애기</li><li class="veil" style="--k:0.546" data-en="Cropped faces">얼굴 잘림</li><li class="veil" style="--k:0.568" data-en="Captions behind buttons">버튼에 가린 자막</li><li class="veil" style="--k:0.59" data-en="Phone-size check">휴대폰 크기로 보기</li><li class="veil" style="--k:0.613" data-en="Sound-off check">소리 끄고 보기</li><li class="veil" style="--k:0.636" data-en="Context check">앞뒤 맥락</li><li class="veil" style="--k:0.659" data-en="Cut-off sentences">잘린 문장</li><li class="veil" style="--k:0.682" data-en="Hook matches story">훅·본문 일치</li><li class="veil" style="--k:0.706" data-en="Ending check">결말 확인</li><li class="veil" style="--k:0.729" data-en="Black frames">검은 화면</li><li class="veil" style="--k:0.753" data-en="Glitches">깨진 화면</li><li class="veil" style="--k:0.777" data-en="Audio pops">소리 튐</li><li class="veil" style="--k:0.801" data-en="Aspect ratio">화면비</li><li class="veil" style="--k:0.825" data-en="Length">길이</li><li class="veil" style="--k:0.85" data-en="Resolution">해상도</li><li class="veil" style="--k:0.874" data-en="Thumbnail frame">썸네일 장면</li><li class="veil" style="--k:0.899" data-en="Thumbnail text">썸네일 문구</li><li class="veil" style="--k:0.924" data-en="Title and description drafts">제목·설명 초안</li><li class="veil" style="--k:0.949" data-en="Fix notes">수정점 기록</li><li class="veil" style="--k:0.975" data-en="Recheck after fixes">고친 뒤 재검수</li><li class="veil" style="--k:1" data-en="Music check">음악 점검</li></ul>
   <p class="more"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span data-en="And more">그 밖에도 더</span></p>
 </div></section>
 <section id="apply"><div class="wrap"><div class="in">
   <p class="lead"><span data-en="The Masterclass is still in production. We are only taking early sign&#8209;ups, with no payment&nbsp;now.">마스터 클래스는 아직 제작&nbsp;중입니다. 사전&nbsp;신청만 받고 지금은 결제하지&nbsp;않습니다.</span><sup><a href="#fn3">&#8288;3</a></sup></p>
-  <a class="btn" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EB%A7%88%EC%8A%A4%ED%84%B0%20%ED%81%B4%EB%9E%98%EC%8A%A4%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" data-en="Sign up early for the Masterclass">마스터 클래스 사전 신청하기</a>
+  <a class="btn" data-contact role="link" aria-disabled="true" data-en="Sign up early for the Masterclass">마스터 클래스 사전 신청하기</a>
 </div></div></section>
 <footer class="wrap"><ol class="fn">
   <li id="fn1" data-en="The 150 hours are based on the operator's own working time. They do not indicate how much time a student will spend or save.">150시간은 운영자 본인의 작업 시간을 기준으로 한 것이며, 수강생이 들이거나 줄이게 되는 시간을 뜻하지 않습니다.</li>
-  <li id="fn2" data-en="About an hour, and 10–15 minutes per lesson, refer to video length only. Setup and practice time is not included and varies with your environment.">약 1시간과 강의별 10~15분은 영상 길이 기준입니다. 설치와 실습에 걸리는 시간은 포함되지 않으며, 사용 환경에 따라 다릅니다.</li>
+  <li id="fn2" data-en="About 40 minutes in total (about 10 for lesson 1, about 15 each for lessons 2 and 3) refers to video length only. Setup and practice time is not included and varies with your environment.">합계 약 40분(1강 약 10분, 2강과 3강 각 약 15분)은 영상 길이 기준입니다. 설치와 실습에 걸리는 시간은 포함되지 않으며, 사용 환경에 따라 다릅니다.</li>
   <li id="fn3" data-en="The Masterclass, including the items offered separately, is in production. Its structure, content, price, and release date may change, and the release may be canceled. Early sign-up is not a payment or a contract.">마스터 클래스는 따로 신청하는 구성품을 포함해 제작 중이며 구성, 내용, 가격, 출시 시기가 바뀌거나 출시가 취소될 수 있습니다. 사전 신청은 결제나 계약이 아닙니다.</li>
   <li id="fn4" data-en="AI tool subscriptions for the Masterclass and the skill files are not included. Third-party AI services may change their prices, features, and policies, and methods shown in the Masterclass may stop working as shown.">마스터 클래스와 스킬 파일에 필요한 AI 도구 구독료는 별도입니다. 외부 AI 서비스의 요금, 기능, 정책은 바뀔 수 있으며, 그에 따라 마스터 클래스에서 다루는 방법이 그대로 작동하지 않을 수 있습니다.</li>
   <li id="fn5" data-en="On Macs without Homebrew, you’ll need to enter your administrator password once.">Homebrew가 없는 맥은 관리자 비밀번호가 한 번 필요합니다.</li>
   <li id="fn6" data-en="Neither Studio nor Masterclass guarantees views, income, or channel growth. The analysis of 16,913 Shorts (9,155 Korean and 7,758 US, from 108 channels) compares titles, length, and views, not editing (cuts, captions, sound).">스튜디오와 마스터 클래스 모두 조회수, 수익, 채널 성장을 보장하지 않습니다. 16,913편(한국 9,155편·미국 7,758편, 108개 채널) 분석은 제목·길이·조회수를 비교한 것이며 편집(컷·자막·소리) 분석이 아닙니다.</li>
-  <li id="fn7" data-en="The scorecard and the upload schedule are examples. The score shows how closely a video resembles reference videos. It does not predict views.">점수표와 업로드 예약은 예시 화면입니다. 점수는 참고 영상과 닮은 정도이며 조회수 예측이 아닙니다.</li>
+  <li id="fn7" data-en="The scorecard and the posting day picker are examples. You post the video yourself. The score shows how closely a video resembles reference videos. It does not predict views.">점수표와 올릴 날 정하기는 예시 화면입니다. 올리기는 직접 합니다. 점수는 참고 영상과 닮은 정도이며 조회수 예측이 아닙니다.</li>
   <li id="fn8" data-en="“Permanent” assumes the Markdown files are not lost. If you delete or lose them, they may not be recoverable.">‘영원한’은 마크다운 파일이 사라지지 않는다는 가정하의 표현입니다. 파일을 지우거나 잃으면 복구되지 않을 수 있습니다.</li>
   <li id="fn9" data-en="Item prices are the planned prices for each item on its own, and the total is their sum. Nothing has been sold yet, and the total is not a previous selling price. The bonus, building a second brain, is included free with the full set. It is not sold separately and is not counted in the total. The boxes show sample contents; everything is provided as video and files, not physical boxes.">항목별 금액은 하나씩 따로 구매할 때의 예정 가격이고, 합계는 이를 더한 금액입니다. 아직 판매한 적이 없으며, 합계는 이전 판매가를 뜻하지 않습니다. 보너스인 세컨드 브레인 구축은 전체 묶음에 무료로 포함되며, 따로 판매하지 않고 합계에도 넣지 않았습니다. 상자 그림은 구성 예시이며, 실물 상자가 아닌 영상과 파일로 제공합니다.</li>
   <li id="fn10" data-en="The Studio price is based on Plus (5 Shorts a week). Please confirm the scope and price when you contact us.">스튜디오 요금은 플러스(주 5편) 기준입니다. 작업 범위와 요금은 상담할 때 확인해 주세요.</li>
@@ -671,15 +683,16 @@ sup i{font-style:normal;font-size:.6875rem}
   <li id="fn13" data-en="Whoever publishes a video is responsible for music and video copyright, the rights of people shown, and platform policies. The checks do not guarantee that a video is free of infringement or policy violations.">음악과 영상의 저작권, 초상권, 플랫폼 정책을 지킬 책임은 게시하는 사람에게 있습니다. 점검 기능은 권리 침해나 정책 위반이 없음을 보증하지 않습니다.</li>
 </ol><p class="mark" data-en="Rimlight">림라이트</p></footer>
 </main>
+<script src="assets/contact.js"></script>
 <script>
 (() => {
   const $ = s => [...document.querySelectorAll(s)], texts = $('[data-en]');
   const TITLE = {ko: document.title, en: 'On your own, on repeat. | Rimlight'};
   const MAIL = {
-    solo1: {ko: ['[림라이트] 마스터 클래스 5강(50만 원) 사전 신청'], en: ['[Rimlight] Masterclass, 5 lessons ($379) early sign-up']},
+    solo1: {ko: ['[림라이트] 마스터 클래스 3강(45만 원) 사전 신청'], en: ['[Rimlight] Masterclass, 3 lessons ($339) early sign-up']},
     solo2: {ko: ['[림라이트] 편집 스킬 파일(50만 원) 사전 신청'], en: ['[Rimlight] Editing skill file ($379) early sign-up']},
     solo3: {ko: ['[림라이트] 검수 스킬 파일(30만 원) 사전 신청'], en: ['[Rimlight] Review skill file ($229) early sign-up']},
-    solo4: {ko: ['[림라이트] 셋업 스킬 파일(15만 원) 사전 신청'], en: ['[Rimlight] Setup skill file ($119) early sign-up']},
+    solo4: {ko: ['[림라이트] 셋업 스킬 파일(20만 원) 사전 신청'], en: ['[Rimlight] Setup skill file ($159) early sign-up']},
     course: {ko: ['[림라이트] 마스터 클래스 사전 신청'], en: ['[Rimlight] Masterclass early sign-up']},
     service: {
       ko: ['[림라이트] 스튜디오 문의', '영상 링크: \r\n쓰고 싶은 구간(맡기시려면 비워 두세요): \r\n\r\n원하는 요금제: 플러스(주 5편)'],
@@ -693,7 +706,7 @@ sup i{font-style:normal;font-size:.6875rem}
     const lang = l === 'en' ? 'en' : 'ko';
     document.documentElement.lang = lang; document.title = TITLE[lang];
     texts.forEach(e => e.textContent = e.dataset[lang]);
-    $('.btn').forEach(a => {
+    $('.btn[href]').forEach(a => {
       const [subject, body] = MAIL[a.dataset.mail || 'course'][lang];
       a.href = a.href.split('?')[0] + '?subject=' + encodeURIComponent(subject) + (body ? '&body=' + encodeURIComponent(body) : '');
     });

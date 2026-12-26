@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>맡기면 편하게. 배우면 싸게. | 림라이트</title>
+<meta name="description" content="긴 영상을 쇼츠로 만들어 드리는 스튜디오, 직접 만드는 법을 배우는 마스터 클래스.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="림라이트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="맡기면 편하게. 배우면 싸게.">
+<meta property="og:description" content="긴 영상을 쇼츠로 만들어 드리는 스튜디오, 직접 만드는 법을 배우는 마스터 클래스.">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="only light">
 <meta name="darkreader-lock">
@@ -196,6 +202,9 @@ footer .wrap{max-width:1028px;padding-top:20px;padding-bottom:28px}
  .box{--h:min(51vw,364px);--g:4px;margin-top:0;align-items:center}
  sup{top:-.6em;font-size:.75rem}h1 sup{top:-1.3em}
 }
+[data-contact]:not([href]){pointer-events:none}
+.soon{margin-top:14px;font-size:.8125rem;line-height:1.5;color:var(--soft);text-align:center}
+:is([data-contact-on],[data-contact-note])[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -233,7 +242,8 @@ footer .wrap{max-width:1028px;padding-top:20px;padding-bottom:28px}
     <div class="copy">
       <h2 data-en="Studio">스튜디오</h2>
       <p class="sub"><span data-en="Long videos into Shorts.">긴 영상을 쇼츠로.</span><sup><a href="#fn2">&#8288;2</a></sup></p>
-      <div class="acts"><a class="btn" data-page="studio.html" href="studio.html" aria-label="스튜디오 더 알아보기" data-en-label="Learn more about Studio" data-en="Learn more">더 알아보기</a><a class="btn line" data-mail="sample" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EB%AC%B4%EB%A3%8C%20%EC%83%98%ED%94%8C%20%EB%AC%B8%EC%9D%98&amp;body=%EC%98%81%EC%83%81%20%EB%A7%81%ED%81%AC%3A%20%0D%0A%EC%93%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B5%AC%EA%B0%84%28%EB%A7%A1%EA%B8%B0%EC%8B%9C%EB%A0%A4%EB%A9%B4%20%EB%B9%84%EC%9B%8C%20%EB%91%90%EC%84%B8%EC%9A%94%29%3A%20%0D%0A%0D%0A" data-en="Ask for a free sample">무료 샘플 문의하기</a></div>
+      <div class="acts"><a class="btn" data-page="studio.html" href="studio.html" aria-label="스튜디오 더 알아보기" data-en-label="Learn more about Studio" data-en="Learn more">더 알아보기</a><a class="btn line" data-mail="sample" data-contact role="link" aria-disabled="true" data-en="Ask for a free sample">무료 샘플 문의하기</a></div>
+      <p class="soon" data-contact-note data-en="Contact email coming soon">문의 메일 준비 중</p>
     </div>
     <div class="pic edit" role="img" aria-label="편집 화면. 긴 영상의 타임라인에서 파랗게 고른 구간이 세로 쇼츠 한 편이 된다" data-en-label="An editing screen. The part picked in blue on a long video's timeline becomes a vertical Short">
       <div class="desk">
@@ -251,7 +261,7 @@ footer .wrap{max-width:1028px;padding-top:20px;padding-bottom:28px}
     <div class="copy">
       <h2 data-en="Masterclass">마스터 클래스</h2>
       <p class="sub"><span data-en="Your computer. Your&nbsp;own&nbsp;editor.">내 컴퓨터에, 내&nbsp;편집자.</span><sup><a href="#fn3">&#8288;3</a>, <a href="#fn4">&#8288;4</a></sup></p>
-      <div class="acts"><a class="btn" data-page="how.html" href="how.html" aria-label="마스터 클래스 더 알아보기" data-en-label="Learn more about Masterclass" data-en="Learn more">더 알아보기</a><a class="btn line" data-mail="course" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EB%A7%88%EC%8A%A4%ED%84%B0%20%ED%81%B4%EB%9E%98%EC%8A%A4%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" data-en="Sign up early">사전 신청하기</a></div>
+      <div class="acts"><a class="btn" data-page="how.html" href="how.html" aria-label="마스터 클래스 더 알아보기" data-en-label="Learn more about Masterclass" data-en="Learn more">더 알아보기</a><a class="btn line" data-mail="course" data-contact role="link" aria-disabled="true" data-en="Sign up early">사전 신청하기</a></div>
     </div>
     <div class="pic box" aria-hidden="true">
       <img class="ko main" src="assets/pack-course-ko-black.webp" width="1200" height="1760" alt="" loading="lazy">
@@ -272,8 +282,9 @@ footer .wrap{max-width:1028px;padding-top:20px;padding-bottom:28px}
     <li id="fn3" data-en="The Masterclass is in production. Its structure, content, price, and release date may change, and the release may be canceled. Early sign-up is not a payment or a contract. AI tool subscriptions for the Masterclass are not included.">마스터 클래스는 제작 중이며 구성, 내용, 가격, 출시 시기가 바뀌거나 출시가 취소될 수 있습니다. 사전 신청은 결제나 계약이 아닙니다. 마스터 클래스에 필요한 AI 도구 구독료는 별도입니다.</li>
     <li id="fn4" data-en="The boxes show sample contents; everything is provided as video and files, not physical boxes.">상자 그림은 구성 예시이며, 실물 상자가 아닌 영상과 파일로 제공합니다.</li>
   </ol>
-  <p class="by" data-en="Rimlight · Made by Minseong&nbsp;Kim">림라이트 · Made by 김민성</p>
+  <p class="by" data-en="Rimlight">림라이트</p>
 </div></footer>
+<script src="assets/contact.js"></script>
 <script>
 (() => {
   const $ = s => [...document.querySelectorAll(s)], texts = $('[data-en]'), labelled = $('[data-en-label]');
@@ -291,7 +302,7 @@ footer .wrap{max-width:1028px;padding-top:20px;padding-bottom:28px}
     const lang = l === 'en' ? 'en' : 'ko';
     document.documentElement.lang = lang; document.title = TITLE[lang];
     texts.forEach(e => e.textContent = e.dataset[lang]);
-    $('[data-mail]').forEach(a => {
+    $('[data-mail][href]').forEach(a => {
       const [subject, body] = MAIL[a.dataset.mail][lang];
       a.href = a.href.split('?')[0] + '?subject=' + encodeURIComponent(subject) + (body ? '&body=' + encodeURIComponent(body) : '');
     });

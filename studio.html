@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>긴 영상을 쇼츠로. | 림라이트</title>
 <meta name="description" content="쓸 구간만 골라, 세로로 편집해 드립니다. 첫 1개는 무료 샘플.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="림라이트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="긴 영상을 쇼츠로.">
+<meta property="og:description" content="쓸 구간만 골라, 세로로 편집해 드립니다. 첫 1개는 무료 샘플.">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="only light">
 <meta name="darkreader-lock">
@@ -344,11 +349,16 @@ html:has(.view[open]){overflow:hidden}
 .fixes li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:0 48px;align-items:center;padding:40px 0;border-top:1px solid #d2d2d7}
 .fixes h3{font-size:clamp(1.5rem,2.5vw,2.125rem);line-height:1.22;text-wrap:balance}
 .fixes p{margin-top:12px;font-size:1.0625rem;color:var(--soft)}
-.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ba figure{min-width:0}
-.ba img{display:block;width:100%;aspect-ratio:9/10;object-fit:cover}
-.ba figcaption{margin-top:8px;font-size:.875rem;color:var(--soft)}
-.sheet img{display:block;width:100%;height:auto}
+.ba{position:relative;min-width:0;margin:0}
+.ba video{display:block;width:100%;aspect-ratio:1302/672}
+.ba.tall video{aspect-ratio:1302/1138}
+.ba figcaption{display:grid;grid-template-columns:1fr 1fr;gap:1.7%;margin-top:8px;font-size:.875rem;line-height:1.4;color:var(--soft)}
+.snd{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0;padding:0 8px 0 0;border:0;background:none;color:var(--soft);font:inherit;font-size:.875rem;cursor:pointer}
+.snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.snd path:first-child{stroke:none}
+.snd .on,.snd[aria-pressed=true] .off{display:none}
+.snd[aria-pressed=true]{color:#111113}
+.snd[aria-pressed=true] .on{display:inline}
 .case .sec{margin:0;color:#111113;font-size:clamp(4.5rem,13vw,11rem);font-weight:700;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .case .sec small{font-size:.36em;letter-spacing:-.03em}
 .fin{display:block;min-height:0;margin-top:min(20vh,176px);padding:min(14vh,128px) 0;text-align:left}
@@ -370,6 +380,21 @@ html:has(.view[open]){overflow:hidden}
 .fn li{padding-left:.3em}
 .fn li+li{margin-top:7px}
 .fn li:target{color:#111113}
+#faq{min-height:0;padding:0 0 72px}
+#faq h2{font-size:clamp(1.875rem,5vw,3rem)}
+.qs{max-width:760px;margin:40px auto 0;border-bottom:1px solid #d2d2d7;text-align:left}
+.qs details{border-top:1px solid #d2d2d7}
+.qs summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:44px;padding:20px 0;font-size:1.1875rem;font-weight:600;line-height:1.4;list-style:none;cursor:pointer}
+.qs summary::-webkit-details-marker{display:none}
+.qs i{flex:none;width:10px;height:10px;margin:-5px 4px 0 0;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s}
+.qs [open] i{margin-top:5px;transform:rotate(225deg)}
+.qs .a{padding:0 34px 22px 0}
+.qs p{font-size:1.0625rem;line-height:1.55;color:var(--soft);text-wrap:pretty}
+.qs p+p{margin-top:8px}
+@media(prefers-reduced-motion:reduce){.qs i{transition:none}}
+[data-contact]:not([href]){pointer-events:none}
+.soon{margin-top:14px;font-size:.8125rem;line-height:1.5;color:var(--soft);text-align:center}
+:is([data-contact-on],[data-contact-note])[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -392,14 +417,14 @@ html:has(.view[open]){overflow:hidden}
       <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
     </div>
   </nav>
-  <a class="btn" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EB%AC%B4%EB%A3%8C%20%EC%83%98%ED%94%8C%20%EB%AC%B8%EC%9D%98&amp;body=%EC%98%81%EC%83%81%20%EB%A7%81%ED%81%AC%3A%20%0D%0A%EC%93%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B5%AC%EA%B0%84%28%EB%A7%A1%EA%B8%B0%EC%8B%9C%EB%A0%A4%EB%A9%B4%20%EB%B9%84%EC%9B%8C%20%EB%91%90%EC%84%B8%EC%9A%94%29%3A%20%0D%0A%0D%0A" data-en="Free sample">무료 샘플</a>
+  <a class="btn" data-contact role="link" aria-disabled="true" data-en="Free sample">무료 샘플</a>
   <button class="burger" type="button" aria-label="메뉴" data-en-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </div></header>
 <main>
 <section id="top"><div class="pin"><div class="wrap">
   <h1><span data-en="Long videos into Shorts.">긴 영상을 쇼츠로.</span><sup><a href="#fn1">&#8288;1</a></sup></h1>
   <div class="acts">
-    <a class="btn" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EB%AC%B4%EB%A3%8C%20%EC%83%98%ED%94%8C%20%EB%AC%B8%EC%9D%98&amp;body=%EC%98%81%EC%83%81%20%EB%A7%81%ED%81%AC%3A%20%0D%0A%EC%93%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B5%AC%EA%B0%84%28%EB%A7%A1%EA%B8%B0%EC%8B%9C%EB%A0%A4%EB%A9%B4%20%EB%B9%84%EC%9B%8C%20%EB%91%90%EC%84%B8%EC%9A%94%29%3A%20%0D%0A%0D%0A" data-en="Ask for a free sample">무료 샘플 문의하기</a>
+    <a class="btn" data-contact role="link" aria-disabled="true" data-en="Ask for a free sample">무료 샘플 문의하기</a>
     <a class="link" data-page="price.html" href="price.html" data-en="See pricing">요금 보기</a>
   </div>
   <p class="from" data-en="Plans to fit your needs.">다양한 요금으로 제공합니다.</p>
@@ -421,7 +446,7 @@ html:has(.view[open]){overflow:hidden}
   <h2><span data-en="Your two steps.">당신이 할 두&nbsp;단계.</span> <span><span data-en="Send, watch.">보내고,&nbsp;보기.</span><sup><a href="#fn1">&#8288;1</a></sup></span></h2>
   <ol class="steps">
     <li><div class="pic" aria-hidden="true"><img src="assets/desk-30.webp?navy" alt="" width="2000" height="785"></div><span class="num" aria-hidden="true">1</span><div><h3 data-en="Send a video.">영상 보내기.</h3><p data-en="A link or a file. Pick the part, or leave it to us.">링크나 파일이면 됩니다. 구간은 직접 골라도, 맡겨도.</p></div></li>
-    <li><div class="pic" aria-hidden="true"><div class="ph"><img src="assets/phone-27.webp" alt=""><div class="scr"><img data-src="assets/after2-0.jpg" alt=""></div></div></div><span class="num" aria-hidden="true">2</span><div><h3 data-en="One free sample.">무료 샘플 1개.</h3><p data-en="Made from your video. Watch it, then decide.">보내 주신 영상으로 만듭니다. 결정은 보고 나서.</p></div></li>
+    <li><div class="pic" aria-hidden="true"><div class="ph"><img src="assets/phone-27.webp" alt=""><div class="scr"><img data-src="assets/after2-0.jpg" alt=""></div></div></div><span class="num" aria-hidden="true">2</span><div><h3 data-en="One free sample.">무료 샘플 1개.</h3><p data-en="Made from your video. Watch it, then decide.">보내 주신 영상으로 만듭니다. 결정은 보고 나서.</p><p data-en="We email you the finished Short. Just paste the title and description, and&nbsp;post.">완성본은 메일로 보내 드립니다. 제목&#8288;·&#8288;설명까지 붙여 넣고 올리기만&nbsp;하세요.</p></div></li>
   </ol>
   <div class="show" id="samples">
     <div class="reel" role="group" aria-label="영상 종류별 샘플" data-en-label="Samples by video type">
@@ -490,9 +515,9 @@ html:has(.view[open]){overflow:hidden}
 <div class="part" id="fixed"><div class="wrap">
   <h2 data-en="Fixed before it went&nbsp;out.">내보내기 전에 고친&nbsp;것.</h2>
   <ul class="fixes">
-    <li><div><h3 data-en="The price gave itself away early.">가격을 말하기도 전에 화면에 나와 버렸습니다.</h3><p data-en="While the voice was still saying “The chicken cost a whopping…”, the receipt already showed $18. Now the price appears when it is spoken.">“치킨 가격이 무려…”라고 말하는 동안 영수증에 이미 18달러가 보였습니다. 이제는 “18달러입니다”라고 말할 때 가격이 나옵니다.</p></div><div class="ba "><figure><img src="assets/case-fix-1a.webp" alt="" loading="lazy"><figcaption data-en="Before. Price already showing">전. 가격이 벌써 보임</figcaption></figure><figure><img data-src="assets/case-fix-1b.webp" alt="" loading="lazy"><figcaption data-en="After. Price still hidden">후. 아직 안 보임</figcaption></figure></div></li>
-    <li><div><h3 data-en="Two pieces of text at once.">글자 두 개가 한꺼번에 나왔습니다.</h3><p data-en="The original video already had text on it, and our caption landed right below. We switched to a shot without text, so only the caption is left to read.">원본 영상에 있던 글자 바로 밑에 자막이 또 나왔습니다. 글자가 없는 화면으로 바꿔 자막만 읽으면 되게 했습니다.</p></div><div class="ba "><figure><img src="assets/case-fix-2a.webp" alt="" loading="lazy"><figcaption data-en="Before (Korean version). Two texts">전. 글자가 두 개</figcaption></figure><figure><img data-src="assets/case-fix-2b.webp" alt="" loading="lazy"><figcaption data-en="After. Caption only">후. 자막만</figcaption></figure></div></li>
-    <li><div><h3 data-en="Changed so no faces appear.">얼굴이 나오지 않게 바꿨습니다.</h3><p data-en="We replaced every shot with a face using other moments from the same video. Then we checked 51 frames, one every half second.">얼굴이 나오는 화면을 모두 같은 영상의 다른 장면으로 바꿨습니다. 0.5초마다 한 장씩, 51장을 뽑아 남은 얼굴이 없는지 확인했습니다.</p></div><div class="sheet"><img src="assets/case-fix-4.webp" alt="" loading="lazy"></div></li>
+    <li><div><h3 data-en="The price gave itself away early.">가격을 말하기도 전에 화면에 나와 버렸습니다.</h3><p data-en="While the voice was still saying “The chicken cost a whopping…”, the receipt already showed $18. Now the price appears when it is spoken.">“치킨 가격이 무려…”라고 말하는 동안 영수증에 이미 18달러가 보였습니다. 이제는 “18달러입니다”라고 말할 때 가격이 나옵니다.</p></div><figure class="ba"><video data-src="assets/case-fix-1.mp4" data-poster="assets/case-fix-1.jpg" muted loop playsinline preload="none" aria-label="영수증 장면의 고치기 전과 뒤" data-en-label="The receipt shot before and after"></video><figcaption><span data-en="Before. Shown at “whopping”">전. “무려”에서 벌써 보임</span><span data-en="After. Shown when spoken">후. 말할 때 나옴</span></figcaption><button class="snd" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5v5h3.2L10.5 16V4L6.2 7.5z" fill="currentColor"/><path class="on" d="M13 7.2a4 4 0 0 1 0 5.6M15.2 5a7 7 0 0 1 0 10"/><path class="off" d="M13.2 7.8l4.4 4.4M17.6 7.8l-4.4 4.4"/></svg><span data-en="Sound">소리</span></button></figure></li>
+    <li><div><h3 data-en="Two pieces of text at once.">글자 두 개가 한꺼번에 나왔습니다.</h3><p data-en="The original video already had text on it, and our caption landed right below. We switched to a shot without text, so only the caption is left to read.">원본 영상에 있던 글자 바로 밑에 자막이 또 나왔습니다. 글자가 없는 화면으로 바꿔 자막만 읽으면 되게 했습니다.</p></div><figure class="ba tall"><video data-src="assets/case-fix-2.mp4" data-poster="assets/case-fix-2.jpg" muted loop playsinline preload="none" aria-label="글자가 겹친 장면의 고치기 전과 뒤" data-en-label="The two-text shot before and after"></video><figcaption><span data-en="Before. Two texts">전. 글자가 두 개</span><span data-en="After. Caption only">후. 자막만</span></figcaption><button class="snd" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5v5h3.2L10.5 16V4L6.2 7.5z" fill="currentColor"/><path class="on" d="M13 7.2a4 4 0 0 1 0 5.6M15.2 5a7 7 0 0 1 0 10"/><path class="off" d="M13.2 7.8l4.4 4.4M17.6 7.8l-4.4 4.4"/></svg><span data-en="Sound">소리</span></button></figure></li>
+    <li><div><h3 data-en="Changed so no faces appear.">얼굴이 나오지 않게 바꿨습니다.</h3><p data-en="We replaced every shot with a face using other moments from the same video. Then we checked 51 frames, one every half second.">얼굴이 나오는 화면을 모두 같은 영상의 다른 장면으로 바꿨습니다. 0.5초마다 한 장씩, 51장을 뽑아 남은 얼굴이 없는지 확인했습니다.</p></div><figure class="ba tall"><video data-src="assets/case-fix-3.mp4" data-poster="assets/case-fix-3.jpg" muted loop playsinline preload="none" aria-label="얼굴이 나오던 장면의 고치기 전과 뒤" data-en-label="The face shot before and after"></video><figcaption><span data-en="Before. Face in shot (blurred here)">전. 얼굴이 나옴 (여기서는 흐리게 가렸습니다)</span><span data-en="After. Same words, another shot">후. 같은 말에 다른 장면</span></figcaption><button class="snd" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5v5h3.2L10.5 16V4L6.2 7.5z" fill="currentColor"/><path class="on" d="M13 7.2a4 4 0 0 1 0 5.6M15.2 5a7 7 0 0 1 0 10"/><path class="off" d="M13.2 7.8l4.4 4.4M17.6 7.8l-4.4 4.4"/></svg><span data-en="Sound">소리</span></button></figure></li>
     <li><div><h3 data-en="The start was silent for a moment.">시작하고 잠깐 아무 말이 없었습니다.</h3><p data-en="We trimmed that silence, so the voice starts right away.">그 빈 시간을 잘라 내서, 영상이 켜지면 바로 말이 나옵니다.</p></div><p class="sec">0.19<small data-en=" s">초</small></p></li>
   </ul>
 </div></div>
@@ -505,10 +530,27 @@ html:has(.view[open]){overflow:hidden}
 <section id="contact"><div class="wrap" data-rise>
   <h2 data-en="All we need is a link.">필요한 건 영상&nbsp;링크&nbsp;하나.</h2>
   <p class="lead" data-en="We will make you one free sample.">무료 샘플 1개를 만들어 드립니다.</p>
-  <div class="acts"><a class="btn" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EB%AC%B4%EB%A3%8C%20%EC%83%98%ED%94%8C%20%EB%AC%B8%EC%9D%98&amp;body=%EC%98%81%EC%83%81%20%EB%A7%81%ED%81%AC%3A%20%0D%0A%EC%93%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B5%AC%EA%B0%84%28%EB%A7%A1%EA%B8%B0%EC%8B%9C%EB%A0%A4%EB%A9%B4%20%EB%B9%84%EC%9B%8C%20%EB%91%90%EC%84%B8%EC%9A%94%29%3A%20%0D%0A%0D%0A" data-en="Ask for a free sample">무료 샘플 문의하기</a>
+  <div class="acts"><a class="btn" data-contact role="link" aria-disabled="true" data-en="Ask for a free sample">무료 샘플 문의하기</a>
     <a class="link" data-page="price.html" href="price.html" data-en="See pricing">요금 보기</a></div>
-  <a class="mail" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EB%AC%B4%EB%A3%8C%20%EC%83%98%ED%94%8C%20%EB%AC%B8%EC%9D%98&amp;body=%EC%98%81%EC%83%81%20%EB%A7%81%ED%81%AC%3A%20%0D%0A%EC%93%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B5%AC%EA%B0%84%28%EB%A7%A1%EA%B8%B0%EC%8B%9C%EB%A0%A4%EB%A9%B4%20%EB%B9%84%EC%9B%8C%20%EB%91%90%EC%84%B8%EC%9A%94%29%3A%20%0D%0A%0D%0A">jisenmov@gmail.com</a>
-  <p class="by" data-en="Rimlight · Made by Minseong&nbsp;Kim">림라이트 · Made by 김민성</p>
+  <a class="mail" data-contact data-contact-text data-contact-on hidden></a>
+  <p class="soon" data-contact-note data-en="Contact email coming soon">문의 메일 준비 중</p>
+</div></section>
+<section id="faq"><div class="wrap">
+  <h2 data-en="Questions, answered.">자주 묻는 질문.</h2>
+  <div class="qs">
+    <details><summary><span data-en="Is the sample really free?">무료 샘플은 정말 무료인가요?</span><i aria-hidden="true"></i></summary><div class="a"><p data-en="Yes. We make one Short from your video for free. Watch it, then decide.">네. 보내 주신 영상으로 쇼츠 1개를 무료로 만들어 드립니다. 보시고 나서 결정하시면 됩니다.</p></div></details>
+    <details><summary><span data-en="What do I send?">무엇을 보내면 되나요?</span><i aria-hidden="true"></i></summary><div class="a"><p data-en="A link to your video, or the file. If the file is large, send a link.">영상 링크나 파일이면 됩니다. 파일이 크면 링크로 보내 주세요.</p><p data-en="Pick the part to use yourself, or leave it to us.">쓸 구간은 직접 고르셔도 되고, 맡기셔도 됩니다.</p></div></details>
+    <details><summary><span data-en="What do you do for me?">무엇을 해 주나요?</span><i aria-hidden="true"></i></summary><div class="a"><p data-en="We choose the part to use, cut it, add captions, and fit it to a vertical screen. You also get a title and description.">쓸 구간을 고르고, 컷과 자막을 넣어 세로 화면에 맞춥니다. 제목과 설명도 함께 드립니다.</p></div></details>
+    <details><summary><span data-en="How long does it take?">얼마나 걸리나요?</span><i aria-hidden="true"></i></summary><div class="a"><p data-en="Send your original video before 5 p.m. KST on a weekday and we’ll email it to you by the next business day. If you send it after 5 p.m. KST, we can’t guarantee the next business day, but we’ll send it within 2 business days.">평일 오후 5시(한국 시간) 전에 원본을 보내 주시면 다음 영업일까지 메일로 보내 드립니다. 오후 5시 이후에 보내시면 다음 영업일은 보장하기 어렵고, 영업일 2일 안에 보내 드립니다.</p></div></details>
+    <details><summary><span data-en="How do I get the finished Short?">완성본은 어떻게 받나요?</span><i aria-hidden="true"></i></summary><div class="a"><p data-en="We email it to you. We don’t post it for you. Paste in the title and description we send, and post it yourself.">메일로 보내 드립니다. 저희가 대신 올려 드리지는 않습니다. 함께 받은 제목과 설명을 붙여 넣고 직접 올리시면 됩니다.</p></div></details>
+    <details><summary><span data-en="Can I ask for changes?">수정도 되나요?</span><i aria-hidden="true"></i></summary><div class="a"><p data-en="Yes. Each Short includes one revision. If you need more, email us and we’ll go over it with you.">네. 편당 1회 고쳐 드립니다. 더 필요하시면 문의 주세요. 안내해 드립니다.</p></div></details>
+    <details><summary><span data-en="How much is it, and when do I pay?">요금은 얼마이고, 언제 결제하나요?</span><i aria-hidden="true"></i></summary><div class="a"><p data-en="Plans start at $249 a month for 3 Shorts a week. You pay only after you see your free sample.">주 3편 월 24.9만 원부터입니다. 결제는 무료 샘플을 확인하신 뒤에 합니다.</p><p><a class="link" data-page="price.html" href="price.html" data-en="See pricing">요금 보기</a></p></div></details>
+    <details><summary><span data-en="How do refunds and cancellation work?">환불이나 해지는 어떻게 하나요?</span><i aria-hidden="true"></i></summary><div class="a"><p data-en="Before we start production, you get a full refund. On monthly plans, after we start, we refund the rest, minus the Shorts already delivered.">제작을 시작하기 전에는 전액 환불합니다. 월 결제는, 시작한 뒤에는 전달해 드린 편수만큼을 빼고 환불합니다.</p><p data-en="If you cancel a yearly plan early, the months used are charged at the monthly price and the rest is refunded.">연간 결제를 중간에 해지하면, 쓴 달은 월 요금으로 계산하고 나머지를 환불합니다.</p><p data-en="To cancel, email us before your next billing date and you won’t be charged again.">해지는 다음 결제일 전에 메일로 알려 주시면 추가 청구가 없습니다.</p></div></details>
+    <details><summary><span data-en="Do you guarantee views?">조회수를 보장하나요?</span><i aria-hidden="true"></i></summary><div class="a"><p data-en="No. We don’t guarantee views, income, or channel growth.">아니요. 조회수, 수익, 채널 성장은 보장하지 않습니다.</p></div></details>
+    <details><summary><span data-en="Can I send any video?">아무 영상이나 맡겨도 되나요?</span><i aria-hidden="true"></i></summary><div class="a"><p data-en="Send only videos you have the rights to. If other people appear in it, you also need their consent.">본인에게 권리가 있는 영상만 보내 주세요. 다른 사람이 나온다면 출연 동의도 받으셔야 합니다.</p></div></details>
+    <details><summary><span data-en="Do you use AI?">AI로 만드나요?</span><i aria-hidden="true"></i></summary><div class="a"><p data-en="Yes. We work on your video with AI tools. AI checks the result, then a person does the final check.">네. 보내 주신 영상은 AI 도구를 써서 작업합니다. AI로 검수한 뒤, 마지막에는 사람이 직접 확인합니다.</p></div></details>
+  </div>
+  <p class="by" data-en="Rimlight">림라이트</p>
 </div></section>
 <footer class="wrap"><ol class="fn">
   <li id="fn1" data-en="A staged illustration to help explain. It is not an actual screen or an actual product.">이해를 돕기 위해 연출한 장면입니다. 실제 모니터 화면이나 실제 제품이 아닙니다.</li>
@@ -516,6 +558,7 @@ html:has(.view[open]){overflow:hidden}
 </ol></footer>
 </main>
 <dialog class="view" id="view"><div class="frame"><button class="shut" type="button" aria-label="닫기" data-en-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><video muted playsinline loop preload="none"></video></div></dialog>
+<script src="assets/contact.js"></script>
 <script>
 (() => {
   const $ = s => [...document.querySelectorAll(s)];
@@ -1185,8 +1228,13 @@ void main(){
   }
   addEventListener('scroll', () => { if (on && !queued) { queued = true; requestAnimationFrame(tick); } }, {passive: true});
   addEventListener('resize', layout); calm.addEventListener('change', layout); new MutationObserver(name).observe(root, {attributeFilter: ['lang']}); name(); layout();
-  const vids = [...document.querySelectorAll('.duo video,.fin video')], play = v => { v.play().catch(() => {}); };
-  const watch = new IntersectionObserver(es => es.forEach(({target: v, isIntersecting: i}) => { v.seen = i; i && !calm.matches ? play(v) : v.pause(); }), {threshold: .25});
+  const vids = [...document.querySelectorAll('.duo video,.fixes video,.fin video')], play = v => { v.play().catch(() => {}); };
+  const hush = v => { v.muted = true; v.snd.setAttribute('aria-pressed', false); if (calm.matches) v.pause(); };
+  document.querySelectorAll('.fixes .snd').forEach(b => { const v = b.parentNode.querySelector('video'); v.snd = b; b.addEventListener('click', () => {
+    if (!v.muted) return hush(v);
+    vids.forEach(o => { if (o.snd) hush(o); }); v.muted = false; v.currentTime = 0; b.setAttribute('aria-pressed', true); play(v);
+  }); });
+  const watch = new IntersectionObserver(es => es.forEach(({target: v, isIntersecting: i}) => { v.seen = i; i && !calm.matches ? play(v) : v.pause(); if (!i && v.snd) hush(v); }), {threshold: .25});
   vids.forEach(v => watch.observe(v));
   document.querySelectorAll('.duo').forEach(p => { const [a, b] = p.querySelectorAll('video'); b.addEventListener('timeupdate', () => { if (Math.abs(a.currentTime - b.currentTime) > .12 && a.readyState > 1) a.currentTime = b.currentTime; }); });
   vids.forEach(v => v.addEventListener('emptied', () => { if (v.seen && !calm.matches) play(v); }));

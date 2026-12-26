@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>맞춤 요금. | 림라이트</title>
+<meta name="description" content="스튜디오 주 3·5·7편과 마스터 클래스 구성. 시작은 무료 샘플을 보신 뒤에.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="림라이트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="맞춤 요금.">
+<meta property="og:description" content="스튜디오 주 3·5·7편과 마스터 클래스 구성. 시작은 무료 샘플을 보신 뒤에.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="only light">
@@ -364,6 +370,11 @@ sup i{font-style:normal;font-size:.6875rem}
 @media(max-width:799px){.buy .cost>b{line-height:38px}}
 @media(min-width:960px) and (pointer:fine){.each li:not(.sumup){min-height:34px}.each .btn::after{inset:-4px 0}.each li.sumup{min-height:30px}}
 @media(min-width:800px) and (max-width:1339px){.buy:has(.term [aria-checked=false]) .plans .save{border-radius:12px}.buy:has(.term [aria-checked=false]) .save b{display:block}.buy:has(.term [aria-checked=false]) .save b::after{display:none}}
+@media(max-width:799px){.plans>:has(#p7){order:1}.plans>:has(#p5){order:2}.plans>:has(#p3){order:3}}
+[data-contact]:not([href]){pointer-events:none}
+.soon{margin-top:14px;font-size:.8125rem;line-height:1.5;color:var(--soft);text-align:center}
+:is([data-contact-on],[data-contact-note])[hidden]{display:none!important}
+@media(min-width:960px){.buy{grid-template-rows:repeat(6,auto)}.studio{grid-row:1/span 6}}
 </style>
 </head>
 <body>
@@ -386,7 +397,7 @@ sup i{font-style:normal;font-size:.6875rem}
       <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
     </div>
   </nav>
-  <a class="btn" data-mail="sample" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EB%AC%B4%EB%A3%8C%20%EC%83%98%ED%94%8C%20%EB%AC%B8%EC%9D%98&amp;body=%EC%98%81%EC%83%81%20%EB%A7%81%ED%81%AC%3A%20%0D%0A%EC%93%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B5%AC%EA%B0%84%28%EB%A7%A1%EA%B8%B0%EC%8B%9C%EB%A0%A4%EB%A9%B4%20%EB%B9%84%EC%9B%8C%20%EB%91%90%EC%84%B8%EC%9A%94%29%3A%20%0D%0A%0D%0A" data-en="Free sample">무료 샘플</a>
+  <a class="btn" data-mail="sample" data-contact role="link" aria-disabled="true" data-en="Free sample">무료 샘플</a>
   <button class="burger" type="button" aria-label="메뉴" data-en-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </div></header>
 <main>
@@ -407,8 +418,8 @@ sup i{font-style:normal;font-size:.6875rem}
         <div class="name"><label for="p3" data-en="Starter">스타터</label></div>
         <p class="week" data-en="3 Shorts a week">주 3편</p>
         <p class="cost"><b data-en="$249" data-year-en="$249" data-year-ko="24.9만 원">24.9만 원</b><span data-en="/mo" data-year-en="/mo, billed yearly" data-year-ko="월 요금, 연간 결제">월 요금</span></p>
-        <a class="btn apply" data-mail="plan" data-n="3" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%20%EC%8B%A0%EC%B2%AD%20-%20%EC%8A%A4%ED%83%80%ED%84%B0%28%EC%A3%BC%203%ED%8E%B8%29&amp;body=%EC%98%81%EC%83%81%20%EB%A7%81%ED%81%AC%3A%20%0D%0A%EC%93%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B5%AC%EA%B0%84%28%EB%A7%A1%EA%B8%B0%EC%8B%9C%EB%A0%A4%EB%A9%B4%20%EB%B9%84%EC%9B%8C%20%EB%91%90%EC%84%B8%EC%9A%94%29%3A%20%0D%0A%0D%0A%EC%9B%90%ED%95%98%EB%8A%94%20%EC%9A%94%EA%B8%88%EC%A0%9C%3A%20%EC%8A%A4%ED%83%80%ED%84%B0%28%EC%A3%BC%203%ED%8E%B8%29"><span data-en="Get Starter">스타터 신청하기</span></a>
-        <p class="total" data-en="Launch price" data-year-en="$2,988 a year" data-year-ko="연 298만 8천 원">출시 가격</p></div>
+        <a class="btn apply" data-mail="plan" data-n="3" data-contact role="link" aria-disabled="true"><span data-en="Get Starter">스타터 신청하기</span></a>
+        <p class="total" data-en="Launch price">출시 가격</p></div>
       <div class="count"><b data-en="12 Shorts a month">월 12편</b>
         <ul>
           <li data-en="3 a week × 4 weeks">주 3편 × 4주 기준</li>
@@ -422,6 +433,7 @@ sup i{font-style:normal;font-size:.6875rem}
         <h3 data-en="In every plan">모든 요금에 포함</h3>
         <ul>
           <li><i role="img" aria-label="포함" data-en-label="Included"></i><span data-en="Captions, cuts and vertical framing">자막·컷·세로 화면 맞춤</span></li>
+          <li><i role="img" aria-label="포함" data-en-label="Included"></i><span data-en="Finished Shorts by email, with title and&nbsp;description">완성본은 메일로, 제목&#8288;·&#8288;설명까지</span></li>
           <li><i role="img" aria-label="포함" data-en-label="Included"></i><span data-en="One revision per Short">편당 수정 1회</span></li>
           <li><i role="img" aria-label="포함" data-en-label="Included"></i><span data-en="First sample free">첫 샘플 무료</span></li>
           <li><i role="img" aria-label="포함" data-en-label="Included"></i><span data-en="We do the final check">최종 검수는 저희가</span></li>
@@ -432,8 +444,8 @@ sup i{font-style:normal;font-size:.6875rem}
         <div class="name"><label for="p5" data-en="Plus">플러스</label><span class="tag" data-en="Recommended">추천</span></div>
         <p class="week" data-en="5 Shorts a week">주 5편</p>
         <p class="cost"><s data-en="" data-year-en="$349" data-year-ko="34.9만"></s><b data-en="$349" data-year-en="$291" data-year-ko="29.1만 원">34.9만 원</b><span data-en="/mo" data-year-en="/mo, billed yearly" data-year-ko="월 요금, 연간 결제">월 요금</span></p>
-        <a class="btn apply" data-mail="plan" data-n="5" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%20%EC%8B%A0%EC%B2%AD%20-%20%ED%94%8C%EB%9F%AC%EC%8A%A4%28%EC%A3%BC%205%ED%8E%B8%29&amp;body=%EC%98%81%EC%83%81%20%EB%A7%81%ED%81%AC%3A%20%0D%0A%EC%93%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B5%AC%EA%B0%84%28%EB%A7%A1%EA%B8%B0%EC%8B%9C%EB%A0%A4%EB%A9%B4%20%EB%B9%84%EC%9B%8C%20%EB%91%90%EC%84%B8%EC%9A%94%29%3A%20%0D%0A%0D%0A%EC%9B%90%ED%95%98%EB%8A%94%20%EC%9A%94%EA%B8%88%EC%A0%9C%3A%20%ED%94%8C%EB%9F%AC%EC%8A%A4%28%EC%A3%BC%205%ED%8E%B8%29"><span data-en="Get Plus">플러스 신청하기</span></a>
-        <p class="total" data-en="Launch price" data-year-en="$3,490 a year" data-year-ko="연 349만 원">출시 가격</p>
+        <a class="btn apply" data-mail="plan" data-n="5" data-contact role="link" aria-disabled="true"><span data-en="Get Plus">플러스 신청하기</span></a>
+        <p class="total" data-en="Launch price">출시 가격</p>
         <p class="save"><b data-en="Yearly: $291/mo" data-year-en="-17%" data-year-ko="-17%">연간이면 월 29.1만 원</b><span data-en="save $698" data-year-en="Save $698" data-year-ko="69만 8천 원 절약">69만 8천 원 절약</span></p></div>
       <div class="count"><b data-en="20 Shorts a month">월 20편</b>
         <ul>
@@ -448,6 +460,7 @@ sup i{font-style:normal;font-size:.6875rem}
         <h3 data-en="In every plan">모든 요금에 포함</h3>
         <ul>
           <li><i role="img" aria-label="포함" data-en-label="Included"></i><span data-en="Captions, cuts and vertical framing">자막·컷·세로 화면 맞춤</span></li>
+          <li><i role="img" aria-label="포함" data-en-label="Included"></i><span data-en="Finished Shorts by email, with title and&nbsp;description">완성본은 메일로, 제목&#8288;·&#8288;설명까지</span></li>
           <li><i role="img" aria-label="포함" data-en-label="Included"></i><span data-en="One revision per Short">편당 수정 1회</span></li>
           <li><i role="img" aria-label="포함" data-en-label="Included"></i><span data-en="First sample free">첫 샘플 무료</span></li>
           <li><i role="img" aria-label="포함" data-en-label="Included"></i><span data-en="We do the final check">최종 검수는 저희가</span></li>
@@ -458,8 +471,8 @@ sup i{font-style:normal;font-size:.6875rem}
         <div class="name"><label for="p7" data-en="Pro">프로</label><span class="tag" data-en="Best value">편당 최저가</span></div>
         <p class="week" data-en="7 Shorts a week">주 7편</p>
         <p class="cost"><s data-en="" data-year-en="$449" data-year-ko="44.9만"></s><b data-en="$449" data-year-en="$337" data-year-ko="33.7만 원">44.9만 원</b><span data-en="/mo" data-year-en="/mo, billed yearly" data-year-ko="월 요금, 연간 결제">월 요금</span></p>
-        <a class="btn apply" data-mail="plan" data-n="7" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%20%EC%8B%A0%EC%B2%AD%20-%20%ED%94%84%EB%A1%9C%28%EC%A3%BC%207%ED%8E%B8%29&amp;body=%EC%98%81%EC%83%81%20%EB%A7%81%ED%81%AC%3A%20%0D%0A%EC%93%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B5%AC%EA%B0%84%28%EB%A7%A1%EA%B8%B0%EC%8B%9C%EB%A0%A4%EB%A9%B4%20%EB%B9%84%EC%9B%8C%20%EB%91%90%EC%84%B8%EC%9A%94%29%3A%20%0D%0A%0D%0A%EC%9B%90%ED%95%98%EB%8A%94%20%EC%9A%94%EA%B8%88%EC%A0%9C%3A%20%ED%94%84%EB%A1%9C%28%EC%A3%BC%207%ED%8E%B8%29"><span data-en="Get Pro">프로 신청하기</span></a>
-        <p class="total" data-en="Launch price" data-year-en="$4,041 a year" data-year-ko="연 404만 1천 원">출시 가격</p>
+        <a class="btn apply" data-mail="plan" data-n="7" data-contact role="link" aria-disabled="true"><span data-en="Get Pro">프로 신청하기</span></a>
+        <p class="total" data-en="Launch price">출시 가격</p>
         <p class="save"><b data-en="Yearly: $337/mo" data-year-en="-25%" data-year-ko="-25%">연간이면 월 33.7만 원</b><span data-en="save $1,347" data-year-en="Save $1,347" data-year-ko="134만 7천 원 절약">134만 7천 원 절약</span></p></div>
       <div class="count"><b data-en="28 Shorts a month">월 28편</b>
         <ul>
@@ -474,30 +487,32 @@ sup i{font-style:normal;font-size:.6875rem}
         <h3 data-en="In every plan">모든 요금에 포함</h3>
         <ul>
           <li><i role="img" aria-label="포함" data-en-label="Included"></i><span data-en="Captions, cuts and vertical framing">자막·컷·세로 화면 맞춤</span></li>
+          <li><i role="img" aria-label="포함" data-en-label="Included"></i><span data-en="Finished Shorts by email, with title and&nbsp;description">완성본은 메일로, 제목&#8288;·&#8288;설명까지</span></li>
           <li><i role="img" aria-label="포함" data-en-label="Included"></i><span data-en="One revision per Short">편당 수정 1회</span></li>
           <li><i role="img" aria-label="포함" data-en-label="Included"></i><span data-en="First sample free">첫 샘플 무료</span></li>
           <li><i role="img" aria-label="포함" data-en-label="Included"></i><span data-en="We do the final check">최종 검수는 저희가</span></li>
         </ul></div>
     </li>
   </ul>
-  <a class="btn" data-mail="sample" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EB%AC%B4%EB%A3%8C%20%EC%83%98%ED%94%8C%20%EB%AC%B8%EC%9D%98&amp;body=%EC%98%81%EC%83%81%20%EB%A7%81%ED%81%AC%3A%20%0D%0A%EC%93%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B5%AC%EA%B0%84%28%EB%A7%A1%EA%B8%B0%EC%8B%9C%EB%A0%A4%EB%A9%B4%20%EB%B9%84%EC%9B%8C%20%EB%91%90%EC%84%B8%EC%9A%94%29%3A%20%0D%0A%0D%0A" data-en="Ask for a free sample">무료 샘플 문의하기</a>
+  <a class="btn" data-mail="sample" data-contact role="link" aria-disabled="true" data-en="Ask for a free sample">무료 샘플 문의하기</a>
+  <p class="soon" data-contact-note data-en="Contact email coming soon">문의 메일 준비 중</p>
   </div>
   <div class="mc">
     <div class="side"><h2 data-en="Masterclass">마스터 클래스</h2></div>
     <div class="mbox">
       <div class="head">
         <div class="name"><b data-en="Full set">전체 묶음</b><span class="tag"><span data-en="∞ No per&#8209;video limit">∞ 편수 제한 없음</span></span><sup><a href="#fn1">&#8288;1</a></sup></div>
-        <p class="week" data-en="5 lessons and 3 skill files">5강과 스킬 파일 3개</p>
+        <p class="week" data-en="3 lessons and 3 skill files">3강과 스킬 파일 3개</p>
         <p class="cost"><b data-en="$449">59만 원</b><span class="apart"><span data-en="Separately">따로 사면</span> <s data-en="$1,106">145만 원</s><sup><a href="#fn2">&#8288;2</a></sup></span><span class="life"><span data-en="lifetime">평생</span><sup><a href="#fn3">&#8288;3</a></sup></span></p>
-        <a class="btn apply" data-mail="course" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EB%A7%88%EC%8A%A4%ED%84%B0%20%ED%81%B4%EB%9E%98%EC%8A%A4%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" data-en="Sign up early">사전 신청하기</a>
+        <a class="btn apply" data-mail="course" data-contact role="link" aria-disabled="true" data-en="Sign up early">사전 신청하기</a>
         <p class="total"><span data-en="Only early sign-up is open now, with no payment.">지금은 사전 신청만 받으며 결제하지 않습니다.</span><sup><a href="#fn4">&#8288;4</a></sup></p>
         <p class="save"><span data-en="Save $657 (about 59% less)">86만 원 절약 (약 59% 저렴)</span></p></div>
       <div class="each"><p class="bonus"><b><i data-en="Bonus">보너스</i> <span data-en="Build a second&nbsp;brain">세컨드 브레인&nbsp;구축</span></b><span data-en="Included free with the full&nbsp;set. Not&nbsp;sold&nbsp;separately.">전체&nbsp;묶음에 무료로&nbsp;포함. 따로&nbsp;판매하지&nbsp;않습니다.</span></p><h3 data-en="Each on its own">하나씩 따로 하면</h3>
         <ul>
-          <li><div><span data-en="Masterclass, 5 lessons">마스터 클래스 5강</span><b data-en="$379">50만 원</b></div><a class="btn" data-mail="solo1" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EB%A7%88%EC%8A%A4%ED%84%B0%20%ED%81%B4%EB%9E%98%EC%8A%A4%205%EA%B0%95%2850%EB%A7%8C%20%EC%9B%90%29%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" aria-label="마스터 클래스 5강 사전 신청하기" data-en-label="Sign up early: Masterclass, 5 lessons" data-en="Sign up early">사전 신청</a></li>
-          <li><div><span data-en="Editing skill file">편집 스킬 파일</span><b data-en="$379">50만 원</b></div><a class="btn" data-mail="solo2" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%ED%8E%B8%EC%A7%91%20%EC%8A%A4%ED%82%AC%20%ED%8C%8C%EC%9D%BC%2850%EB%A7%8C%20%EC%9B%90%29%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" aria-label="편집 스킬 파일 사전 신청하기" data-en-label="Sign up early: Editing skill file" data-en="Sign up early">사전 신청</a></li>
-          <li><div><span data-en="Review skill file">검수 스킬 파일</span><b data-en="$229">30만 원</b></div><a class="btn" data-mail="solo3" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EA%B2%80%EC%88%98%20%EC%8A%A4%ED%82%AC%20%ED%8C%8C%EC%9D%BC%2830%EB%A7%8C%20%EC%9B%90%29%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" aria-label="검수 스킬 파일 사전 신청하기" data-en-label="Sign up early: Review skill file" data-en="Sign up early">사전 신청</a></li>
-          <li><div><span data-en="Setup skill file">셋업 스킬 파일</span><b data-en="$119">15만 원</b></div><a class="btn" data-mail="solo4" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EC%85%8B%EC%97%85%20%EC%8A%A4%ED%82%AC%20%ED%8C%8C%EC%9D%BC%2815%EB%A7%8C%20%EC%9B%90%29%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" aria-label="셋업 스킬 파일 사전 신청하기" data-en-label="Sign up early: Setup skill file" data-en="Sign up early">사전 신청</a></li>
+          <li><div><span data-en="Masterclass, 3 lessons">마스터 클래스 3강</span><b data-en="$339">45만 원</b></div><a class="btn" data-mail="solo1" data-contact role="link" aria-disabled="true" aria-label="마스터 클래스 3강 사전 신청하기" data-en-label="Sign up early: Masterclass, 3 lessons" data-en="Sign up early">사전 신청</a></li>
+          <li><div><span data-en="Editing skill file">편집 스킬 파일</span><b data-en="$379">50만 원</b></div><a class="btn" data-mail="solo2" data-contact role="link" aria-disabled="true" aria-label="편집 스킬 파일 사전 신청하기" data-en-label="Sign up early: Editing skill file" data-en="Sign up early">사전 신청</a></li>
+          <li><div><span data-en="Review skill file">검수 스킬 파일</span><b data-en="$229">30만 원</b></div><a class="btn" data-mail="solo3" data-contact role="link" aria-disabled="true" aria-label="검수 스킬 파일 사전 신청하기" data-en-label="Sign up early: Review skill file" data-en="Sign up early">사전 신청</a></li>
+          <li><div><span data-en="Setup skill file">셋업 스킬 파일</span><b data-en="$159">20만 원</b></div><a class="btn" data-mail="solo4" data-contact role="link" aria-disabled="true" aria-label="셋업 스킬 파일 사전 신청하기" data-en-label="Sign up early: Setup skill file" data-en="Sign up early">사전 신청</a></li>
           <li class="sumup"><span data-en="Total">합계</span><b><span data-en="$1,106">145만 원</span><sup><a href="#fn2">&#8288;2</a></sup></b></li>
         </ul>
         <p><span data-en="AI tool subscriptions not&nbsp;included">AI 도구 구독료&nbsp;별도</span><sup><a href="#fn5">&#8288;5</a></sup></p></div>
@@ -514,9 +529,9 @@ sup i{font-style:normal;font-size:.6875rem}
     </tr></thead>
     <tbody>
       <tr class="k"><th colspan="2" data-en="What you do">내가 할 일</th></tr>
-      <tr class="v"><td class="edge"><span data-en="Send a link or a&nbsp;file">영상 링크나 파일&nbsp;보내기</span><span class="why" data-en="Just send it.&nbsp;Done.">보내기만 하면&nbsp;끝</span></td><td class="dim" data-en="Just the final&nbsp;check">마지막&nbsp;확인만</td></tr>
+      <tr class="v"><td class="edge"><span data-en="Send a link or a&nbsp;file">영상 링크나 파일&nbsp;보내기</span><span class="why" data-en="We email it back. You just&nbsp;post.">메일로 받아 올리면&nbsp;끝</span></td><td class="dim" data-en="Just the final&nbsp;check">마지막&nbsp;확인만</td></tr>
       <tr class="k"><th colspan="2" data-en="What you get">받는 것</th></tr>
-      <tr class="v got"><td class="edge"><span data-en="5 finished Shorts a&nbsp;week (Plus)">완성된 쇼츠 주&nbsp;5편 (플러스)</span><span class="why"><span data-en="About 20 finished a&nbsp;month">월 약 20편&nbsp;완성</span><sup><a href="#fn7">&#8288;7</a></sup></span><small data-en="One revision per&nbsp;Short">편당 수정 1회</small></td><td class="dim"><span data-en="5 video lessons, about&nbsp;an&nbsp;hour">마스터&nbsp;클래스 5강, 약&nbsp;1시간</span><sup><a href="#fn8">&#8288;8</a></sup><small data-en="Editing, review and setup skill&nbsp;files">편집·검수·셋업 스킬&nbsp;파일</small><small data-en="Bonus: build a second&nbsp;brain, included&nbsp;free">보너스: 세컨드&nbsp;브레인 구축 무료&nbsp;포함</small></td></tr>
+      <tr class="v got"><td class="edge"><span data-en="5 finished Shorts a&nbsp;week (Plus)">완성된 쇼츠 주&nbsp;5편 (플러스)</span><span class="why"><span data-en="About 20 finished a&nbsp;month">월 약 20편&nbsp;완성</span><sup><a href="#fn7">&#8288;7</a></sup></span><small data-en="One revision per&nbsp;Short">편당 수정 1회</small></td><td class="dim"><span data-en="3 video lessons, about&nbsp;40&nbsp;min">마스터&nbsp;클래스 3강, 약&nbsp;40분</span><sup><a href="#fn8">&#8288;8</a></sup><small data-en="Editing, review and setup skill&nbsp;files">편집·검수·셋업 스킬&nbsp;파일</small><small data-en="Bonus: build a second&nbsp;brain, included&nbsp;free">보너스: 세컨드&nbsp;브레인 구축 무료&nbsp;포함</small></td></tr>
       <tr class="k"><th colspan="2" data-en="How many Shorts">편수</th></tr>
       <tr class="v tiles"><td><span class="many" aria-hidden="true"></span><small data-en="260 a&nbsp;year (5&nbsp;×&nbsp;52&nbsp;weeks)">1년 260편 (주&nbsp;5편&nbsp;×&nbsp;52주)</small><small class="key" data-en="1&nbsp;tile = 1&nbsp;video">타일 1개 = 영상 1편</small></td><td class="inf"><span class="glow"><svg class="halo far" viewBox="0 0 120 60" aria-hidden="true"><path d="M60 30C48 12 38 6 28 6a24 24 0 0 0 0 48c10 0 20-6 32-24S82 6 92 6a24 24 0 0 1 0 48C82 54 72 48 60 30Z" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/></svg><svg class="halo" viewBox="0 0 120 60" aria-hidden="true"><path d="M60 30C48 12 38 6 28 6a24 24 0 0 0 0 48c10 0 20-6 32-24S82 6 92 6a24 24 0 0 1 0 48C82 54 72 48 60 30Z" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/></svg><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M60 30C48 12 38 6 28 6a24 24 0 0 0 0 48c10 0 20-6 32-24S82 6 92 6a24 24 0 0 1 0 48C82 54 72 48 60 30Z" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/></svg></span><b data-en="No per&#8209;video limit">편수 제한 없음</b><sup><a href="#fn1">&#8288;1</a></sup></td></tr>
       <tr class="k"><th colspan="2" data-en="Do I need to learn it?">배워야 하나</th></tr>
@@ -531,8 +546,8 @@ sup i{font-style:normal;font-size:.6875rem}
       <tr class="v"><td class="edge"><span data-en="After you see a free&nbsp;sample">무료 샘플을 보신&nbsp;뒤</span><span class="why" data-en="Available&nbsp;now">지금 시작&nbsp;가능</span></td><td class="dim"><span data-en="Early sign&#8209;up only for&nbsp;now">지금은 사전&nbsp;신청만</span><sup><a href="#fn4">&#8288;4</a></sup></td></tr>
     </tbody>
     <tfoot><tr>
-      <td><a class="btn" data-mail="service" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%20%EB%AC%B8%EC%9D%98" data-en="Studio inquiry">스튜디오 문의</a></td>
-      <td><a class="btn" href="mailto:jisenmov@gmail.com?subject=%5B%EB%A6%BC%EB%9D%BC%EC%9D%B4%ED%8A%B8%5D%20%EB%A7%88%EC%8A%A4%ED%84%B0%20%ED%81%B4%EB%9E%98%EC%8A%A4%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD" data-en="Sign up early">사전 신청하기</a></td>
+      <td><a class="btn" data-mail="service" data-contact role="link" aria-disabled="true" data-en="Studio inquiry">스튜디오 문의</a></td>
+      <td><a class="btn" data-contact role="link" aria-disabled="true" data-en="Sign up early">사전 신청하기</a></td>
     </tr></tfoot>
   </table>
 </div></section>
@@ -554,7 +569,7 @@ sup i{font-style:normal;font-size:.6875rem}
       <li data-en="Anything else follows applicable law.">그 밖의 사항은 관련 법령을 따릅니다.</li>
     </ul></div>
   </div>
-  <p class="ask"><span data-en="Questions">문의</span> <a href="mailto:jisenmov@gmail.com">jisenmov@gmail.com</a></p>
+  <p class="ask" data-contact-on hidden><span data-en="Questions">문의</span> <a data-contact data-contact-text></a></p>
 </div></section>
 <footer class="wrap"><ol class="fn">
   <li id="fn1" data-en="This means the seller sets no limit on the number of videos. How many you can actually make depends on your computer, your time, and the prices and usage limits of the AI services you use.">판매하는 쪽에서 편수를 제한하지 않는다는 뜻입니다. 실제로 만들 수 있는 편수는 컴퓨터 성능, 시간, 이용하는 AI 서비스의 요금과 사용 한도에 따라 달라집니다.</li>
@@ -564,18 +579,19 @@ sup i{font-style:normal;font-size:.6875rem}
   <li id="fn5" data-en="AI tool subscriptions for the Masterclass and the skill files are not included. Third-party AI services may change their prices, features, and policies, and methods shown in the Masterclass may stop working as shown.">마스터 클래스와 스킬 파일에 필요한 AI 도구 구독료는 별도입니다. 외부 AI 서비스의 요금, 기능, 정책은 바뀔 수 있으며, 그에 따라 마스터 클래스에서 다루는 방법이 그대로 작동하지 않을 수 있습니다.</li>
   <li id="fn6" data-en="Neither Studio nor Masterclass guarantees views, income, or channel growth.">스튜디오와 마스터 클래스 모두 조회수, 수익, 채널 성장을 보장하지 않습니다.</li>
   <li id="fn7" data-en="The Studio price is based on Plus (5 Shorts a week). About 20 a month counts 4 weeks. Please confirm the scope and price when you contact us.">스튜디오 요금은 플러스(주 5편) 기준입니다. 월 약 20편은 4주로 계산한 수입니다. 작업 범위와 요금은 상담할 때 확인해 주세요.</li>
-  <li id="fn8" data-en="About an hour, and 10–15 minutes per lesson, refer to video length only. Setup and practice time is not included and varies with your environment.">약 1시간과 강의별 10~15분은 영상 길이 기준입니다. 설치와 실습에 걸리는 시간은 포함되지 않으며, 사용 환경에 따라 다릅니다.</li>
+  <li id="fn8" data-en="About 40 minutes in total (about 10 for lesson 1, about 15 each for lessons 2 and 3) refers to video length only. Setup and practice time is not included and varies with your environment.">합계 약 40분(1강 약 10분, 2강과 3강 각 약 15분)은 영상 길이 기준입니다. 설치와 실습에 걸리는 시간은 포함되지 않으며, 사용 환경에 따라 다릅니다.</li>
 </ol><p class="mark" data-en="Rimlight">림라이트</p></footer>
 </main>
+<script src="assets/contact.js"></script>
 <script>
 (() => {
   const $ = s => [...document.querySelectorAll(s)], texts = $('[data-en]');
   const TITLE = {ko: document.title, en: 'Plans that fit. | Rimlight'};
   const MAIL = {
-    solo1: {ko: ['[림라이트] 마스터 클래스 5강(50만 원) 사전 신청'], en: ['[Rimlight] Masterclass, 5 lessons ($379) early sign-up']},
+    solo1: {ko: ['[림라이트] 마스터 클래스 3강(45만 원) 사전 신청'], en: ['[Rimlight] Masterclass, 3 lessons ($339) early sign-up']},
     solo2: {ko: ['[림라이트] 편집 스킬 파일(50만 원) 사전 신청'], en: ['[Rimlight] Editing skill file ($379) early sign-up']},
     solo3: {ko: ['[림라이트] 검수 스킬 파일(30만 원) 사전 신청'], en: ['[Rimlight] Review skill file ($229) early sign-up']},
-    solo4: {ko: ['[림라이트] 셋업 스킬 파일(15만 원) 사전 신청'], en: ['[Rimlight] Setup skill file ($119) early sign-up']},
+    solo4: {ko: ['[림라이트] 셋업 스킬 파일(20만 원) 사전 신청'], en: ['[Rimlight] Setup skill file ($159) early sign-up']},
     course: {ko: ['[림라이트] 마스터 클래스 사전 신청'], en: ['[Rimlight] Masterclass early sign-up']},
     sample: {
       ko: ['[림라이트] 무료 샘플 문의', '영상 링크: \r\n쓰고 싶은 구간(맡기시려면 비워 두세요): \r\n\r\n'],
@@ -600,7 +616,7 @@ sup i{font-style:normal;font-size:.6875rem}
   const NAME = {3: {ko: '스타터', en: 'Starter'}, 5: {ko: '플러스', en: 'Plus'}, 7: {ko: '프로', en: 'Pro'}};
   const planName = n => (lang === 'ko' ? `${NAME[n].ko}(주 ${n}편)` : `${NAME[n].en} (${n} Shorts a week)`) + (yearly ? (lang === 'ko' ? ', 연간' : ', yearly') : '');
   const planLine = n => (lang === 'ko' ? '원하는 요금제: ' : 'Plan: ') + planName(n);
-  const mails = () => $('.btn').forEach(a => {
+  const mails = () => $('.btn[href]').forEach(a => {
     const kind = a.dataset.mail || 'course', n = a.dataset.n;
     const [subject, body = ''] = kind !== 'plan' ? MAIL[kind][lang]
       : [lang === 'ko' ? `[림라이트] 스튜디오 신청 - ${planName(n)}` : `[Rimlight] Studio sign-up - ${planName(n)}`, MAIL.sample[lang][1] + planLine(n)];
@@ -647,6 +663,14 @@ sup i{font-style:normal;font-size:.6875rem}
   let saved = null;
   try { saved = localStorage.getItem('lang'); } catch (e) {}
   setLang(new URLSearchParams(location.search).get('lang') || saved || 'ko');
+})();
+</script>
+<script>
+(() => {
+  const list = document.querySelector('.plans'), up = [...list.children], narrow = matchMedia('(max-width:799px)');
+  const sort = () => list.append(...(narrow.matches ? [...up].reverse() : up));
+  if (narrow.matches) sort();
+  narrow.addEventListener('change', sort);
 })();
 </script>
 </body>
