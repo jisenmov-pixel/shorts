@@ -1,4 +1,4 @@
-const CONTACT_EMAIL = 'jisenmov@gmail.com';
+const CONTACT_EMAIL = '';
 if (CONTACT_EMAIL) {
   const all = s => document.querySelectorAll(s);
   all('[data-contact]').forEach(a => { a.href = 'mailto:' + CONTACT_EMAIL; a.removeAttribute('role'); a.removeAttribute('aria-disabled'); });
