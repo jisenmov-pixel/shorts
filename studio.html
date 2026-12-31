@@ -321,7 +321,7 @@ html:has(.view[open]){overflow:hidden}
 .line .t{position:absolute;top:calc(var(--a) + 10px);font-size:.8125rem;line-height:1.3;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
 .line .t.end{right:0}
 .line .t.name{color:#111113}
-.line .tile{position:absolute;left:0;top:0;overflow:hidden;background:#d5d5db url(assets/case-cuts.webp) no-repeat;will-change:transform}
+.line .tile{position:absolute;left:0;top:0;overflow:hidden;background:#d5d5db url(assets/chamisl-case-cuts.webp) no-repeat;will-change:transform}
 .line .tile.hook{z-index:2}
 .tell{position:relative;min-height:3.2em;margin-top:22px;font-size:clamp(1.1875rem,2vw,1.625rem);line-height:1.4;font-weight:600;letter-spacing:-.02em}
 .tell p{position:absolute;inset:0;opacity:0;transition:opacity .3s}
@@ -359,8 +359,18 @@ html:has(.view[open]){overflow:hidden}
 .snd .on,.snd[aria-pressed=true] .off{display:none}
 .snd[aria-pressed=true]{color:#111113}
 .snd[aria-pressed=true] .on{display:inline}
-.case .sec{margin:0;color:#111113;font-size:clamp(4.5rem,13vw,11rem);font-weight:700;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
-.case .sec small{font-size:.36em;letter-spacing:-.03em}
+.case .sec{margin:0;color:#111113;font-size:clamp(4.5rem,13vw,11rem);font-weight:700;line-height:1;letter-spacing:.02em}
+.case .sec small{margin-left:.16em;font-size:.36em;letter-spacing:.02em}
+#review{position:relative;min-height:0;padding:clamp(72px,12vh,120px) 0;background:#000;color:#f6f6f8;text-align:center}
+#review h2{font-size:var(--mid)}
+#review h2 b{font-weight:inherit;color:var(--pop)}
+.review{max-width:520px;margin:clamp(28px,5vh,44px) auto 0;padding:28px;border:1px solid #2c2c31;border-radius:20px;background:#111114;text-align:left}
+.review figcaption{display:flex;align-items:center;gap:12px}
+.review .av{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:#2c2c31;font-weight:700}
+.review figcaption a{display:block;font-weight:700;color:inherit;text-decoration:none}
+.review figcaption a:hover{text-decoration:underline;text-underline-offset:3px}
+.review small{display:block;font-size:.875rem;color:#a3a3aa}
+.review blockquote{margin-top:18px;font-size:1.0625rem;line-height:1.75;color:#d6d6db;word-break:keep-all}
 .fin{display:block;min-height:0;margin-top:min(20vh,176px);padding:min(14vh,128px) 0;text-align:left}
 .fin .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 clamp(40px,8vw,112px);align-items:center}
 .fin video{display:block;height:min(76vh,720px);aspect-ratio:9/16;background:#000;outline:1px solid #2c2c2f}
@@ -445,8 +455,8 @@ html:has(.view[open]){overflow:hidden}
 <section id="how" class="dark"><div class="pin"><div class="wrap">
   <h2><span data-en="Your two steps.">당신이 할 두&nbsp;단계.</span> <span><span data-en="Send, watch.">보내고,&nbsp;보기.</span><sup><a href="#fn1">&#8288;1</a></sup></span></h2>
   <ol class="steps">
-    <li><div class="pic" aria-hidden="true"><img src="assets/desk-30.webp?navy" alt="" width="2000" height="785"></div><span class="num" aria-hidden="true">1</span><div><h3 data-en="Send a video.">영상 보내기.</h3><p data-en="A link or a file. Pick the part, or leave it to us.">링크나 파일이면 됩니다. 구간은 직접 골라도, 맡겨도.</p></div></li>
-    <li><div class="pic" aria-hidden="true"><div class="ph"><img src="assets/phone-27.webp" alt=""><div class="scr"><img data-src="assets/after2-0.jpg" alt=""></div></div></div><span class="num" aria-hidden="true">2</span><div><h3 data-en="One free sample.">무료 샘플 1개.</h3><p data-en="Made from your video. Watch it, then decide.">보내 주신 영상으로 만듭니다. 결정은 보고 나서.</p><p data-en="We email you the finished Short. Just paste the title and description, and&nbsp;post.">완성본은 메일로 보내 드립니다. 제목&#8288;·&#8288;설명까지 붙여 넣고 올리기만&nbsp;하세요.</p></div></li>
+    <li><div class="pic" aria-hidden="true"><img src="assets/desk-30.webp?navy" alt="" width="2000" height="785"></div><span class="num" aria-hidden="true">1</span><div><h3 data-en="Send a video.">영상 보내기.</h3><p data-en="A link or a file. We can pick the part.">링크나 파일. 구간은 맡겨도.</p></div></li>
+    <li><div class="pic" aria-hidden="true"><div class="ph"><img src="assets/phone-27.webp" alt=""><div class="scr"><img data-src="assets/after2-0.jpg" alt=""></div></div></div><span class="num" aria-hidden="true">2</span><div><h3 data-en="One free sample.">무료 샘플 1개.</h3><p data-en="Watch it, then decide.">보고 나서 결정하세요.</p><p data-en="Short, title and description by email. Just&nbsp;post.">완성본과 제목&#8288;·&#8288;설명을 메일로. 올리기만&nbsp;하세요.</p></div></li>
   </ol>
   <div class="show" id="samples">
     <div class="reel" role="group" aria-label="영상 종류별 샘플" data-en-label="Samples by video type">
@@ -464,68 +474,63 @@ html:has(.view[open]){overflow:hidden}
   </div>
 </div></div></section>
 </div>
+<section id="review"><div class="wrap" data-rise>
+  <h2><span data-en="From someone who">먼저 받아 본 분의</span> <b data-en="got one first.">후기.</b></h2>
+  <figure class="review">
+    <figcaption><span class="av" aria-hidden="true">참</span><span><a href="https://www.youtube.com/@%EC%9D%BC%EB%B3%91%EC%B0%B8%EC%9D%B4%EC%8A%AC" target="_blank" rel="noopener" data-en="일병 참이슬">일병 참이슬</a><small data-en="YouTube creator · free sample review">유튜버 · 무료 제작 후기</small></span></figcaption>
+    <blockquote data-en="“They picked out the slips and the close calls in a long video with real sense and turned them into a Short. The fun and the tension of each moment came through, and I was very satisfied.”">“긴 영상 속 실수하는 순간이나 아슬아슬한 장면들을 정말 센스 있게 잘 찾아내 쇼츠로 만들어주셨어요. 순간의 재미와 긴장감까지 제대로 살려주셔서 아주 만족스러웠습니다”</blockquote>
+  </figure>
+</div></section>
 <section class="dark solo-word"><div class="in"><div class="wrap" data-rise><h2 lang="en">How?</h2><p class="lead" data-en="The 1%&nbsp;detail the&nbsp;other&nbsp;99%&nbsp;miss.">99%와&nbsp;다른 1%의&nbsp;디테일.</p></div></div></section>
 <section class="case" id="case">
 <div class="reelcut"><div class="in"><div class="wrap">
-  <h2><span data-en="One vlog.">브이로그 한 편.</span> <span data-en="3:20 becomes 0:25.">3분 20초가 25초로.</span></h2>
+  <h2><span data-en="One car camping meal.">차박 요리 한 편.</span> <span data-en="44:31 becomes 0:46.">44분 31초가 46초로.</span></h2>
   <div class="line" aria-hidden="true"></div>
-  <div class="tell"><p data-en="The whole video, 200 seconds.">원본 전체, 200초.</p><p data-en="We keep 11 moments.">11곳만 남깁니다.</p><p class="now" data-en="The strongest line goes first: “My ticket wasn’t changed?”">가장 센 한마디를 맨 앞으로. “비행기표가 안 바뀌었네?”</p></div>
+  <div class="tell"><p data-en="The whole video, 44 minutes 31 seconds.">원본 전체, 44분 31초.</p><p data-en="We keep 22 pieces.">22조각만 남깁니다.</p><p class="now" data-en="It opens on the problem: “I think this is going to boil over.”">문제부터 꺼냅니다. “나 이거 넘칠 것 같은데”</p></div>
 </div></div></div>
 <div class="part" id="why"><div class="wrap">
   <h2 data-en="Why here, and not&nbsp;there.">왜 여기였고, 왜 거기는 아니었나.</h2>
-  <p class="intro" data-en="One Short, one story. We kept only the part from the first self-transfer to the $18 chicken.">쇼츠 하나에는 이야기 하나만 담습니다. 처음 해 본 자가 환승부터 18달러 치킨까지만 남겼습니다.</p>
+  <p class="intro" data-en="One Short, one story: from a pot about to overflow to “wow, this is good.”">쇼츠 하나에 이야기 하나. 넘치기 직전 냄비부터 “이거 와 맛있다”까지.</p>
   <ul class="rows">
-    <li><span class="time">0:00 – 0:14</span><div><h3 data-en="Hello, and the route">출국 인사와 가는 길 설명</h3><p data-en="Nothing has happened yet.">아직 아무 일도 벌어지지 않았습니다.</p></div><strong data-en="Cut">버림</strong></li>
-    <li><span class="time">0:25 – 0:42</span><div><h3 data-en="Packing the night before">전날 밤, 짐 싸기</h3><p data-en="The story has not started yet.">아직 이야기가 시작되기 전입니다.</p></div><strong data-en="Cut">버림</strong></li>
-    <li class="keep"><span class="time">1:04 – 1:20</span><div><h3 data-en="The flight moves up. The transfer gets tight">항공편이 앞당겨져 환승이 촉박해짐</h3><p data-en="This is where the trouble starts. So the story starts here.">여기서 처음 문제가 생깁니다. 그래서 이야기를 여기서 시작합니다.</p></div><strong data-en="Kept">남김</strong></li>
-    <li class="keep"><span class="time">1:27 – 1:34</span><div><h3 data-en="“My ticket wasn’t changed?”">“비행기표가 안 바뀌었네?”</h3><p data-en="They thought the ticket was changed. It was not. We used this line once more at the very start.">바뀐 줄 알았던 표가 그대로였던 순간입니다. 이 말을 영상 맨 앞에도 한 번 더 넣었습니다.</p></div><strong data-en="Kept, moved first">남김, 맨 앞으로</strong></li>
-    <li class="keep"><span class="time">1:41 – 1:52</span><div><h3 data-en="AirTrain and $18 chicken">에어트레인과 18달러 치킨</h3><p data-en="The Short ends right after “It’s 18 dollars.”">“18달러입니다.” 이 말이 끝나면 영상도 끝납니다.</p></div><strong data-en="Kept">남김</strong></li>
-    <li><span class="time">1:53 – 2:48</span><div><h3 data-en="56 seconds on preparing to study abroad">교환학생 준비 이야기, 56초</h3><p data-en="The longest part. But it is a different story, so putting both in one Short gets confusing.">가장 길게 말한 부분입니다. 하지만 다른 이야기라, 한 영상에 넣으면 헷갈립니다.</p></div><strong data-en="Cut">버림</strong></li>
-    <li><span class="time">2:49 – 3:18</span><div><h3 data-en="Arrival, and the dorm">도착, 그리고 기숙사</h3><p data-en="The story is already over. Adding more only makes the ending long.">이야기가 이미 끝난 뒤입니다. 더 붙이면 끝만 길어집니다.</p></div><strong data-en="Cut">버림</strong></li>
+    <li><span class="time">0:00 – 7:50</span><div><h3 data-en="Calls while looking for a spot, arrival, setup">자리 찾는 통화, 도착, 세팅</h3><p data-en="Before the story of the overflowing pot.">넘치는 냄비 이야기를 하기 전입니다.</p></div><strong data-en="Cut">버림</strong></li>
+    <li class="keep"><span class="time">7:50 – 8:24</span><div><h3 data-en="“I think this is going to boil over”">“나 이거 넘칠 것 같은데”</h3><p data-en="First trouble. Start here.">첫 문제. 여기서 시작합니다.</p></div><strong data-en="Kept">남김</strong></li>
+    <li class="keep"><span class="time">8:55 – 10:06</span><div><h3 data-en="No room for tofu, then ramen, rice cakes and cheese">두부는 못 넣겠다면서, 라면과 떡과 치즈</h3><p data-en="Nearly overflowing, and more goes in.">넘치기 직전인데 더 넣습니다.</p></div><strong data-en="Kept">남김</strong></li>
+    <li class="keep"><span class="time">11:22 – 11:26</span><div><h3 data-en="Eating noodles first to make room">면부터 먹어 자리 만들기</h3><p data-en="Now there is room for the tofu.">두부가 들어갈 자리가 생깁니다.</p></div><strong data-en="Kept">남김</strong></li>
+    <li><span class="time">12:51 – 14:58</span><div><h3 data-en="The story of hunting for a campsite">차박할 자리를 찾아다닌 이야기</h3><p data-en="Over two minutes, but not about the pot.">2분 넘게 이어지지만, 냄비 이야기는 아닙니다.</p></div><strong data-en="Cut">버림</strong></li>
+    <li class="keep"><span class="time">15:32 – 16:09</span><div><h3 data-en="The tofu water squirts, the tofu goes in">두부 물이 뿜고, 두부 투하</h3><p data-en="The tofu that caused worry goes in.">“불안한데” 하던 두부가 냄비에 들어갑니다.</p></div><strong data-en="Kept">남김</strong></li>
+    <li class="keep"><span class="time">16:45 – 17:13</span><div><h3 data-en="Salty broth, noodles, “this is good”">짜진 국물, 면, “맛있다”</h3><p data-en="It ends on a good bite.">맛있게 먹으며 끝납니다.</p></div><strong data-en="Kept">남김</strong></li>
+    <li><span class="time">17:46 – 44:31</span><div><h3 data-en="About the meal kit, recent trips, the next morning">밀키트 소개, 차박 근황, 다음 날 아침</h3><p data-en="The pot story is already over.">냄비 이야기가 끝난 뒤입니다.</p></div><strong data-en="Cut">버림</strong></li>
   </ul>
-  <p class="aside" data-en="From the parts we cut, we still used a few shots, like the map and the suitcase.">버린 부분에서도 지도나 짐가방처럼 쓸 만한 화면은 가져다 썼습니다.</p>
   <p class="aside" data-en="These reasons follow our own selection criteria.">저희 선별 기준으로 정리한 설명입니다.</p>
+  <p class="aside"><a href="https://www.youtube.com/@%EC%9D%BC%EB%B3%91%EC%B0%B8%EC%9D%B4%EC%8A%AC" target="_blank" rel="noopener" data-en="Source: 일병 참이슬">영상 출처: 일병 참이슬</a></p>
 </div></div>
 <div class="part" id="say"><div class="wrap">
   <h2><span data-en="Same voice.">같은 말.</span> <span><span style="display:inline" data-en="Different captions.">다른 자막.</span><sup><a href="#fn2">&#8288;2</a></sup></span></h2>
-  <div class="duo">
-    <figure><div class="v"><video data-src="assets/case-raw-1.mp4" data-poster="assets/case-raw-1.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><p lang="ko">연기표가 안 바뀌었네?</p></div><figcaption data-en="Auto transcript of the Korean audio">자동 받아쓰기</figcaption></figure>
-    <figure><div class="v"><video data-src="assets/case-say-1.mp4" data-poster="assets/case-say-1.jpg" muted loop playsinline preload="none" aria-label="저희가 고친 자막" data-en-label="Our captions"></video></div><figcaption data-en="Our captions">저희 자막</figcaption></figure>
-    <div class="note"><h3><s data-en="A misheard word">연기표</s> <span data-en="“Plane ticket”">비행기표</span></h3><p data-en="The program misheard the Korean word for “plane ticket”. We fixed it, then split the line in two so it appears as it is spoken.">프로그램이 ‘비행기표’를 잘못 들었습니다. 바로잡고, 말하는 속도에 맞춰 두 번에 나눠 보여 줍니다.</p></div>
+    <div class="duo">
+    <figure><div class="v"><video data-src="assets/chamisl-case-raw-1.mp4" data-poster="assets/chamisl-case-raw-1.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><p lang="ko" style="top:78%">얘는 끌어라고 냅두고요</p></div><figcaption data-en="Auto transcript of the Korean audio">자동 받아쓰기</figcaption></figure>
+    <figure><div class="v"><video data-src="assets/chamisl-case-say-1.mp4" data-poster="assets/chamisl-case-say-1.jpg" muted loop playsinline preload="none" aria-label="저희가 고친 자막" data-en-label="Our captions"></video></div><figcaption data-en="Our captions">저희 자막</figcaption></figure>
+    <div class="note"><h3><s data-en="A misheard word">끌어라</s> <span data-en="“Let it boil”">끓으라</span></h3><p data-en="Misheard “boil”. Fixed.">‘끓으라고’로 바로잡았습니다.</p></div>
   </div>
   <div class="duo">
-    <figure><div class="v"><video data-src="assets/case-raw-2.mp4" data-poster="assets/case-raw-2.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><p lang="ko">한승을 갈 수 있는 시간이 훨씬 쭉뻑해졌습니다</p></div><figcaption data-en="Auto transcript of the Korean audio">자동 받아쓰기</figcaption></figure>
-    <figure><div class="v"><video data-src="assets/case-say-2.mp4" data-poster="assets/case-say-2.jpg" muted loop playsinline preload="none" aria-label="저희가 고친 자막" data-en-label="Our captions"></video></div><figcaption data-en="Our captions">저희 자막</figcaption></figure>
-    <div class="note"><h3><s data-en="A word that doesn’t exist">쭉뻑</s> <span data-en="“Tight”">촉박</span></h3><p data-en="We fixed a word that does not exist. Then we made only the key words, “way tighter”, larger.">없는 낱말을 바로잡았습니다. 그리고 가장 중요한 ‘촉박해졌습니다’만 더 크게 썼습니다.</p></div>
-  </div>
-  <div class="duo">
-    <figure><div class="v"><video data-src="assets/case-raw-3.mp4" data-poster="assets/case-raw-3.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><p lang="ko">지금 인생 태어나서 처음 자강한승을 해보는데</p></div><figcaption data-en="Auto transcript of the Korean audio">자동 받아쓰기</figcaption></figure>
-    <figure><div class="v"><video data-src="assets/case-say-3.mp4" data-poster="assets/case-say-3.jpg" muted loop playsinline preload="none" aria-label="저희가 고친 자막" data-en-label="Our captions"></video></div><figcaption data-en="Our captions">저희 자막</figcaption></figure>
-    <div class="note"><h3><s data-en="A misheard term">자강한승</s> <span data-en="“Self-transfer”">자가 환승</span></h3><p data-en="We cut the slip at the start, sound and all. For the picture, we chose a suitcase standing alone.">앞에서 잘못 나온 말 ‘지금 인생’은 소리까지 잘라 냈습니다. 화면에는 혼자 서 있는 짐가방을 골랐습니다.</p></div>
-  </div>
-</div></div>
-<div class="part" id="place"><div class="wrap">
-  <h2 data-en="Video placement you only know by&nbsp;feel.">감으로만 아는 특유의&nbsp;영상배치.</h2>
-  <div class="duo">
-    <figure><div class="v"><video data-src="assets/case-mid.mp4" data-poster="assets/case-mid.jpg" muted loop playsinline preload="none" aria-label="영상을 한가운데 둔 배치" data-en-label="Video placed dead center"></video></div><figcaption data-en="Dead center">한가운데</figcaption></figure>
-    <figure><div class="v"><video data-src="assets/case-low.mp4" data-poster="assets/case-low.jpg" muted loop playsinline preload="none" aria-label="저희 배치" data-en-label="Our placement"></video></div><figcaption data-en="Our placement">저희 배치</figcaption></figure>
-    <div class="note"><h3><span data-en="More room for the title.">제목 자리를 더 넓게.</span></h3><p data-en="Dead center, the title gets pushed up against the top edge, and an equally large space sits empty below. We lower the video a little, so the title has room to breathe.">영상을 한가운데 두면 제목은 위 끝으로 밀리고, 아래에는 그만큼 빈 곳이 남습니다. 저희는 영상을 조금 내려 제목 둘레를 넉넉하게 비웁니다.</p></div>
+    <figure><div class="v"><video data-src="assets/chamisl-case-raw-2.mp4" data-poster="assets/chamisl-case-raw-2.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><p lang="ko" style="top:78%">맛있다</p></div><figcaption data-en="Auto transcript of the Korean audio">자동 받아쓰기</figcaption></figure>
+    <figure><div class="v"><video data-src="assets/chamisl-case-say-2.mp4" data-poster="assets/chamisl-case-say-2.jpg" muted loop playsinline preload="none" aria-label="저희가 고친 자막" data-en-label="Our captions"></video></div><figcaption data-en="Our captions">저희 자막</figcaption></figure>
+    <div class="note"><h3><s data-en="“Good”">맛있다</s> <span data-en="“Wow, this is good”">이거 와 맛있다</span></h3><p data-en="Restored the words the transcript dropped.">빠진 ‘이거 와’를 되살렸습니다.</p></div>
   </div>
 </div></div>
 <div class="part" id="fixed"><div class="wrap">
   <h2 data-en="Fixed before it went&nbsp;out.">내보내기 전에 고친&nbsp;것.</h2>
   <ul class="fixes">
-    <li><div><h3 data-en="The price gave itself away early.">가격을 말하기도 전에 화면에 나와 버렸습니다.</h3><p data-en="While the voice was still saying “The chicken cost a whopping…”, the receipt already showed $18. Now the price appears when it is spoken.">“치킨 가격이 무려…”라고 말하는 동안 영수증에 이미 18달러가 보였습니다. 이제는 “18달러입니다”라고 말할 때 가격이 나옵니다.</p></div><figure class="ba"><video data-src="assets/case-fix-1.mp4" data-poster="assets/case-fix-1.jpg" muted loop playsinline preload="none" aria-label="영수증 장면의 고치기 전과 뒤" data-en-label="The receipt shot before and after"></video><figcaption><span data-en="Before. Shown at “whopping”">전. “무려”에서 벌써 보임</span><span data-en="After. Shown when spoken">후. 말할 때 나옴</span></figcaption><button class="snd" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5v5h3.2L10.5 16V4L6.2 7.5z" fill="currentColor"/><path class="on" d="M13 7.2a4 4 0 0 1 0 5.6M15.2 5a7 7 0 0 1 0 10"/><path class="off" d="M13.2 7.8l4.4 4.4M17.6 7.8l-4.4 4.4"/></svg><span data-en="Sound">소리</span></button></figure></li>
-    <li><div><h3 data-en="Two pieces of text at once.">글자 두 개가 한꺼번에 나왔습니다.</h3><p data-en="The original video already had text on it, and our caption landed right below. We switched to a shot without text, so only the caption is left to read.">원본 영상에 있던 글자 바로 밑에 자막이 또 나왔습니다. 글자가 없는 화면으로 바꿔 자막만 읽으면 되게 했습니다.</p></div><figure class="ba tall"><video data-src="assets/case-fix-2.mp4" data-poster="assets/case-fix-2.jpg" muted loop playsinline preload="none" aria-label="글자가 겹친 장면의 고치기 전과 뒤" data-en-label="The two-text shot before and after"></video><figcaption><span data-en="Before. Two texts">전. 글자가 두 개</span><span data-en="After. Caption only">후. 자막만</span></figcaption><button class="snd" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5v5h3.2L10.5 16V4L6.2 7.5z" fill="currentColor"/><path class="on" d="M13 7.2a4 4 0 0 1 0 5.6M15.2 5a7 7 0 0 1 0 10"/><path class="off" d="M13.2 7.8l4.4 4.4M17.6 7.8l-4.4 4.4"/></svg><span data-en="Sound">소리</span></button></figure></li>
-    <li><div><h3 data-en="Changed so no faces appear.">얼굴이 나오지 않게 바꿨습니다.</h3><p data-en="We replaced every shot with a face using other moments from the same video. Then we checked 51 frames, one every half second.">얼굴이 나오는 화면을 모두 같은 영상의 다른 장면으로 바꿨습니다. 0.5초마다 한 장씩, 51장을 뽑아 남은 얼굴이 없는지 확인했습니다.</p></div><figure class="ba tall"><video data-src="assets/case-fix-3.mp4" data-poster="assets/case-fix-3.jpg" muted loop playsinline preload="none" aria-label="얼굴이 나오던 장면의 고치기 전과 뒤" data-en-label="The face shot before and after"></video><figcaption><span data-en="Before. Face in shot (blurred here)">전. 얼굴이 나옴 (여기서는 흐리게 가렸습니다)</span><span data-en="After. Same words, another shot">후. 같은 말에 다른 장면</span></figcaption><button class="snd" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5v5h3.2L10.5 16V4L6.2 7.5z" fill="currentColor"/><path class="on" d="M13 7.2a4 4 0 0 1 0 5.6M15.2 5a7 7 0 0 1 0 10"/><path class="off" d="M13.2 7.8l4.4 4.4M17.6 7.8l-4.4 4.4"/></svg><span data-en="Sound">소리</span></button></figure></li>
-    <li><div><h3 data-en="The start was silent for a moment.">시작하고 잠깐 아무 말이 없었습니다.</h3><p data-en="We trimmed that silence, so the voice starts right away.">그 빈 시간을 잘라 내서, 영상이 켜지면 바로 말이 나옵니다.</p></div><p class="sec">0.19<small data-en=" s">초</small></p></li>
+    <li><div><h3 data-en="“It squirted,” but nothing did.">“뿜었어”라는데, 뿜는 장면이 없었습니다.</h3><p data-en="We added the moment it happens, before the words.">말 앞의 뿜는 순간을 넣었습니다.</p></div><p class="sec">+0.8<small data-en=" s">초</small></p></li>
+    <li><div><h3 data-en="“All puffy” sounded like the noodles.">“띵띵 붓는다”가 면 얘기처럼 들렸습니다.</h3><p data-en="We restored the line before it, about the salty broth.">앞 문장 “국물이 짜졌을 것 같아요”를 되살렸습니다.</p></div><p class="sec">+1.6<small data-en=" s">초</small></p></li>
+    <li><div><h3 data-en="The end of a line was cut off.">말끝이 잘려 있었습니다.</h3><p data-en="We lengthened the cut so the whole line is heard.">“…없을 것 같은데”가 끝까지 들리게 컷을 늘렸습니다.</p></div><p class="sec">+0.3<small data-en=" s">초</small></p></li>
+    <li><div><h3 data-en="The caption bar had uneven padding.">자막 검은 바의 여백이 달랐습니다.</h3><p data-en="5px above and below, 14px at the sides. Now equal all round.">위아래 5px, 양옆 14px. 사방을 똑같이 맞췄습니다.</p></div><p class="sec">14<small data-en="px">px</small></p></li>
   </ul>
 </div></div>
 </section>
 <section class="dark fin"><div class="wrap">
-  <video data-src="assets/after2.mp4" data-poster="assets/after2-0.jpg" muted loop playsinline preload="none" aria-label="완성된 브이로그 쇼츠" data-en-label="The finished vlog Short"></video>
+  <video data-src="assets/chamisl.mp4" data-poster="assets/chamisl.jpg" muted loop playsinline preload="none" aria-label="완성된 차박 요리 쇼츠" data-en-label="The finished car camping food Short"></video>
   <div><h2 data-en="We make these calls for&nbsp;you.">이 판단을, 대신&nbsp;해&nbsp;드립니다.</h2>
-  <p class="lead" data-en="The finished 25 seconds.">그렇게 완성된 25초.</p></div>
+  <p class="lead" data-en="The finished 46 seconds.">그렇게 완성된 46초.</p></div>
 </div></section>
 <section id="contact"><div class="wrap" data-rise>
   <h2 data-en="All we need is a link.">필요한 건 영상&nbsp;링크&nbsp;하나.</h2>
@@ -538,11 +543,11 @@ html:has(.view[open]){overflow:hidden}
 <section id="faq"><div class="wrap">
   <h2 data-en="Questions, answered.">자주 묻는 질문.</h2>
   <div class="qs">
-    <details><summary><span data-en="Is the sample really free?">무료 샘플은 정말 무료인가요?</span><i aria-hidden="true"></i></summary><div class="a"><p data-en="Yes. We make one Short from your video for free. Watch it, then decide.">네. 보내 주신 영상으로 쇼츠 1개를 무료로 만들어 드립니다. 보시고 나서 결정하시면 됩니다.</p></div></details>
-    <details><summary><span data-en="What do I send?">무엇을 보내면 되나요?</span><i aria-hidden="true"></i></summary><div class="a"><p data-en="A link to your video, or the file. If the file is large, send a link.">영상 링크나 파일이면 됩니다. 파일이 크면 링크로 보내 주세요.</p><p data-en="Pick the part to use yourself, or leave it to us.">쓸 구간은 직접 고르셔도 되고, 맡기셔도 됩니다.</p></div></details>
+    <details><summary><span data-en="Is the sample really free?">무료 샘플은 정말 무료인가요?</span><i aria-hidden="true"></i></summary><div class="a"><p data-en="Yes. One Short from your video. Watch, then decide.">네. 쇼츠 1개를 만들어 드립니다. 보고 결정하세요.</p></div></details>
+    <details><summary><span data-en="What do I send?">무엇을 보내면 되나요?</span><i aria-hidden="true"></i></summary><div class="a"><p data-en="A link or a file. Large files: send a link.">영상 링크나 파일. 큰 파일은 링크로.</p><p data-en="We can pick the part.">구간은 맡기셔도 됩니다.</p></div></details>
     <details><summary><span data-en="What do you do for me?">무엇을 해 주나요?</span><i aria-hidden="true"></i></summary><div class="a"><p data-en="We choose the part to use, cut it, add captions, and fit it to a vertical screen. You also get a title and description.">쓸 구간을 고르고, 컷과 자막을 넣어 세로 화면에 맞춥니다. 제목과 설명도 함께 드립니다.</p></div></details>
     <details><summary><span data-en="How long does it take?">얼마나 걸리나요?</span><i aria-hidden="true"></i></summary><div class="a"><p data-en="Send your original video before 5 p.m. KST on a weekday and we’ll email it to you by the next business day. If you send it after 5 p.m. KST, we can’t guarantee the next business day, but we’ll send it within 2 business days.">평일 오후 5시(한국 시간) 전에 원본을 보내 주시면 다음 영업일까지 메일로 보내 드립니다. 오후 5시 이후에 보내시면 다음 영업일은 보장하기 어렵고, 영업일 2일 안에 보내 드립니다.</p></div></details>
-    <details><summary><span data-en="How do I get the finished Short?">완성본은 어떻게 받나요?</span><i aria-hidden="true"></i></summary><div class="a"><p data-en="We email it to you. We don’t post it for you. Paste in the title and description we send, and post it yourself.">메일로 보내 드립니다. 저희가 대신 올려 드리지는 않습니다. 함께 받은 제목과 설명을 붙여 넣고 직접 올리시면 됩니다.</p></div></details>
+    <details><summary><span data-en="How do I get the finished Short?">완성본은 어떻게 받나요?</span><i aria-hidden="true"></i></summary><div class="a"><p data-en="By email. We don’t post it for you.">메일로 보내 드립니다. 대신 올려 드리지는 않습니다.</p></div></details>
     <details><summary><span data-en="Can I ask for changes?">수정도 되나요?</span><i aria-hidden="true"></i></summary><div class="a"><p data-en="Yes. Each Short includes one revision. If you need more, email us and we’ll go over it with you.">네. 편당 1회 고쳐 드립니다. 더 필요하시면 문의 주세요. 안내해 드립니다.</p></div></details>
     <details><summary><span data-en="How much is it, and when do I pay?">요금은 얼마이고, 언제 결제하나요?</span><i aria-hidden="true"></i></summary><div class="a"><p data-en="Plans start at $249 a month for 3 Shorts a week. You pay only after you see your free sample.">주 3편 월 24.9만 원부터입니다. 결제는 무료 샘플을 확인하신 뒤에 합니다.</p><p><a class="link" data-page="price.html" href="price.html" data-en="See pricing">요금 보기</a></p></div></details>
     <details><summary><span data-en="How do refunds and cancellation work?">환불이나 해지는 어떻게 하나요?</span><i aria-hidden="true"></i></summary><div class="a"><p data-en="Before we start production, you get a full refund. On monthly plans, after we start, we refund the rest, minus the Shorts already delivered.">제작을 시작하기 전에는 전액 환불합니다. 월 결제는, 시작한 뒤에는 전달해 드린 편수만큼을 빼고 환불합니다.</p><p data-en="If you cancel a yearly plan early, the months used are charged at the monthly price and the rest is refunded.">연간 결제를 중간에 해지하면, 쓴 달은 월 요금으로 계산하고 나머지를 환불합니다.</p><p data-en="To cancel, email us before your next billing date and you won’t be charged again.">해지는 다음 결제일 전에 메일로 알려 주시면 추가 청구가 없습니다.</p></div></details>
@@ -1200,23 +1205,23 @@ void main(){
 <script>
 (() => {
   const root = document.documentElement, scene = document.querySelector('.reelcut'), line = scene.querySelector('.line'), tells = [...scene.querySelectorAll('.tell p')], calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const CUT = [[86.85, 88.36], [64.36, 66.05], [69.8, 72.62], [72.7, 75.62], [76.82, 79.52], [86.92, 90.16], [90.38, 93.72], [101.05, 103.42], [106.3, 107.72], [107.95, 109.46], [109.7, 111.6]], ALL = 200.43;
+  const CUT = [[470.16, 471.82],[473.78, 476.48],[492.08, 494.8],[499.42, 500.86],[502.44, 503.92],[535.4, 536.96],[583.6, 588.1],[601.1, 602.66],[603.14, 606.44],[681.72, 683.14],[684.2, 686.1],[931.72, 935.1],[936.32, 937.12],[937.58, 939.92],[961.0, 963.94],[967.28, 968.84],[1005.16, 1006.8],[1006.92, 1009.12],[1009.62, 1010.3],[1013.2, 1014.94],[1022.0, 1024.1],[1031.5, 1033.42]], ALL = 2671.45;
   const SUM = CUT.reduce((t, [a, b]) => t + b - a, 0), clamp = v => Math.min(1, Math.max(0, v)), ease = t => t * t * (3 - 2 * t), seg = (p, a, b) => ease(clamp((p - a) / (b - a))), mix = (a, b, t) => a + (b - a) * t;
   const add = (tag, cls, css, text) => { const e = document.createElement(tag); e.className = cls; Object.assign(e.style, css); if (text) e.textContent = text; line.append(e); return e; };
   const whole = add('div', 'whole', {}), slots = CUT.map(([a, b]) => { const e = document.createElement('b'); e.style.left = a / ALL * 100 + '%'; e.style.width = (b - a) / ALL * 100 + '%'; whole.append(e); return e; });
-  add('span', 't', {left: 0}, '0:00'); add('span', 't end', {}, '3:20');
-  const NAMES = [[25, '짐 싸기', 'Packing'], [64.36, '비행기 안', 'On the plane'], [86.85, '공항', 'Airport'], [113, '준비 이야기', 'Preparing'], [168.8, '도착', 'Arrival']].map(([t, ko, en]) => [add('span', 't name', {left: t / ALL * 100 + '%'}), ko, en]);
+  add('span', 't', {left: 0}, '0:00'); add('span', 't end', {}, '44:31');
+  const NAMES = [[453.66, '끓이기', 'Dinner'], [771.12, '자리 찾은 이야기', 'Finding a spot'], [1497.78, '다음 날', 'Next day']].map(([t, ko, en]) => [add('span', 't name', {left: t / ALL * 100 + '%'}), ko, en]);
   const tiles = CUT.map((_, i) => add('i', i ? 'tile' : 'tile hook', {}));
   let G = null, on = false, queued = false, last = -1;
   const name = () => NAMES.forEach(([e, ko, en]) => e.textContent = root.lang === 'en' ? en : ko);
   function draw(p) {
-    const {W, a, y, b} = G, gap = 2, per = (W - gap * 10) / SUM, front = seg(p, .7, .9), first = (CUT[0][1] - CUT[0][0]) * per + gap; let x = first * front;
+    const {W, a, y, b} = G, gap = 2, per = (W - gap * (CUT.length - 1)) / SUM, front = seg(p, .7, .9), first = (CUT[0][1] - CUT[0][0]) * per + gap; let x = first * front;
     CUT.forEach(([s, e], i) => {
-      const t = i ? seg(p, .16 + .036 * (i - 1), .3 + .036 * (i - 1)) : front, d = (e - s) * per, w = mix((e - s) / ALL * W, d, t), h = mix(a, b, t), X = mix(s / ALL * W, i ? x : 0, t), Y = mix(0, y, t) - (i ? 0 : Math.sin(Math.PI * t) * a * .5), k = tiles[i].style, iw = Math.max(d, b * 1.2);
+      const t = i ? seg(p, .16 + .36 / (CUT.length - 1) * (i - 1), .3 + .36 / (CUT.length - 1) * (i - 1)) : front, d = (e - s) * per, w = mix((e - s) / ALL * W, d, t), h = mix(a, b, t), X = mix(s / ALL * W, i ? x : 0, t), Y = mix(0, y, t) - (i ? 0 : Math.sin(Math.PI * t) * a * .5), k = tiles[i].style, iw = Math.max(d, b * 1.2);
       k.width = w + 'px'; k.height = h + 'px'; k.transform = `translate(${X}px,${Y}px)`; k.opacity = clamp(t * 12);
-      k.backgroundSize = iw * 11 + 'px ' + iw / 1.2 + 'px'; k.backgroundPosition = -(iw * i + (iw - w) / 2) + 'px ' + (h - iw / 1.2) / 2 + 'px';
+      k.backgroundSize = iw * CUT.length + 'px ' + iw / 1.2 + 'px'; k.backgroundPosition = -(iw * i + (iw - w) / 2) + 'px ' + (h - iw / 1.2) / 2 + 'px';
       if (i) x += d + gap;
-      slots[i].style.opacity = i ? seg(p, .04 + .008 * i, .1 + .008 * i) : 0;
+      slots[i].style.opacity = i ? seg(p, .04 + .08 / (CUT.length - 1) * i, .1 + .08 / (CUT.length - 1) * i) : 0;
     });
     const n = p < .14 ? 0 : p < .68 ? 1 : 2; if (n !== last) { last = n; tells.forEach((e, i) => e.classList.toggle('now', i === n)); }
   }
